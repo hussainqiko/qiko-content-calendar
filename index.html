@@ -10,68 +10,69 @@
   <link rel="stylesheet" href="brand/tokens.css" />
   <link rel="stylesheet" href="calendar-ui.css" />
 </head>
-<body>
+<body class="app-shell">
   <div class="atmosphere" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="brand-lockup">
-      <img class="brand-logo" src="brand/qiko-logo.png" alt="Qiko" />
-      <div>
-        <p class="eyebrow"><span class="dot"></span> Signal-led Instagram calendar</p>
-        <h1>Content Timeline</h1>
+  <div class="app-chrome">
+    <header class="site-header">
+      <div class="brand-lockup">
+        <img class="brand-logo" src="brand/qiko-logo.png" alt="Qiko" />
+        <div>
+          <p class="eyebrow"><span class="dot"></span> Signal-led Instagram calendar</p>
+          <h1>Content Timeline</h1>
+        </div>
       </div>
-    </div>
-    <div class="header-meta">
-      <p class="range">17 Dec 2026 – 15 Jan 2027</p>
-      <p class="sub"><span id="stat-visible">12</span> showing · Draft · Ali gate</p>
-    </div>
-  </header>
+      <div class="header-meta">
+        <p class="range">17 Dec 2026 – 15 Jan 2027</p>
+        <p class="sub"><span id="stat-visible">12</span> showing · Draft · Ali gate</p>
+      </div>
+    </header>
 
-  <nav class="timeline-nav cal-nav" aria-label="Calendar dates">
-    <button type="button" class="nav-arrow" id="nav-prev" aria-label="Scroll calendar left">‹</button>
-    <div class="timeline-nav-track" id="timeline-nav" tabindex="0">
-      <div class="timeline-nav-inner cal-strip" id="timeline-nav-inner"></div>
-    </div>
-    <button type="button" class="nav-arrow" id="nav-next" aria-label="Scroll calendar right">›</button>
-  </nav>
+    <nav class="timeline-nav cal-nav" aria-label="Calendar dates">
+      <button type="button" class="nav-arrow" id="nav-prev" aria-label="Scroll calendar left">‹</button>
+      <div class="timeline-nav-track" id="timeline-nav" tabindex="0">
+        <div class="timeline-nav-inner cal-strip" id="timeline-nav-inner"></div>
+      </div>
+      <button type="button" class="nav-arrow" id="nav-next" aria-label="Scroll calendar right">›</button>
+    </nav>
 
-  <section class="toolbar" aria-label="Filters">
-    <div class="filter-block">
-      <span class="filter-label">Format</span>
-      <div class="filters" id="filter-format" role="group" aria-label="Format">
-        <button type="button" class="chip active" data-format="all">All</button>
-        <button type="button" class="chip" data-format="Static">Static</button>
-        <button type="button" class="chip" data-format="Carousel">Carousel</button>
-        <button type="button" class="chip" data-format="Reel">Reel</button>
+    <section class="toolbar" aria-label="Filters">
+      <div class="filter-block">
+        <span class="filter-label">Format</span>
+        <div class="filters" id="filter-format" role="group" aria-label="Format">
+          <button type="button" class="chip active" data-format="all">All</button>
+          <button type="button" class="chip" data-format="Static">Static</button>
+          <button type="button" class="chip" data-format="Carousel">Carousel</button>
+          <button type="button" class="chip" data-format="Reel">Reel</button>
+        </div>
       </div>
-    </div>
-    <div class="filter-block">
-      <span class="filter-label">Month</span>
-      <div class="filters" id="filter-month" role="group" aria-label="Month">
-        <button type="button" class="chip active" data-month="all">All</button>
-        <button type="button" class="chip" data-month="2026-12">Dec 2026</button>
-        <button type="button" class="chip" data-month="2027-01">Jan 2027</button>
+      <div class="filter-block">
+        <span class="filter-label">Month</span>
+        <div class="filters" id="filter-month" role="group" aria-label="Month">
+          <button type="button" class="chip active" data-month="all">All</button>
+          <button type="button" class="chip" data-month="2026-12">Dec 2026</button>
+          <button type="button" class="chip" data-month="2027-01">Jan 2027</button>
+        </div>
       </div>
-    </div>
-    <div class="filter-block">
-      <span class="filter-label">Status</span>
-      <div class="filters" id="filter-status" role="group" aria-label="Status">
-        <button type="button" class="chip active" data-status="all">All</button>
-        <button type="button" class="chip" data-status="Draft">Draft</button>
+      <div class="filter-block">
+        <span class="filter-label">Status</span>
+        <div class="filters" id="filter-status" role="group" aria-label="Status">
+          <button type="button" class="chip active" data-status="all">All</button>
+          <button type="button" class="chip" data-status="Draft">Draft</button>
+        </div>
       </div>
-    </div>
-    <label class="search">
-      <span class="sr-only">Search posts</span>
-      <input id="search" type="search" placeholder="Search topic, hook, ID…" autocomplete="off" />
-    </label>
-  </section>
+      <label class="search">
+        <span class="sr-only">Search posts</span>
+        <input id="search" type="search" placeholder="Search…" autocomplete="off" />
+      </label>
+    </section>
+  </div>
 
   <main class="timeline-main">
     <div class="timeline-stage" id="timeline-stage">
       <div class="timeline-rail" aria-hidden="true"></div>
       <div class="timeline-track" id="timeline-track" aria-live="polite"></div>
     </div>
-    <p class="drag-hint" id="drag-hint">Drag timeline left or right · click a card for full preview</p>
   </main>
 
   <div id="ig-viewer" class="ig-viewer" hidden>
@@ -105,7 +106,10 @@
             <h2 id="ig-title"></h2>
             <p class="ig-hook" id="ig-hook"></p>
             <div class="ig-caption-wrap">
-              <p class="ig-caption-label">Caption</p>
+              <div class="ig-caption-head">
+                <p class="ig-caption-label">Caption</p>
+                <button type="button" class="ig-copy" id="ig-copy-caption" aria-label="Copy caption">Copy</button>
+              </div>
               <p class="ig-caption" id="ig-caption-text"></p>
               <p class="ig-date" id="ig-date"></p>
             </div>
@@ -119,11 +123,6 @@
       </article>
     </div>
   </div>
-
-  <footer class="site-footer">
-    <p>Qiko content production · UK English · no invented claims · DRAFT until Ali approval</p>
-    <p><a href="calendar.csv">calendar.csv</a> · <a href="calendar/Qiko_Visual_Review_P01_to_P12.pptx">Visual review PPTX</a></p>
-  </footer>
 
   <script src="calendar-ui.js"></script>
 </body>

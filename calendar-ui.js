@@ -613,7 +613,7 @@ What claim should Qiko test next?
             <button type="button" class="nav-marker has-post" data-date="${esc(iso)}" data-id="${esc(group.firstId)}" aria-label="${esc(fmtDate(iso))}: ${esc(label)} (${esc(ids)})">
               <span class="nm-wd">${esc(weekdayLabel(iso))}</span>
               <span class="nm-day">${esc(dayLabel(iso))}</span>
-              <span class="nm-count" title="${esc(label)}">${esc(String(group.count))}</span>
+              <span class="nm-dot" title="${esc(label)}"></span>
             </button>`;
           })
           .join("");
@@ -628,10 +628,10 @@ What claim should Qiko test next?
 
     track.innerHTML = posts
       .map((post) => {
-        const reelClass = post.format === "Reel" ? " reel" : "";
+        const reelClass = post.format === "Reel" ? " is-reel" : "";
         return `
-        <button type="button" class="tl-card" data-id="${esc(post.id)}" aria-label="Open ${esc(post.id)} Instagram preview">
-          <div class="tl-media${reelClass}">
+        <button type="button" class="tl-card${reelClass}" data-id="${esc(post.id)}" aria-label="Open ${esc(post.id)} Instagram preview">
+          <div class="tl-media">
             <img src="${esc(post.slides[0])}" alt="" loading="lazy" draggable="false" />
             <div class="tl-badges">
               <span class="badge">${esc(post.id)}</span>
@@ -716,6 +716,36 @@ What claim should Qiko test next?
     viewer.hidden = true;
     document.body.style.overflow = "";
     state.activePost = null;
+    const copyBtn = document.getElementById("ig-copy-caption");
+    if (copyBtn) {
+      copyBtn.textContent = "Copy";
+      copyBtn.classList.remove("is-copied");
+    }
+  }
+
+  async function copyCaption() {
+    const text = document.getElementById("ig-caption-text")?.textContent || "";
+    const btn = document.getElementById("ig-copy-caption");
+    if (!text || !btn) return;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const range = document.createRange();
+      const node = document.getElementById("ig-caption-text");
+      range.selectNodeContents(node);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand("copy");
+      sel.removeAllRanges();
+    }
+    btn.textContent = "Copied";
+    btn.classList.add("is-copied");
+    window.clearTimeout(copyCaption._t);
+    copyCaption._t = window.setTimeout(() => {
+      btn.textContent = "Copy";
+      btn.classList.remove("is-copied");
+    }, 1600);
   }
 
   function stepSlide(delta) {
@@ -775,6 +805,10 @@ What claim should Qiko test next?
 
   viewer.addEventListener("click", (event) => {
     if (event.target.closest("[data-close]")) closeViewer();
+  });
+
+  document.getElementById("ig-copy-caption").addEventListener("click", () => {
+    copyCaption();
   });
 
   prevBtn.addEventListener("click", () => stepSlide(-1));
