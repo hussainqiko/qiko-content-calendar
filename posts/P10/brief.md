@@ -2,15 +2,10 @@
 
 Carousel · 6 slides · 7 Jan 2027 · Signal / trust · Draft
 
-Hook chosen: **Does a beautiful website make you AI ready?**  
-Why: Clear claim to pressure-test; invites curiosity without clickbait that never pays off.
+Hook: **Does a beautiful website make you AI ready?**
 
-Narrative:
-1. Hook question
-2. Design helps people navigate (vague illustrative site)
-3. AI also needs accessible, meaningful information (specific illustrative site)
-4. Side-by-side: check what the site actually communicates
-5. Repeatable reader test: compare site vs AI answers
-6. Measure before making assumptions
+Narrative: Looks → Detail → Evidence. Vague vs specific Aurelia Hotels mockups (illustrative). Reader test: Open → Ask → Compare. Close: Signal screenshot + measure before assumptions.
 
-Visual: Two fictional Aurelia Hotels website mockups, labelled illustrative. Information differences only. No score, ranking or recommendation guarantee.
+Visual: 3D icons (artist, hotel, sparkles, check, magnifier, robot, etc.), browser-frame site mockups, Signal AIO screenshot on close. No score/ranking guarantee.
+
+Latest export: `posts/P10/exports/P10_v1_slide-01` … `slide-06.png`. (`P10_v3_slide-01.png` still present if needed.)

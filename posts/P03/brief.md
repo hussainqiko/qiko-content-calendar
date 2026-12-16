@@ -14,8 +14,9 @@ Show that a search results list and an AI conversation are different discovery e
 
 ## On-art copy
 Headline: Ranking on Google is not the same as being recommended by AI.
-Two labelled paths: Search results, and Conversational answer.
-Example business: Aurelia Hotels (fictional). Marked illustrative. No ranks, scores or logos.
+Diagram: Search → list of links ≠ Ask AI → conversation.
+Two labelled paths with mock search + chat UI, 3D icons, and a labelled Signal product screenshot.
+Example business: Aurelia Hotels (fictional). Marked illustrative. No ranks or live AI answers.
 
 ## CTA
 Encourage readers to check both search and AI answers. Link placeholder: https://qiko.ai

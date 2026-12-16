@@ -2,4 +2,10 @@
 
 Static · 1 Jan 2027 · Signal · Draft
 
-Large 2027 in the Qiko gradient. Headline and support match the playbook. No prediction is stated as fact. Signal CTA is in the caption only.
+Large 2027 in the Qiko gradient with festive 3D icons (calendar, rocket, sparkles).
+Diagram: Be found → Be clear → Be ready.
+Signal AIO screenshot (illustrative). CTA stays in the caption only.
+
+No prediction stated as fact. No score/ranking promise.
+
+Latest export: `posts/P08/exports/P08_v1_static.png`.

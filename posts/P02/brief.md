@@ -29,7 +29,7 @@ Business owners, marketing leaders, hospitality decision-makers.
 6. Where does your business stand?
 
 ## Visual system
-Progressive four-layer diagram; highlight the active layer on slides 2–5. Light editorial. DRAFT badge. Slide numbers. Safe margins ≥ 80 px.
+Viral carousel refresh: oversized watermark numbers, 3D brand icons, glass idea cards, progress rail, swipe cue. Progressive four-layer highlight on slides 2–5. Light editorial. DRAFT badge. Safe margins ≥ 80 px.
 
 ## Framework note
 Layer names follow the playbook brief. qiko.ai also frames Discover → Be Understood → Transact; Trust is called out explicitly here. **Signal** assesses visibility readiness; transaction is aspirational / on the horizon, not a Signal capability claim.
@@ -39,5 +39,4 @@ Invite Signal assessment via approved link. Placeholder: `https://qiko.ai` (conf
 
 ## Paths
 - Source: `posts/P02/source/slide-01.html` … `slide-06.html`
-- Exports: `posts/P02/exports/P02_v<N>_slide-01_<timestamp>.png` … `slide-06` (highest v is latest)
-- Contact sheet: `posts/P02/exports/P02_v<N>_contact-sheet_<timestamp>.png`
+- Exports: `posts/P02/exports/P02_v<N>_slide-01.png` … `slide-06` (highest v is latest per slide)

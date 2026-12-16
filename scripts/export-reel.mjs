@@ -8,10 +8,7 @@ import os from "node:os";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const postId = (process.argv[2] || "P11").toUpperCase();
-
-const pad = (n) => String(n).padStart(2, "0");
-const now = new Date();
-const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}`;
+const framesOnly = process.argv.includes("--frames-only");
 
 const jobs = {
   P11: [
@@ -41,8 +38,8 @@ if (!jobs[postId]) {
 const exportsDir = path.join(root, "posts", postId, "exports");
 await fs.mkdir(exportsDir, { recursive: true });
 
-async function versionsOf(label) {
-  const re = new RegExp(`^${postId}_v(\\d+)_${label}_.+\\.(png|mp4)$`);
+async function versionsOf(label, ext = "png") {
+  const re = new RegExp(`^${postId}_v(\\d+)_${label}\\.${ext}$`);
   const files = await fs.readdir(exportsDir);
   return files
     .map((f) => {
@@ -54,19 +51,17 @@ async function versionsOf(label) {
 }
 
 async function saveVersion(label, buffer, ext = "png") {
-  const last = (await versionsOf(label)).at(-1);
+  const last = (await versionsOf(label, ext)).at(-1);
   if (last && ext === "png") {
     const lastPath = path.join(exportsDir, last.file);
-    if (last.file.endsWith(".png")) {
-      const prev = await fs.readFile(lastPath);
-      if (prev.equals(buffer)) {
-        console.log(`Unchanged ${last.file}`);
-        return { path: lastPath, changed: false, v: last.v };
-      }
+    const prev = await fs.readFile(lastPath);
+    if (prev.equals(buffer)) {
+      console.log(`Unchanged ${last.file}`);
+      return { path: lastPath, changed: false, v: last.v };
     }
   }
   const v = (last?.v ?? 0) + 1;
-  const outPath = path.join(exportsDir, `${postId}_v${v}_${label}_${stamp}.${ext}`);
+  const outPath = path.join(exportsDir, `${postId}_v${v}_${label}.${ext}`);
   await fs.writeFile(outPath, buffer);
   console.log(`Wrote ${path.relative(root, outPath)}`);
   return { path: outPath, changed: true, v };
@@ -100,6 +95,11 @@ for (const job of jobs[postId]) {
 
 await browser.close();
 
+if (framesOnly) {
+  console.log("Frames only — skipped MP4 (--frames-only).");
+  process.exit(0);
+}
+
 // Build MP4 from timed frames when ffmpeg is available.
 function findFfmpeg() {
   const which = spawnSync(process.platform === "win32" ? "where" : "which", ["ffmpeg"], {
@@ -128,7 +128,7 @@ try {
   process.exit(0);
 }
 
-const listFile = path.join(exportsDir, `_concat_${stamp}.txt`);
+const listFile = path.join(exportsDir, `_concat_tmp.txt`);
 const listBody = framePaths
   .map((f) => `file '${f.path.replace(/\\/g, "/")}'\nduration ${f.seconds}`)
   .join("\n");
@@ -137,8 +137,9 @@ const last = framePaths.at(-1);
 const concat = `${listBody}\nfile '${last.path.replace(/\\/g, "/")}'\n`;
 await fs.writeFile(listFile, concat, "utf8");
 
-const mp4Name = `${postId}_v1_reel_${stamp}.mp4`;
-const mp4Path = path.join(exportsDir, mp4Name);
+const reelVersions = await versionsOf("reel", "mp4");
+const reelV = (reelVersions.at(-1)?.v ?? 0) + 1;
+const mp4Path = path.join(exportsDir, `${postId}_v${reelV}_reel.mp4`);
 const result = spawnSync(
   ffmpeg,
   [

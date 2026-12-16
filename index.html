@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Qiko · Content Calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="brand/tokens.css" />
+  <link rel="stylesheet" href="calendar-ui.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand-lockup">
+      <img class="brand-logo" src="brand/qiko-logo.png" alt="Qiko" />
+      <div>
+        <p class="eyebrow"><span class="dot"></span> Signal-led Instagram calendar</p>
+        <h1>Content Calendar</h1>
+      </div>
+    </div>
+    <div class="header-meta">
+      <p class="range">17 Dec 2026 – 15 Jan 2027</p>
+      <p class="sub">12 posts · Draft · Ali gate before publish</p>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="Calendar summary">
+    <article class="stat"><strong id="stat-total">12</strong><span>Posts</span></article>
+    <article class="stat"><strong id="stat-static">0</strong><span>Static</span></article>
+    <article class="stat"><strong id="stat-carousel">0</strong><span>Carousel</span></article>
+    <article class="stat"><strong id="stat-reel">0</strong><span>Reel</span></article>
+    <article class="stat"><strong id="stat-draft">0</strong><span>Draft</span></article>
+  </section>
+
+  <section class="toolbar" aria-label="Filters">
+    <div class="filters" role="tablist">
+      <button type="button" class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
+      <button type="button" class="chip" data-filter="Static" role="tab">Static</button>
+      <button type="button" class="chip" data-filter="Carousel" role="tab">Carousel</button>
+      <button type="button" class="chip" data-filter="Reel" role="tab">Reel</button>
+    </div>
+    <label class="search">
+      <span class="sr-only">Search posts</span>
+      <input id="search" type="search" placeholder="Search topic, hook, ID…" autocomplete="off" />
+    </label>
+  </section>
+
+  <main>
+    <div id="grid" class="grid" aria-live="polite"></div>
+  </main>
+
+  <aside id="drawer" class="drawer" hidden aria-labelledby="drawer-title">
+    <div class="drawer-scrim" data-close></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true">
+      <button type="button" class="drawer-close" data-close aria-label="Close">×</button>
+      <div class="drawer-preview">
+        <img id="drawer-img" alt="" />
+      </div>
+      <div class="drawer-body">
+        <p class="drawer-kicker" id="drawer-kicker"></p>
+        <h2 id="drawer-title"></h2>
+        <p class="drawer-hook" id="drawer-hook"></p>
+        <dl class="meta-grid">
+          <div><dt>Date</dt><dd id="drawer-date"></dd></div>
+          <div><dt>Format</dt><dd id="drawer-format"></dd></div>
+          <div><dt>Status</dt><dd id="drawer-status"></dd></div>
+          <div><dt>Owner</dt><dd id="drawer-owner"></dd></div>
+          <div class="full"><dt>CTA</dt><dd id="drawer-cta"></dd></div>
+          <div class="full"><dt>Assets</dt><dd id="drawer-asset"></dd></div>
+          <div class="full"><dt>Notes</dt><dd id="drawer-notes"></dd></div>
+        </dl>
+        <div class="drawer-actions">
+          <a id="drawer-caption" class="btn ghost" href="#" target="_blank" rel="noopener">Caption</a>
+          <a id="drawer-claims" class="btn ghost" href="#" target="_blank" rel="noopener">Claims</a>
+          <a id="drawer-open" class="btn primary" href="#" target="_blank" rel="noopener">Open preview</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <p>Qiko content production · UK English · no invented claims · DRAFT until Ali approval</p>
+    <p><a href="calendar.csv">calendar.csv</a> · <a href="calendar/Qiko_Visual_Review_P01_to_P12.pptx">Visual review PPTX</a></p>
+  </footer>
+
+  <script src="calendar-ui.js"></script>
+</body>
+</html>

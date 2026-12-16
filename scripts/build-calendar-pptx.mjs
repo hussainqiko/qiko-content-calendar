@@ -9,7 +9,7 @@ async function latest(dir, label) {
   const files = await fs.readdir(path.join(root, dir));
   const hits = files
     .map((f) => {
-      const m = f.match(new RegExp(`_v(\\d+)_${label}_`));
+      const m = f.match(new RegExp(`_v(\\d+)_${label}(?:_|\\.)`));
       return m && { v: Number(m[1]), f };
     })
     .filter(Boolean)
@@ -462,7 +462,7 @@ s6.addText(
   [
     "Slide 5 explicitly distinguishes Signal assessment from transaction capabilities (Signal does not claim to enable bookings).",
     "Confirm official 4-layer framework wording with Ali against brand docs.",
-    "Exports ready: P02_v1_slide-01 to slide-06 + P02_v1_contact-sheet.",
+    "Exports ready: P02 slides 01 to 06 (latest version per slide).",
     "Status: Draft · awaiting Ali review alongside P01.",
   ].map((t) => ({ text: t, options: { bullet: true, breakLine: true, paraSpaceAfter: 6 } })),
   { x: 7.05, y: 4.86, w: 5.5, h: 1.8, fontFace: FONT, fontSize: 11.5, color: C.ink, margin: 0 }
@@ -696,9 +696,9 @@ s11.addText("Delivered in working repository", {
 s11.addText(
   [
     "P01 Static (approved v3 format → v9): Aurelia Hotels realistic workspace label, editable HTML, PNG export, caption, alt text, claims & QA.",
-    "P02 Carousel (6 slides): progressive 4-layer templates, numbered PNG exports, contact sheet, caption, alt text, claims & QA.",
+    "P02 Carousel (6 slides): progressive 4-layer templates, numbered PNG exports, caption, alt text, claims & QA.",
     "Master calendar.csv covering all 12 core posts (P01 to P12) with IDs, dates, formats, hooks, CTAs and status tracking.",
-    "Deterministic Playwright PNG export pipeline with automatic version & timestamp naming (no overwrites).",
+    "Deterministic Playwright PNG export pipeline with automatic version naming (no overwrites).",
     "This 11-slide PPTX content calendar ready to open directly in PowerPoint or import into Google Slides.",
   ].map((t) => ({ text: t, options: { bullet: true, breakLine: true, paraSpaceAfter: 10 } })),
   { x: 0.82, y: 2.5, w: 5.4, h: 4.05, fontFace: FONT, fontSize: 12, color: C.ink, valign: "top", margin: 0 }

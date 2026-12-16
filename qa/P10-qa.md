@@ -12,7 +12,7 @@ Status: Draft · developer self-check · not Ali-approved
 | Spelling (UK) | Pass |
 | CTA | Caption only; destination pending Ali |
 | Accessibility / alt text | Present |
-| Export dimensions | 1080 × 1350 PNG × 6 + contact sheet |
+| Export dimensions | 1080 × 1350 PNG × 6 |
 | Mockups labelled illustrative | Pass |
 | No fabricated score / AI answer | Pass |
 

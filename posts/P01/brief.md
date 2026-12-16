@@ -45,9 +45,9 @@ Invite readers to explore Signal via the approved assessment link.
 `posts/P01/source/p01-option-c.html` (3D glow alternative)
 
 ## Export paths
-`posts/P01/exports/P01_v<N>_option-a_<timestamp>.png` (chosen; highest v is latest)  
-`posts/P01/exports/P01_v<N>_option-b_<timestamp>.png` (reference)  
-`posts/P01/exports/P01_v<N>_option-c_<timestamp>.png` (3D glow alternative)
+`posts/P01/exports/P01_v1_option-a.png` (chosen; from former v3)  
+`posts/P01/exports/P01_v1_option-c.png` (3D glow alternative; from former v2)  
+Other P01 export versions removed.
 
 ## Outstanding approvals
 - [ ] Brand colour tokens and fonts

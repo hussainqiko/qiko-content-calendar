@@ -1,6 +1,6 @@
 # P02 QA checklist (draft)
 
-Six carousel slides + contact sheet inspected after Playwright render.
+Six carousel slides inspected after Playwright render.
 
 | Check | Result |
 |---|---|
@@ -13,7 +13,7 @@ Six carousel slides + contact sheet inspected after Playwright render.
 | Transaction caveat (slide 5) | Pass — Signal does not enable bookings |
 | No invented scores / named hotels | Pass |
 | Logo + DRAFT mark | Pass |
-| Contact sheet generated | Pass |
+| Contact sheet | Removed (not needed for publish; was review-only) |
 | Brand tokens approved | Fail — draft |
 | CTA URL approved | Fail — placeholder |
 | Ali content approval | Pending |

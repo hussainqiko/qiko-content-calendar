@@ -2,11 +2,12 @@
 
 Reel · ~32s · 11 Jan 2027 · Signal / experiment · Draft
 
-Hook (primary): Two hotels. One AI question. What will the answer tell us?  
-Alt A: Same family brief. Two beach hotels. Which one does the assistant pick?  
-Alt B: We asked an AI to choose between two Dubai hotels. Here is what happened.
+Hook: Two hotels. One AI question. What will the answer tell us?
 
-Experiment: complete — see `sources/P11-experiment.md`.  
-Both Gemini Auto runs (17 Dec 2026) preferred Hotel A (Atlantis, The Palm) over Hotel B (Hilton Dubai Jumeirah). Reel anonymises names.
+Experiment: complete — `sources/P11-experiment.md`. Both Gemini Auto runs preferred Hotel A (anonymised on-art).
 
-Assets: cover + 5 timed frames + MP4 (when ffmpeg available). Rebuild with `npm run export:p11`.
+Visual: Ask → Answer → Limits diagram; Hotel A vs B cards with 3D icons; logged Gemini screenshot on result; Signal screenshot on takeaway.
+
+**Video:** frames exported only for now (`--frames-only`). Rebuild MP4 when asked: `npm run export:p11`.
+
+Latest frames: `P11_v2_*` + `P11_v3_result.png` (redacted Gemini capture).
