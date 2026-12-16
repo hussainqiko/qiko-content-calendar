@@ -164,50 +164,86 @@ body {
 
 .nav-marker {
   appearance: none;
+  position: relative;
   flex: 0 0 auto;
-  min-width: 92px;
-  padding: 10px 12px;
-  border: 1px solid transparent;
-  border-radius: 14px;
+  min-width: 108px;
+  padding: 12px 14px 10px;
+  border: 1px solid rgba(91, 124, 250, 0.12);
+  border-radius: 16px;
   background: rgba(244, 246, 251, 0.95);
   color: var(--qiko-ink);
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  pointer-events: auto;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }
 
-.nav-marker:hover { transform: translateY(-1px); }
+.nav-marker:hover {
+  transform: translateY(-2px);
+  border-color: rgba(91, 124, 250, 0.35);
+  box-shadow: 0 10px 22px rgba(91, 124, 250, 0.14);
+}
+
+.nav-marker:focus-visible {
+  outline: 2px solid var(--qiko-blue);
+  outline-offset: 2px;
+}
 
 .nav-marker.active {
   color: #fff;
+  border-color: transparent;
   background: var(--qiko-gradient);
   box-shadow: 0 12px 24px rgba(91, 124, 250, 0.28);
 }
 
-.nav-marker .nm-id {
-  display: block;
+.nav-marker .nm-count {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.85;
+  line-height: 1;
+  background: var(--qiko-gradient);
+  color: #fff;
+}
+
+.nav-marker.active .nm-count {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--qiko-blue);
 }
 
 .nav-marker .nm-day {
   display: block;
   margin-top: 2px;
-  font-size: 0.92rem;
+  font-size: 1.2rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
 .nav-marker .nm-mon {
   display: block;
-  margin-top: 2px;
+  margin-top: 4px;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   opacity: 0.75;
+}
+
+.nav-marker .nm-posts {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.72rem;
+  font-weight: 750;
+  opacity: 0.8;
 }
 
 .toolbar {

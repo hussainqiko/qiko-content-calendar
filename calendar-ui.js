@@ -429,16 +429,21 @@ What claim should Qiko test next?
 
   function setActiveId(id, scrollTo) {
     state.activeId = id;
+    const post = POSTS.find((p) => p.id === id);
+    const activeDate = post ? post.date : null;
+
     track.querySelectorAll(".tl-card").forEach((card) => {
       card.classList.toggle("active", card.dataset.id === id);
     });
     navInner.querySelectorAll(".nav-marker").forEach((marker) => {
-      marker.classList.toggle("active", marker.dataset.id === id);
+      marker.classList.toggle("active", marker.dataset.date === activeDate);
     });
 
     if (!scrollTo) return;
     const card = track.querySelector(`.tl-card[data-id="${id}"]`);
-    const marker = navInner.querySelector(`.nav-marker[data-id="${id}"]`);
+    const marker = activeDate
+      ? navInner.querySelector(`.nav-marker[data-date="${activeDate}"]`)
+      : null;
     if (card) {
       const target = -(card.offsetLeft - (stage.clientWidth - card.offsetWidth) / 2);
       setMainX(target, true);
@@ -449,30 +454,51 @@ What claim should Qiko test next?
     }
   }
 
+  function groupPostsByDate(posts) {
+    const groups = [];
+    const map = new Map();
+    posts.forEach((post) => {
+      if (!map.has(post.date)) {
+        const group = { date: post.date, posts: [], count: 0, firstId: post.id };
+        map.set(post.date, group);
+        groups.push(group);
+      }
+      const group = map.get(post.date);
+      group.posts.push(post);
+      group.count = group.posts.length;
+    });
+    return groups;
+  }
+
   function enableDrag(viewport, getX, setX) {
     let dragging = false;
+    let started = false;
     let startX = 0;
     let origin = 0;
     let moved = 0;
 
     const onDown = (clientX) => {
       dragging = true;
+      started = false;
       moved = 0;
       startX = clientX;
       origin = getX();
-      viewport.classList.add("dragging");
     };
 
     const onMove = (clientX) => {
       if (!dragging) return;
       const dx = clientX - startX;
       moved = Math.max(moved, Math.abs(dx));
+      if (!started && moved < 6) return;
+      started = true;
+      viewport.classList.add("dragging");
       setX(origin + dx, false);
     };
 
     const onUp = () => {
       if (!dragging) return;
       dragging = false;
+      started = false;
       viewport.classList.remove("dragging");
       return moved;
     };
@@ -533,15 +559,19 @@ What claim should Qiko test next?
       return;
     }
 
-    navInner.innerHTML = posts
-      .map(
-        (post) => `
-        <button type="button" class="nav-marker" data-id="${esc(post.id)}" aria-label="Jump to ${esc(post.id)}">
-          <span class="nm-id">${esc(post.id)}</span>
-          <span class="nm-day">${esc(dayLabel(post.date))}</span>
-          <span class="nm-mon">${esc(monthLabel(post.date))}</span>
-        </button>`
-      )
+    const dateGroups = groupPostsByDate(posts);
+    navInner.innerHTML = dateGroups
+      .map((group) => {
+        const label = group.count === 1 ? "1 post" : `${group.count} posts`;
+        const ids = group.posts.map((p) => p.id).join(", ");
+        return `
+        <button type="button" class="nav-marker" data-date="${esc(group.date)}" data-id="${esc(group.firstId)}" aria-label="${esc(fmtDate(group.date))}: ${esc(label)} (${esc(ids)})">
+          <span class="nm-count" aria-hidden="true">${esc(String(group.count))}</span>
+          <span class="nm-day">${esc(dayLabel(group.date))}</span>
+          <span class="nm-mon">${esc(monthLabel(group.date))}</span>
+          <span class="nm-posts">${esc(label)}</span>
+        </button>`;
+      })
       .join("");
 
     track.innerHTML = posts
@@ -654,8 +684,22 @@ What claim should Qiko test next?
   navInner.addEventListener("click", (event) => {
     const marker = event.target.closest(".nav-marker");
     if (!marker) return;
+    event.preventDefault();
     if (getNavMoved() > 8) return;
-    setActiveId(marker.dataset.id, true);
+    const id = marker.dataset.id;
+    if (!id) return;
+    setActiveId(id, true);
+  });
+
+  // Make date cards reliably clickable even when the nav track handles drag.
+  navInner.addEventListener("pointerup", (event) => {
+    const marker = event.target.closest(".nav-marker");
+    if (!marker) return;
+    if (getNavMoved() > 8) return;
+    // click event will also fire; keep this as a fallback for touch.
+    if (event.pointerType === "touch") {
+      setActiveId(marker.dataset.id, true);
+    }
   });
 
   track.addEventListener("click", (event) => {
