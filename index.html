@@ -32,15 +32,33 @@
     <article class="stat"><strong id="stat-static">0</strong><span>Static</span></article>
     <article class="stat"><strong id="stat-carousel">0</strong><span>Carousel</span></article>
     <article class="stat"><strong id="stat-reel">0</strong><span>Reel</span></article>
-    <article class="stat"><strong id="stat-draft">0</strong><span>Draft</span></article>
+    <article class="stat"><strong id="stat-visible">0</strong><span>Showing</span></article>
   </section>
 
   <section class="toolbar" aria-label="Filters">
-    <div class="filters" role="tablist">
-      <button type="button" class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
-      <button type="button" class="chip" data-filter="Static" role="tab">Static</button>
-      <button type="button" class="chip" data-filter="Carousel" role="tab">Carousel</button>
-      <button type="button" class="chip" data-filter="Reel" role="tab">Reel</button>
+    <div class="filter-block">
+      <span class="filter-label">Format</span>
+      <div class="filters" id="filter-format" role="group" aria-label="Format">
+        <button type="button" class="chip active" data-format="all">All</button>
+        <button type="button" class="chip" data-format="Static">Static</button>
+        <button type="button" class="chip" data-format="Carousel">Carousel</button>
+        <button type="button" class="chip" data-format="Reel">Reel</button>
+      </div>
+    </div>
+    <div class="filter-block">
+      <span class="filter-label">Month</span>
+      <div class="filters" id="filter-month" role="group" aria-label="Month">
+        <button type="button" class="chip active" data-month="all">All</button>
+        <button type="button" class="chip" data-month="2026-12">Dec 2026</button>
+        <button type="button" class="chip" data-month="2027-01">Jan 2027</button>
+      </div>
+    </div>
+    <div class="filter-block">
+      <span class="filter-label">Status</span>
+      <div class="filters" id="filter-status" role="group" aria-label="Status">
+        <button type="button" class="chip active" data-status="all">All</button>
+        <button type="button" class="chip" data-status="Draft">Draft</button>
+      </div>
     </div>
     <label class="search">
       <span class="sr-only">Search posts</span>
@@ -52,34 +70,49 @@
     <div id="grid" class="grid" aria-live="polite"></div>
   </main>
 
-  <aside id="drawer" class="drawer" hidden aria-labelledby="drawer-title">
-    <div class="drawer-scrim" data-close></div>
-    <div class="drawer-panel" role="dialog" aria-modal="true">
-      <button type="button" class="drawer-close" data-close aria-label="Close">×</button>
-      <div class="drawer-preview">
-        <img id="drawer-img" alt="" />
-      </div>
-      <div class="drawer-body">
-        <p class="drawer-kicker" id="drawer-kicker"></p>
-        <h2 id="drawer-title"></h2>
-        <p class="drawer-hook" id="drawer-hook"></p>
-        <dl class="meta-grid">
-          <div><dt>Date</dt><dd id="drawer-date"></dd></div>
-          <div><dt>Format</dt><dd id="drawer-format"></dd></div>
-          <div><dt>Status</dt><dd id="drawer-status"></dd></div>
-          <div><dt>Owner</dt><dd id="drawer-owner"></dd></div>
-          <div class="full"><dt>CTA</dt><dd id="drawer-cta"></dd></div>
-          <div class="full"><dt>Assets</dt><dd id="drawer-asset"></dd></div>
-          <div class="full"><dt>Notes</dt><dd id="drawer-notes"></dd></div>
-        </dl>
-        <div class="drawer-actions">
-          <a id="drawer-caption" class="btn ghost" href="#" target="_blank" rel="noopener">Caption</a>
-          <a id="drawer-claims" class="btn ghost" href="#" target="_blank" rel="noopener">Claims</a>
-          <a id="drawer-open" class="btn primary" href="#" target="_blank" rel="noopener">Open preview</a>
+  <div id="ig-viewer" class="ig-viewer" hidden>
+    <div class="ig-scrim" data-close></div>
+    <div class="ig-shell" role="dialog" aria-modal="true" aria-labelledby="ig-title">
+      <button type="button" class="ig-close" data-close aria-label="Close">×</button>
+
+      <article class="ig-post">
+        <header class="ig-top">
+          <img class="ig-avatar" src="brand/qiko-logo.png" alt="" />
+          <div class="ig-user">
+            <strong>qiko.ai</strong>
+            <span id="ig-meta">Draft · Instagram</span>
+          </div>
+          <span class="ig-badge" id="ig-format">Static</span>
+        </header>
+
+        <div class="ig-media" id="ig-media">
+          <button type="button" class="ig-nav ig-prev" id="ig-prev" aria-label="Previous slide" hidden>‹</button>
+          <img id="ig-img" alt="" />
+          <button type="button" class="ig-nav ig-next" id="ig-next" aria-label="Next slide" hidden>›</button>
+          <div class="ig-dots" id="ig-dots" hidden></div>
+          <div class="ig-counter" id="ig-counter" hidden></div>
         </div>
-      </div>
+
+        <div class="ig-actions" aria-hidden="true">
+          <span class="ig-heart">♡</span>
+          <span>💬</span>
+          <span>✈</span>
+          <span class="ig-save">Bookmark</span>
+        </div>
+
+        <div class="ig-caption-wrap">
+          <h2 class="sr-only" id="ig-title">Post caption</h2>
+          <p class="ig-caption"><strong>qiko.ai</strong> <span id="ig-caption-text"></span></p>
+          <p class="ig-date" id="ig-date"></p>
+        </div>
+
+        <footer class="ig-footer">
+          <span id="ig-id"></span>
+          <a id="ig-claims" class="ig-link" href="#" target="_blank" rel="noopener">Claims</a>
+        </footer>
+      </article>
     </div>
-  </aside>
+  </div>
 
   <footer class="site-footer">
     <p>Qiko content production · UK English · no invented claims · DRAFT until Ali approval</p>

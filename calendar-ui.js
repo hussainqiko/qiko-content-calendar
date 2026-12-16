@@ -8,14 +8,23 @@
       format: "Static",
       topic: "Is your company AI ready?",
       hook: "Is your company AI ready?",
-      owner: "Developer",
       status: "Draft",
-      thumb: "posts/P01/exports/P01_v1_option-a.png",
-      caption: "posts/P01/caption.txt",
       claims: "posts/P01/claims.md",
-      cta: "https://qiko.ai (pending Ali confirmation)",
-      assets: "posts/P01/exports/P01_v1_option-a.png (+ option-c)",
-      notes: "Kept v1 option-a (from former v3) + option-c; other P01 exports removed",
+      slides: [
+        "posts/P01/exports/P01_v1_option-a.png",
+        "posts/P01/exports/P01_v1_option-c.png",
+      ],
+      caption: `Is your company AI ready?
+
+Not “do you use AI tools” — but whether AI systems can find your business, understand what you offer, and trust the information you publish.
+
+Search and AI answers are different discovery experiences. If buyers ask an assistant before they reach your site, it is worth checking how you show up.
+
+Explore Signal and see how your business appears in AI answers.
+→ https://qiko.ai
+(CTA destination pending Ali confirmation)
+
+#AIvisibility #Signal #Qiko`,
     },
     {
       id: "P02",
@@ -23,14 +32,27 @@
       format: "Carousel",
       topic: "The four layers of AI readiness",
       hook: "AI can find you. But can it recommend you?",
-      owner: "Developer",
       status: "Draft",
-      thumb: "posts/P02/exports/P02_v1_slide-01.png",
-      caption: "posts/P02/caption.txt",
       claims: "posts/P02/claims.md",
-      cta: "https://qiko.ai (pending Ali confirmation)",
-      assets: "posts/P02/exports/P02_v1_slide-01 to slide-06.png",
-      notes: "Viral carousel refresh: watermark numbers, 3D icons, progress rail, swipe cue",
+      slides: [
+        "posts/P02/exports/P02_v1_slide-01.png",
+        "posts/P02/exports/P02_v1_slide-02.png",
+        "posts/P02/exports/P02_v1_slide-03.png",
+        "posts/P02/exports/P02_v1_slide-04.png",
+        "posts/P02/exports/P02_v1_slide-05.png",
+        "posts/P02/exports/P02_v1_slide-06.png",
+      ],
+      caption: `AI can find you. But can it recommend you?
+
+Being discoverable is only the first layer. AI readiness also depends on whether systems can understand what you offer, trust your information, and eventually help customers take action.
+
+Signal helps you assess AI visibility readiness. It does not claim to enable transactions for you.
+
+Swipe through the four layers, then check where you stand.
+→ https://qiko.ai
+(CTA destination pending Ali confirmation)
+
+#AIvisibility #Signal #Qiko`,
     },
     {
       id: "P03",
@@ -38,14 +60,18 @@
       format: "Static",
       topic: "Google visibility is not AI visibility",
       hook: "Ranking on Google is not the same as being recommended by AI.",
-      owner: "Developer",
       status: "Draft",
-      thumb: "posts/P03/exports/P03_v1_static.png",
-      caption: "posts/P03/caption.txt",
       claims: "posts/P03/claims.md",
-      cta: "https://qiko.ai (pending Ali confirmation)",
-      assets: "posts/P03/exports/P03_v1_static.png",
-      notes: "Dark comparison with 3D icons, path diagram, Signal screenshot; illustrative only",
+      slides: ["posts/P03/exports/P03_v1_static.png"],
+      caption: `Search and AI answers are different ways people discover a business.
+
+Ranking in search does not, by itself, mean an assistant will recommend you. And an AI mention is not the same as a search ranking.
+
+Check both. See how your business shows up in search, and what an assistant actually says.
+→ https://qiko.ai
+(CTA destination pending Ali confirmation)
+
+#AIvisibility #Signal #Qiko`,
     },
     {
       id: "P04",
@@ -53,14 +79,27 @@
       format: "Carousel",
       topic: "Can AI recommend your hotel?",
       hook: "Would AI recommend your hotel?",
-      owner: "Developer",
       status: "Draft",
-      thumb: "posts/P04/exports/P04_v2_slide-01.png",
-      caption: "posts/P04/caption.txt",
       claims: "posts/P04/claims.md",
-      cta: "https://qiko.ai (pending Ali confirmation)",
-      assets: "posts/P04/exports/P04_v2_slide-01 to slide-06.png",
-      notes: "Illustrative hotel story; Find→Understand→Verify; Signal screenshot; 3D emojis",
+      slides: [
+        "posts/P04/exports/P04_v2_slide-01.png",
+        "posts/P04/exports/P04_v2_slide-02.png",
+        "posts/P04/exports/P04_v2_slide-03.png",
+        "posts/P04/exports/P04_v2_slide-04.png",
+        "posts/P04/exports/P04_v2_slide-05.png",
+        "posts/P04/exports/P04_v2_slide-06.png",
+      ],
+      caption: `Travellers can ask an assistant for a hotel before they ever scan a list of links.
+
+Would AI recommend your hotel? It depends on whether an assistant can find the property, understand the amenities, and trust the details.
+
+This carousel uses a hypothetical prompt and a fictional hotel, Aurelia Hotels. It is not a live AI answer, a ranking or a booking.
+
+Explore Signal and see how visible your hotel is.
+→ https://qiko.ai
+(CTA destination pending Ali confirmation)
+
+#AIvisibility #Hotels #Signal #Qiko`,
     },
     {
       id: "P05",
@@ -68,14 +107,17 @@
       format: "Static",
       topic: "Christmas greeting",
       hook: "Merry Christmas. Wishing you a joyful festive season.",
-      owner: "Developer",
       status: "Draft",
-      thumb: "posts/P05/exports/P05_v3_option-a.png",
-      caption: "posts/P05/caption.txt",
       claims: "posts/P05/claims.md",
-      cta: "No sales CTA",
-      assets: "posts/P05/exports/P05_v3_option-a.png | P05_v3_option-b.png",
-      notes: "Two layouts; 3D festive emojis; Joy→Rest→Warmth; approve one before 24 Dec",
+      slides: [
+        "posts/P05/exports/P05_v3_option-a.png",
+        "posts/P05/exports/P05_v3_option-b.png",
+      ],
+      caption: `Merry Christmas.
+
+Wishing you a joyful festive season, however you are spending it.
+
+From the Qiko team`,
     },
     {
       id: "P06",
@@ -83,14 +125,23 @@
       format: "Carousel",
       topic: "Are you making the most of your data?",
       hook: "Are you making the most of your data?",
-      owner: "Developer",
       status: "Draft",
-      thumb: "posts/P06/exports/P06_v1_slide-01.png",
-      caption: "posts/P06/caption.txt",
       claims: "posts/P06/claims.md",
-      cta: "No product link until intelligence messaging is confirmed",
-      assets: "posts/P06/exports/P06_v1_slide-01 to slide-06.png",
-      notes: "Fictional enquiry board; Collect→Scattered→Change→Action; no integration claim",
+      slides: [
+        "posts/P06/exports/P06_v1_slide-01.png",
+        "posts/P06/exports/P06_v1_slide-02.png",
+        "posts/P06/exports/P06_v1_slide-03.png",
+        "posts/P06/exports/P06_v1_slide-04.png",
+        "posts/P06/exports/P06_v1_slide-05.png",
+        "posts/P06/exports/P06_v1_slide-06.png",
+      ],
+      caption: `Collecting data and using it are different things.
+
+A hotel might hear the same guest questions every week, spread across an inbox, a spreadsheet and the front desk. The useful part is the pattern, and what a person chooses to do with it.
+
+The hotel and the enquiries in this carousel are fictional. Qiko is not claiming to connect those systems or to act on them automatically.
+
+What repeating question is sitting in your own data?`,
     },
     {
       id: "P07",
@@ -98,14 +149,16 @@
       format: "Static",
       topic: "Data is not the same as insight",
       hook: "You have the data. Do you have the insight?",
-      owner: "Developer",
       status: "Draft",
-      thumb: "posts/P07/exports/P07_v1_static.png",
-      caption: "posts/P07/caption.txt",
       claims: "posts/P07/claims.md",
-      cta: "Engagement question in caption",
-      assets: "posts/P07/exports/P07_v1_static.png",
-      notes: "Notes→Pattern→Decision diagram; framed board; 3D icons; illustrative split",
+      slides: ["posts/P07/exports/P07_v1_static.png"],
+      caption: `You have the data. Do you have the insight?
+
+A pile of separate notes is not the same as a pattern you can act on. Better questions lead to better decisions.
+
+Which business question do you wish your data could answer?
+
+The notes in the graphic are an illustration, not a client record.`,
     },
     {
       id: "P08",
@@ -113,14 +166,16 @@
       format: "Static",
       topic: "Make 2027 the year you become AI ready",
       hook: "New year. New ways to be discovered.",
-      owner: "Developer",
       status: "Draft",
-      thumb: "posts/P08/exports/P08_v1_static.png",
-      caption: "posts/P08/caption.txt",
       claims: "posts/P08/claims.md",
-      cta: "https://qiko.ai (caption only; pending Ali confirmation)",
-      assets: "posts/P08/exports/P08_v1_static.png",
-      notes: "Be found→Be clear→Be ready; Signal screenshot; 3D New Year icons",
+      slides: ["posts/P08/exports/P08_v1_static.png"],
+      caption: `Happy New Year.
+
+New year. New ways to be discovered. Make AI readiness part of your 2027 marketing plan, alongside the channels you already use.
+
+Explore Signal when you are ready to see how your business shows up in AI answers.
+→ https://qiko.ai
+(CTA destination pending Ali confirmation)`,
     },
     {
       id: "P09",
@@ -128,14 +183,30 @@
       format: "Carousel",
       topic: "Five checks for AI visibility",
       hook: "Five AI visibility checks for your business.",
-      owner: "Developer",
       status: "Draft",
-      thumb: "posts/P09/exports/P09_v1_slide-01.png",
-      caption: "posts/P09/caption.txt",
       claims: "posts/P09/claims.md",
-      cta: "https://qiko.ai (if Signal covers these checks; pending Ali)",
-      assets: "posts/P09/exports/P09_v1_slide-01 to slide-07.png",
-      notes: "Five-check diagram with 3D icons; Signal screenshot on hook/close",
+      slides: [
+        "posts/P09/exports/P09_v1_slide-01.png",
+        "posts/P09/exports/P09_v1_slide-02.png",
+        "posts/P09/exports/P09_v1_slide-03.png",
+        "posts/P09/exports/P09_v1_slide-04.png",
+        "posts/P09/exports/P09_v1_slide-05.png",
+        "posts/P09/exports/P09_v1_slide-06.png",
+        "posts/P09/exports/P09_v1_slide-07.png",
+      ],
+      caption: `Five checks worth saving before you assume an assistant can recommend you.
+
+1. Can people reach your public website?
+2. Are your services described in plain language?
+3. Do your name, address and hours match across public pages?
+4. Are your claims backed by something a reader can check?
+5. What does an AI answer actually say about you?
+
+These are diagnostic checks, not guaranteed ranking factors. The last one is a snapshot, not a verdict.
+
+Save this, share it with your team, and explore Signal if you want a structured look at the same questions.
+→ https://qiko.ai
+(CTA destination pending Ali confirmation. Use it only if the approved assessment covers these checks.)`,
     },
     {
       id: "P10",
@@ -143,14 +214,32 @@
       format: "Carousel",
       topic: "AI visibility: claim vs evidence",
       hook: "Does a beautiful website make you AI ready?",
-      owner: "Developer",
       status: "Draft",
-      thumb: "posts/P10/exports/P10_v1_slide-01.png",
-      caption: "posts/P10/caption.txt",
       claims: "posts/P10/claims.md",
-      cta: "Invite readers to test site vs AI answers (qiko.ai pending Ali)",
-      assets: "posts/P10/exports/P10_v1_slide-01 to slide-06.png",
-      notes: "Looks→Detail→Evidence; vague vs specific mockups; no score",
+      slides: [
+        "posts/P10/exports/P10_v1_slide-01.png",
+        "posts/P10/exports/P10_v1_slide-02.png",
+        "posts/P10/exports/P10_v1_slide-03.png",
+        "posts/P10/exports/P10_v1_slide-04.png",
+        "posts/P10/exports/P10_v1_slide-05.png",
+        "posts/P10/exports/P10_v1_slide-06.png",
+      ],
+      caption: `Does a beautiful website make you AI ready?
+
+Design helps people find their way. Assistants also need clear, specific information they can interpret.
+
+Try a simple test:
+1. Open your public pages.
+2. Ask one real question about your business.
+3. Compare the answer with what your site actually says.
+
+The sites in this carousel are fictional and labelled illustrative. No score is shown, and a design tweak does not guarantee a recommendation.
+
+Measure before you assume.
+→ https://qiko.ai
+(CTA destination pending Ali confirmation)
+
+#AIvisibility #Signal #Qiko`,
     },
     {
       id: "P11",
@@ -158,14 +247,29 @@
       format: "Reel",
       topic: "Two hotels one AI question",
       hook: "Two hotels. One AI question. What will the answer tell us?",
-      owner: "Developer",
       status: "Draft",
-      thumb: "posts/P11/exports/P11_v2_cover.png",
-      caption: "posts/P11/caption.txt",
       claims: "sources/P11-experiment.md",
-      cta: "https://qiko.ai (pending Ali confirmation)",
-      assets: "posts/P11/exports/P11_v2 frames + P11_v3_result (MP4 pending)",
-      notes: "Ask→Answer→Limits; redacted Gemini shot; anonymised on-art; video later",
+      slides: [
+        "posts/P11/exports/P11_v2_cover.png",
+        "posts/P11/exports/P11_v2_hook.png",
+        "posts/P11/exports/P11_v2_query.png",
+        "posts/P11/exports/P11_v3_result.png",
+        "posts/P11/exports/P11_v2_limitation.png",
+        "posts/P11/exports/P11_v2_takeaway.png",
+      ],
+      caption: `Two hotels. One AI question. What will the answer tell us?
+
+We asked Google Gemini the same family beach brief twice on 17 Dec 2026, comparing two Dubai hotels (anonymised here as Hotel A and Hotel B). Both runs preferred Hotel A for kids-club variety, connecting-room options and on-site activities.
+
+This is a snapshot, not a definitive ranking. Answers can change by model, date and settings. Always confirm connecting rooms with the hotel.
+
+Clear public details help assistants compare. Vague pages leave them guessing.
+
+Explore Signal when the CTA destination is confirmed.
+→ https://qiko.ai
+(pending Ali confirmation)
+
+#AIvisibility #Signal #Qiko #FactCheck`,
     },
     {
       id: "P12",
@@ -173,33 +277,59 @@
       format: "Reel",
       topic: "Fact or Hype: Google vs AI",
       hook: "If you rank first on Google will AI recommend you too? Fact or hype?",
-      owner: "Developer",
       status: "Draft",
-      thumb: "posts/P12/exports/P12_v2_cover.png",
-      caption: "posts/P12/caption.txt",
       claims: "sources/P12-experiment.md",
-      cta: "Share test conditions; ask next claim to test",
-      assets: "posts/P12/exports/P12_v2_cover + frames (MP4 pending)",
-      notes: "Google→AI→Verdict; logged SERP+Gemini shots; Hype; video later",
+      slides: [
+        "posts/P12/exports/P12_v2_cover.png",
+        "posts/P12/exports/P12_v2_hook.png",
+        "posts/P12/exports/P12_v2_claim.png",
+        "posts/P12/exports/P12_v2_google.png",
+        "posts/P12/exports/P12_v2_ai.png",
+        "posts/P12/exports/P12_v2_compare.png",
+        "posts/P12/exports/P12_v2_verdict.png",
+      ],
+      caption: `If you rank first on Google, will AI recommend you too? Fact or hype?
+
+We tested one query on 17 Dec 2026:
+“family friendly hotel near the beach Dubai” (Google, hl=en, gl=ae)
+
+Google surface:
+• First organic result was a Condé Nast listicle, not a hotel
+• First hotel-property organic result was Centara Mirage Beach Resort Dubai
+• A Google AI Overview table led with Rove La Mer Beach among named hotels
+
+Gemini Auto (two fresh chats, same family beach intent):
+• Both runs recommended Atlantis, The Palm
+
+Verdict for this snapshot: Hype — ranking first on Google did not automatically equal the AI recommendation.
+
+Limits: one query, one date, one model, unsigned-in. SERPs and answers change. This is not a hotel ranking.
+
+What claim should Qiko test next?
+→ https://qiko.ai
+(CTA destination pending Ali confirmation)
+
+#AIvisibility #Signal #Qiko #FactOrHype`,
     },
   ];
 
   const grid = document.getElementById("grid");
-  const drawer = document.getElementById("drawer");
+  const viewer = document.getElementById("ig-viewer");
   const searchInput = document.getElementById("search");
-  const chips = [...document.querySelectorAll(".chip[data-filter]")];
+  const mediaEl = document.getElementById("ig-media");
+  const imgEl = document.getElementById("ig-img");
+  const prevBtn = document.getElementById("ig-prev");
+  const nextBtn = document.getElementById("ig-next");
+  const dotsEl = document.getElementById("ig-dots");
+  const counterEl = document.getElementById("ig-counter");
 
-  let activeFilter = "all";
-  let query = "";
-
-  const fmtDate = (iso) => {
-    const d = new Date(`${iso}T12:00:00`);
-    return d.toLocaleDateString("en-GB", {
-      weekday: "short",
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    });
+  const state = {
+    format: "all",
+    month: "all",
+    status: "all",
+    query: "",
+    activePost: null,
+    slideIndex: 0,
   };
 
   const esc = (value) =>
@@ -209,33 +339,45 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
 
-  function updateStats() {
-    const count = (format) => POSTS.filter((p) => p.format === format).length;
-    document.getElementById("stat-total").textContent = String(POSTS.length);
-    document.getElementById("stat-static").textContent = String(count("Static"));
-    document.getElementById("stat-carousel").textContent = String(count("Carousel"));
-    document.getElementById("stat-reel").textContent = String(count("Reel"));
-    document.getElementById("stat-draft").textContent = String(
-      POSTS.filter((p) => p.status === "Draft").length
-    );
-  }
+  const fmtDate = (iso) =>
+    new Date(`${iso}T12:00:00`).toLocaleDateString("en-GB", {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+
+  const monthOf = (iso) => iso.slice(0, 7);
 
   function filteredPosts() {
-    const q = query.trim().toLowerCase();
+    const q = state.query.trim().toLowerCase();
     return POSTS.filter((post) => {
-      if (activeFilter !== "all" && post.format !== activeFilter) return false;
+      if (state.format !== "all" && post.format !== state.format) return false;
+      if (state.month !== "all" && monthOf(post.date) !== state.month) return false;
+      if (state.status !== "all" && post.status !== state.status) return false;
       if (!q) return true;
-      const hay = [post.id, post.topic, post.hook, post.format, post.status, post.notes]
+      const hay = [post.id, post.topic, post.hook, post.format, post.status, post.caption]
         .join(" ")
         .toLowerCase();
       return hay.includes(q);
     });
   }
 
+  function updateStats(visibleCount) {
+    const count = (format) => POSTS.filter((p) => p.format === format).length;
+    document.getElementById("stat-total").textContent = String(POSTS.length);
+    document.getElementById("stat-static").textContent = String(count("Static"));
+    document.getElementById("stat-carousel").textContent = String(count("Carousel"));
+    document.getElementById("stat-reel").textContent = String(count("Reel"));
+    document.getElementById("stat-visible").textContent = String(visibleCount);
+  }
+
   function renderGrid() {
     const posts = filteredPosts();
+    updateStats(posts.length);
+
     if (!posts.length) {
-      grid.innerHTML = `<p class="empty">No posts match that filter.</p>`;
+      grid.innerHTML = `<p class="empty">No posts match these filters.</p>`;
       return;
     }
 
@@ -243,90 +385,141 @@
       .map((post) => {
         const reelClass = post.format === "Reel" ? " reel" : "";
         return `
-        <button type="button" class="card" data-id="${esc(post.id)}" aria-label="Open ${esc(post.id)}">
+        <button type="button" class="card" data-id="${esc(post.id)}" aria-label="Open ${esc(post.id)} Instagram preview">
           <div class="card-media${reelClass}">
-            <img src="${esc(post.thumb)}" alt="" loading="lazy" />
+            <img src="${esc(post.slides[0])}" alt="" loading="lazy" />
             <div class="badges">
               <span class="badge">${esc(post.id)}</span>
               <span class="badge format">${esc(post.format)}</span>
-              <span class="badge status-draft">${esc(post.status)}</span>
             </div>
           </div>
           <div class="card-body">
             <span class="card-id">${esc(post.id)} · ${esc(fmtDate(post.date))}</span>
             <h2 class="card-topic">${esc(post.topic)}</h2>
             <p class="card-hook">${esc(post.hook)}</p>
-            <span class="card-date">${esc(post.owner)}</span>
           </div>
         </button>`;
       })
       .join("");
   }
 
-  function openDrawer(id) {
+  function showSlide() {
+    const post = state.activePost;
+    if (!post) return;
+    const total = post.slides.length;
+    const index = state.slideIndex;
+    imgEl.src = post.slides[index];
+    imgEl.alt = `${post.id} slide ${index + 1}`;
+
+    const multi = total > 1;
+    prevBtn.hidden = !multi;
+    nextBtn.hidden = !multi;
+    dotsEl.hidden = !multi;
+    counterEl.hidden = !multi;
+    prevBtn.disabled = index === 0;
+    nextBtn.disabled = index === total - 1;
+    counterEl.textContent = `${index + 1}/${total}`;
+    dotsEl.innerHTML = post.slides
+      .map((_, i) => `<span class="${i === index ? "on" : ""}"></span>`)
+      .join("");
+  }
+
+  function openViewer(id) {
     const post = POSTS.find((p) => p.id === id);
     if (!post) return;
 
-    document.getElementById("drawer-img").src = post.thumb;
-    document.getElementById("drawer-img").alt = `${post.id} preview`;
-    document.getElementById("drawer-kicker").textContent = `${post.id} · ${post.format} · ${post.status}`;
-    document.getElementById("drawer-title").textContent = post.topic;
-    document.getElementById("drawer-hook").textContent = post.hook;
-    document.getElementById("drawer-date").textContent = fmtDate(post.date);
-    document.getElementById("drawer-format").textContent = post.format;
-    document.getElementById("drawer-status").textContent = post.status;
-    document.getElementById("drawer-owner").textContent = post.owner;
-    document.getElementById("drawer-cta").textContent = post.cta;
-    document.getElementById("drawer-asset").textContent = post.assets;
-    document.getElementById("drawer-notes").textContent = post.notes;
+    state.activePost = post;
+    state.slideIndex = 0;
 
-    const caption = document.getElementById("drawer-caption");
-    const claims = document.getElementById("drawer-claims");
-    const open = document.getElementById("drawer-open");
-    caption.href = post.caption;
-    claims.href = post.claims;
-    open.href = post.thumb;
+    document.getElementById("ig-meta").textContent = `${post.status} · ${fmtDate(post.date)}`;
+    document.getElementById("ig-format").textContent = post.format;
+    document.getElementById("ig-caption-text").textContent = post.caption;
+    document.getElementById("ig-date").textContent = fmtDate(post.date);
+    document.getElementById("ig-id").textContent = `${post.id} · ${post.topic}`;
+    document.getElementById("ig-claims").href = post.claims;
+    document.getElementById("ig-title").textContent = `${post.id} · ${post.topic}`;
 
-    drawer.hidden = false;
+    mediaEl.classList.toggle("reel-frame", post.format === "Reel");
+    showSlide();
+
+    viewer.hidden = false;
     document.body.style.overflow = "hidden";
   }
 
-  function closeDrawer() {
-    drawer.hidden = true;
+  function closeViewer() {
+    viewer.hidden = true;
     document.body.style.overflow = "";
+    state.activePost = null;
   }
 
-  chips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      activeFilter = chip.dataset.filter || "all";
-      chips.forEach((c) => {
-        const on = c === chip;
-        c.classList.toggle("active", on);
-        c.setAttribute("aria-selected", on ? "true" : "false");
-      });
+  function stepSlide(delta) {
+    const post = state.activePost;
+    if (!post) return;
+    const next = state.slideIndex + delta;
+    if (next < 0 || next >= post.slides.length) return;
+    state.slideIndex = next;
+    showSlide();
+  }
+
+  function bindChipGroup(rootId, key, attr) {
+    const root = document.getElementById(rootId);
+    root.addEventListener("click", (event) => {
+      const chip = event.target.closest(".chip");
+      if (!chip) return;
+      state[key] = chip.dataset[attr] || "all";
+      root.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
       renderGrid();
     });
-  });
+  }
+
+  bindChipGroup("filter-format", "format", "format");
+  bindChipGroup("filter-month", "month", "month");
+  bindChipGroup("filter-status", "status", "status");
 
   searchInput.addEventListener("input", () => {
-    query = searchInput.value;
+    state.query = searchInput.value;
     renderGrid();
   });
 
   grid.addEventListener("click", (event) => {
     const card = event.target.closest(".card");
-    if (!card) return;
-    openDrawer(card.dataset.id);
+    if (card) openViewer(card.dataset.id);
   });
 
-  drawer.addEventListener("click", (event) => {
-    if (event.target.closest("[data-close]")) closeDrawer();
+  viewer.addEventListener("click", (event) => {
+    if (event.target.closest("[data-close]")) closeViewer();
   });
+
+  prevBtn.addEventListener("click", () => stepSlide(-1));
+  nextBtn.addEventListener("click", () => stepSlide(1));
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !drawer.hidden) closeDrawer();
+    if (viewer.hidden) return;
+    if (event.key === "Escape") closeViewer();
+    if (event.key === "ArrowLeft") stepSlide(-1);
+    if (event.key === "ArrowRight") stepSlide(1);
   });
 
-  updateStats();
+  // Touch swipe on media
+  let touchX = null;
+  mediaEl.addEventListener(
+    "touchstart",
+    (event) => {
+      touchX = event.changedTouches[0].clientX;
+    },
+    { passive: true }
+  );
+  mediaEl.addEventListener(
+    "touchend",
+    (event) => {
+      if (touchX == null) return;
+      const dx = event.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) < 40) return;
+      stepSlide(dx < 0 ? 1 : -1);
+    },
+    { passive: true }
+  );
+
   renderGrid();
 })();
