@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080" />
+  <title>P01 Option C (3D glow) — DRAFT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../brand/tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      font-family: var(--qiko-font-display);
+      background: #060a18;
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      padding: var(--qiko-safe);
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 70% 40% at 15% 5%, rgba(62, 200, 255, 0.28), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 95% 15%, rgba(139, 92, 246, 0.32), transparent 60%),
+        radial-gradient(ellipse 80% 45% at 50% 62%, rgba(91, 124, 250, 0.30), transparent 65%),
+        linear-gradient(180deg, #070b1c 0%, #0a1030 55%, #060a18 100%);
+    }
+    .grid-floor {
+      position: absolute;
+      left: -200px;
+      right: -200px;
+      bottom: 300px;
+      height: 520px;
+      background-image:
+        linear-gradient(rgba(120, 140, 255, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(120, 140, 255, 0.16) 1px, transparent 1px);
+      background-size: 60px 60px;
+      transform: perspective(700px) rotateX(62deg);
+      transform-origin: bottom center;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 45%, #000 70%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 45%, #000 70%, transparent 100%);
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 8px 2px rgba(160, 180, 255, 0.8);
+      opacity: 0.7;
+    }
+    .draft {
+      position: absolute;
+      top: 36px;
+      right: 36px;
+      z-index: 6;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .eyebrow {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8fd8ff;
+    }
+    .eyebrow-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #3ec8ff;
+      box-shadow: 0 0 12px 3px rgba(62, 200, 255, 0.8);
+    }
+    .headline {
+      position: relative;
+      z-index: 2;
+      margin-top: 28px;
+      max-width: 920px;
+      font-size: 96px;
+      line-height: 1.0;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      text-shadow: 0 6px 30px rgba(91, 124, 250, 0.35);
+    }
+    .headline span {
+      background: linear-gradient(90deg, #5fd6ff 0%, #7c8cff 45%, #b07bff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 18px rgba(124, 140, 255, 0.75)) drop-shadow(0 0 40px rgba(139, 92, 246, 0.45));
+    }
+    .support {
+      position: relative;
+      z-index: 2;
+      margin-top: 22px;
+      max-width: 860px;
+      font-size: 32px;
+      line-height: 1.32;
+      font-weight: 500;
+      color: rgba(226, 232, 255, 0.82);
+    }
+
+    .stage {
+      position: absolute;
+      left: var(--qiko-safe);
+      right: var(--qiko-safe);
+      top: 400px;
+      bottom: 360px;
+      z-index: 2;
+    }
+    .halo {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 760px;
+      height: 360px;
+      margin: -170px 0 0 -380px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(124, 140, 255, 0.55) 0%, rgba(139, 92, 246, 0.25) 40%, transparent 70%);
+      filter: blur(30px);
+      z-index: 0;
+    }
+    .browser-wrap {
+      position: absolute;
+      left: 50%;
+      top: 50px;
+      width: 820px;
+      margin-left: -410px;
+      transform: perspective(1400px) rotateX(14deg) rotateY(-12deg) rotateZ(2deg);
+      transform-style: preserve-3d;
+      z-index: 2;
+    }
+    .browser {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid rgba(160, 180, 255, 0.55);
+      box-shadow:
+        0 0 0 1px rgba(124, 140, 255, 0.35),
+        0 0 40px rgba(91, 124, 250, 0.55),
+        0 0 90px rgba(139, 92, 246, 0.35),
+        -30px 50px 70px rgba(0, 0, 0, 0.55);
+    }
+    .browser::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 28%, rgba(255, 255, 255, 0) 70%, rgba(124, 140, 255, 0.12) 100%);
+      pointer-events: none;
+    }
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      height: 40px;
+      padding: 0 16px;
+      background: #eef1fa;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    }
+    .dots { display: flex; gap: 7px; }
+    .dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+    .dots i:nth-child(1) { background: #ff5f57; }
+    .dots i:nth-child(2) { background: #febc2e; }
+    .dots i:nth-child(3) { background: #28c840; }
+    .url {
+      flex: 1;
+      height: 24px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+    }
+    .shot {
+      display: block;
+      width: 820px;
+      height: 426px;
+      object-fit: cover;
+      object-position: top left;
+    }
+    .reflection {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 70px;
+      margin-top: 6px;
+      border-radius: 22px;
+      overflow: hidden;
+      transform: scaleY(-1);
+      opacity: 0.1;
+      -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 85%);
+      mask-image: linear-gradient(0deg, #000 0%, transparent 85%);
+    }
+    .reflection img {
+      display: block;
+      width: 820px;
+      height: 426px;
+      object-fit: cover;
+      object-position: bottom left;
+      margin-top: -356px;
+    }
+
+    .orb {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      border-radius: 28px;
+      z-index: 4;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.22) 0%, rgba(124, 140, 255, 0.22) 55%, rgba(139, 92, 246, 0.35) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.5),
+        inset 0 -10px 20px rgba(60, 40, 160, 0.45),
+        0 0 30px rgba(124, 140, 255, 0.65),
+        0 24px 40px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+    }
+    .orb span {
+      font-size: 40px;
+      line-height: 1;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.55)) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
+    }
+    .orb-a { width: 96px; height: 96px; left: -16px; top: 14px; transform: rotate(-12deg); }
+    .orb-b { width: 104px; height: 104px; right: -16px; top: 6px; transform: rotate(12deg); }
+    .orb-c { width: 88px; height: 88px; right: -12px; bottom: 70px; transform: rotate(-8deg); }
+    .orb-d { width: 84px; height: 84px; left: -12px; bottom: 80px; transform: rotate(8deg); }
+
+    .shot-tag {
+      position: absolute;
+      left: 50%;
+      bottom: 30px;
+      transform: translateX(-50%);
+      z-index: 5;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(10, 16, 48, 0.85);
+      border: 1px solid rgba(160, 180, 255, 0.4);
+      color: #dbe4ff;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      box-shadow: 0 0 20px rgba(91, 124, 250, 0.45);
+    }
+
+    .icons {
+      position: absolute;
+      left: var(--qiko-safe);
+      right: var(--qiko-safe);
+      bottom: 210px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      z-index: 4;
+    }
+    .icon-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 28px 24px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.12) 0%, rgba(124, 140, 255, 0.08) 100%);
+      border: 1px solid rgba(160, 180, 255, 0.35);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 0 30px rgba(91, 124, 250, 0.25),
+        0 20px 40px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(10px);
+    }
+    .icon-glyph {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(95, 214, 255, 0.35), rgba(176, 123, 255, 0.35));
+      box-shadow: 0 0 18px rgba(124, 140, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      font-size: 28px;
+      line-height: 1;
+    }
+    .icon-label {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+    .footer {
+      position: absolute;
+      left: var(--qiko-safe);
+      right: var(--qiko-safe);
+      bottom: var(--qiko-safe);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 28px;
+      border-top: 1px solid rgba(160, 180, 255, 0.2);
+    }
+    .logo {
+      height: 44px;
+      width: auto;
+      display: block;
+      mix-blend-mode: screen;
+    }
+    .footer-note {
+      font-size: 20px;
+      font-weight: 600;
+      color: rgba(226, 232, 255, 0.75);
+    }
+  </style>
+</head>
+<body>
+  <main class="canvas" data-post="P01" data-option="C">
+    <div class="grid-floor" aria-hidden="true"></div>
+    <i class="star" style="left:160px;top:360px"></i>
+    <i class="star" style="left:920px;top:330px"></i>
+    <i class="star" style="left:540px;top:60px;opacity:.5"></i>
+    <i class="star" style="left:990px;top:620px;opacity:.5"></i>
+    <i class="star" style="left:70px;top:700px;opacity:.6"></i>
+
+    <div class="draft">Draft</div>
+    <div class="eyebrow"><span class="eyebrow-dot"></span> Signal</div>
+    <h1 class="headline">Is your company <span>AI ready?</span></h1>
+    <p class="support">Can AI find, understand and trust your business?</p>
+
+    <section class="stage" aria-label="Qiko Signal product screenshot">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="browser-wrap">
+        <div class="browser">
+          <div class="browser-bar" aria-hidden="true">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="url">Qiko Signal · AIO score</div>
+          </div>
+          <img class="shot" src="assets/signal-aio-score.png" alt="Qiko Signal AIO score screen asking: Are you shown, and trusted, in AI answers?" />
+        </div>
+        <div class="reflection" aria-hidden="true">
+          <img src="assets/signal-aio-score.png" alt="" />
+        </div>
+      </div>
+
+      <div class="orb orb-a" aria-hidden="true"><span>🔍</span></div>
+      <div class="orb orb-b" aria-hidden="true"><span>✨</span></div>
+      <div class="orb orb-c" aria-hidden="true"><span>🛡️</span></div>
+      <div class="orb orb-d" aria-hidden="true"><span>🧠</span></div>
+
+      <div class="shot-tag">Qiko Signal · demo workspace data</div>
+    </section>
+
+    <section class="icons" aria-label="Three readiness checks">
+      <div class="icon-card">
+        <div class="icon-glyph" aria-hidden="true">🔍</div>
+        <div class="icon-label">Find</div>
+      </div>
+      <div class="icon-card">
+        <div class="icon-glyph" aria-hidden="true">🧠</div>
+        <div class="icon-label">Understand</div>
+      </div>
+      <div class="icon-card">
+        <div class="icon-glyph" aria-hidden="true">🛡️</div>
+        <div class="icon-label">Trust</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <img class="logo" src="../../../brand/qiko-logo.png" alt="Qiko" />
+      <div class="footer-note">qiko.ai</div>
+    </footer>
+  </main>
+</body>
+</html>

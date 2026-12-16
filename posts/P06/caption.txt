@@ -1,0 +1,7 @@
+Collecting data and using it are different things.
+
+A hotel might hear the same guest questions every week, spread across an inbox, a spreadsheet and the front desk. The useful part is the pattern, and what a person chooses to do with it.
+
+The hotel and the enquiries in this carousel are fictional. Qiko is not claiming to connect those systems or to act on them automatically.
+
+What repeating question is sitting in your own data?

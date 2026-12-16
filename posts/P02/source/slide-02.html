@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <title>P02 Slide 02</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../brand/tokens.css" />
+  <link rel="stylesheet" href="../../../templates/carousel-slide.css" />
+  <link rel="stylesheet" href="../../../templates/p02-v3.css" />
+  <style>
+    .float-orb {
+      position: absolute; right: 100px; top: 560px; z-index: 3;
+      width: 140px; height: 140px; border-radius: 40px;
+      display: grid; place-items: center; font-size: 68px;
+      background: linear-gradient(145deg, #fff, #dbe4ff);
+      border: 1px solid rgba(255,255,255,.85);
+      box-shadow: 0 22px 40px rgba(91,124,250,.24);
+      transform: rotate(-8deg);
+    }
+    .blob-mid { position: absolute; right: 70px; top: 520px; width: 220px; height: 180px; border-radius: 46%; background: radial-gradient(circle, rgba(62,200,255,.28), transparent 70%); }
+  </style>
+</head>
+<body>
+  <main class="canvas">
+    <div class="draft">Draft</div>
+    <div class="topbar"><div class="eyebrow"><span class="eyebrow-dot"></span> Signal</div><div class="slide-no">02 / 06</div></div>
+    <div class="layer-tag">Layer 1 · Visibility</div>
+    <h1 class="headline question">Can AI find your business?</h1>
+    <p class="example">Aurelia Hotels can rank in search and still be missing when a traveller asks an assistant nearby.</p>
+    <div class="blob-mid"></div>
+    <div class="float-orb">🔍</div>
+    <section class="layers stack">
+      <div class="layer is-active"><span class="idx">1</span> Visibility</div>
+      <div class="layer"><span class="idx">2</span> Understanding</div>
+      <div class="layer"><span class="idx">3</span> Trust</div>
+      <div class="layer"><span class="idx">4</span> Transaction</div>
+    </section>
+    <footer class="footer"><div class="logo-chip"><img class="logo" src="../../../brand/qiko-logo.png" alt="Qiko" /></div><div class="footer-note">qiko.ai</div></footer>
+  </main>
+</body>
+</html>

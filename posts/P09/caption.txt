@@ -1,0 +1,13 @@
+Five checks worth saving before you assume an assistant can recommend you.
+
+1. Can people reach your public website?
+2. Are your services described in plain language?
+3. Do your name, address and hours match across public pages?
+4. Are your claims backed by something a reader can check?
+5. What does an AI answer actually say about you?
+
+These are diagnostic checks, not guaranteed ranking factors. The last one is a snapshot, not a verdict.
+
+Save this, share it with your team, and explore Signal if you want a structured look at the same questions.
+→ https://qiko.ai
+(CTA destination pending Ali confirmation. Use it only if the approved assessment covers these checks.)

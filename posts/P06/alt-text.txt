@@ -1,0 +1,1 @@
+Six-slide Qiko carousel asking whether a business is making the most of its data. A fictional hotel example shows guest questions collected in separate places, a repeating late-checkout pattern, and a human decision to explain the rule more clearly. It states this is not an automated Qiko feature.

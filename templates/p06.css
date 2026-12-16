@@ -1,0 +1,11 @@
+.flow {
+  position: absolute; left: var(--qiko-safe); right: var(--qiko-safe); bottom: 200px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; z-index: 4;
+}
+.flow div {
+  padding: 20px 12px; border-radius: 20px; text-align: center;
+  background: rgba(255,255,255,.88); border: 1px solid var(--qiko-line);
+  font-size: 20px; font-weight: 700;
+}
+.flow .on { color: #fff; background: var(--qiko-gradient); border-color: transparent; }
+.example { margin-top: 22px; max-width: 880px; font-size: 32px; line-height: 1.35; font-weight: 500; color: var(--qiko-ink-muted); }

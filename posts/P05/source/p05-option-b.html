@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <title>P05 Option B</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../brand/tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1080px; height: 1350px; overflow: hidden; font-family: var(--qiko-font-display); background: #070b18; color: #fff; }
+    .canvas {
+      position: relative; width: 1080px; height: 1350px; padding: 80px;
+      background:
+        radial-gradient(ellipse 45% 30% at 70% 18%, rgba(139,92,246,.35), transparent 60%),
+        radial-gradient(ellipse 40% 24% at 20% 30%, rgba(62,200,255,.2), transparent 60%),
+        #070b18;
+    }
+    .draft { position: absolute; top: 36px; right: 36px; padding: 10px 16px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); font-size: 18px; font-weight: 700; letter-spacing: .08em; }
+    .star { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #c4b5fd; }
+    h1 { margin-top: 300px; font-size: 96px; line-height: 1; font-weight: 800; letter-spacing: -.04em; }
+    h1 span { background: linear-gradient(90deg, #5fd6ff, #b07bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    p { margin-top: 32px; max-width: 760px; font-size: 34px; line-height: 1.35; color: #d5dced; font-weight: 500; }
+    footer { position: absolute; left: 80px; right: 80px; bottom: 80px; display: flex; align-items: center; justify-content: space-between; padding-top: 28px; border-top: 1px solid rgba(160,180,255,.22); }
+    .logo { height: 42px; mix-blend-mode: screen; }
+    .from { font-size: 22px; font-weight: 700; color: #b7c0d4; }
+  </style>
+</head>
+<body>
+  <main class="canvas">
+    <div class="draft">DRAFT</div>
+    <i class="star" style="top:200px;left:180px"></i>
+    <i class="star" style="top:160px;right:200px;opacity:.6"></i>
+    <i class="star" style="top:280px;right:140px;width:4px;height:4px"></i>
+    <i class="star" style="top:480px;left:120px;width:4px;height:4px;opacity:.5"></i>
+    <h1>Merry Christmas.<br /><span>With warm wishes.</span></h1>
+    <p>Wishing you a joyful festive season.</p>
+    <footer>
+      <img class="logo" src="../../../brand/qiko-logo.png" alt="Qiko" />
+      <div class="from">From the Qiko team</div>
+    </footer>
+  </main>
+</body>
+</html>

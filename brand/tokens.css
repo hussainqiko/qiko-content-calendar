@@ -1,0 +1,17 @@
+/* DRAFT tokens — replace with Ali-approved brand tokens before publish */
+:root {
+  --qiko-bg: #f4f6fb;
+  --qiko-bg-accent: #e8eefc;
+  --qiko-surface: #ffffff;
+  --qiko-ink: #0b1220;
+  --qiko-ink-muted: #4a5568;
+  --qiko-line: rgba(15, 23, 42, 0.08);
+  --qiko-cyan: #3ec8ff;
+  --qiko-blue: #5b7cfa;
+  --qiko-violet: #8b5cf6;
+  --qiko-magenta: #a855f7;
+  --qiko-gradient: linear-gradient(90deg, #3ec8ff 0%, #5b7cfa 45%, #8b5cf6 100%);
+  --qiko-safe: 80px;
+  --qiko-font-display: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --qiko-font-body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+}

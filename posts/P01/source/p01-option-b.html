@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080" />
+  <title>P01 Option B — DRAFT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../brand/tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      font-family: var(--qiko-font-display);
+      background: var(--qiko-bg);
+      color: var(--qiko-ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      padding: var(--qiko-safe);
+      background:
+        radial-gradient(ellipse 80% 45% at 80% 0%, rgba(139, 92, 246, 0.15), transparent 55%),
+        radial-gradient(ellipse 70% 45% at 0% 30%, rgba(62, 200, 255, 0.14), transparent 50%),
+        var(--qiko-bg);
+    }
+    .draft {
+      position: absolute;
+      top: 36px;
+      right: 36px;
+      z-index: 5;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(11, 18, 32, 0.88);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .lead {
+      margin-top: 28px;
+      max-width: 900px;
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 600;
+      color: var(--qiko-ink-muted);
+    }
+    .headline {
+      margin-top: 14px;
+      max-width: 920px;
+      font-size: 92px;
+      line-height: 0.98;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+    }
+    .rule {
+      margin-top: 16px;
+      width: 120px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--qiko-gradient);
+    }
+
+    .stage {
+      position: absolute;
+      left: var(--qiko-safe);
+      right: var(--qiko-safe);
+      top: 310px;
+      bottom: 360px;
+    }
+    .stage-label {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 4;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--qiko-line);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--qiko-ink-muted);
+    }
+    .blob {
+      position: absolute;
+      border-radius: 42% 58% 50% 50%;
+      filter: blur(2px);
+      opacity: 0.55;
+      z-index: 1;
+    }
+    .blob-a {
+      width: 260px; height: 180px; left: 10px; top: 80px;
+      background: linear-gradient(135deg, rgba(62, 200, 255, 0.35), rgba(91, 124, 250, 0.12));
+    }
+    .blob-b {
+      width: 240px; height: 170px; right: 0; top: 110px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.32), rgba(62, 200, 255, 0.1));
+    }
+
+    .phone {
+      position: absolute;
+      left: 120px;
+      top: 36px;
+      width: 300px;
+      height: 360px;
+      border-radius: 34px;
+      background: linear-gradient(160deg, #1a2238 0%, #0b1220 55%, #151a2e 100%);
+      box-shadow: 0 36px 70px rgba(15, 23, 42, 0.28);
+      transform: perspective(1100px) rotateY(10deg) rotateX(5deg);
+      overflow: hidden;
+      z-index: 2;
+    }
+    .phone::before {
+      content: "";
+      position: absolute;
+      top: 12px; left: 50%; width: 80px; height: 9px; margin-left: -40px;
+      border-radius: 999px; background: #070b14;
+    }
+    .phone-screen {
+      position: absolute;
+      inset: 26px 14px 14px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bubble {
+      max-width: 94%;
+      padding: 11px 12px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .bubble.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #5b7cfa, #8b5cf6);
+      color: #fff;
+      border-bottom-right-radius: 5px;
+    }
+    .bubble.ai {
+      align-self: flex-start;
+      background: #fff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-bottom-left-radius: 5px;
+    }
+    .bubble.ai strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--qiko-blue);
+    }
+
+    .signal-card {
+      position: absolute;
+      right: 20px;
+      top: 70px;
+      width: 360px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #fff, #eef2ff);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 28px 50px rgba(15, 23, 42, 0.14);
+      padding: 22px 20px;
+      transform: perspective(1000px) rotateY(-8deg) rotateX(4deg);
+      z-index: 2;
+    }
+    .signal-card h3 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .bars { display: grid; gap: 12px; }
+    .bar {
+      height: 26px;
+      border-radius: 999px;
+      background: rgba(91, 124, 250, 0.12);
+      overflow: hidden;
+    }
+    .bar > i {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--qiko-gradient);
+    }
+    .bar:nth-child(1) > i { width: 78%; }
+    .bar:nth-child(2) > i { width: 54%; }
+    .bar:nth-child(3) > i { width: 66%; }
+    .signal-note {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--qiko-ink-muted);
+    }
+
+    .orb {
+      position: absolute;
+      z-index: 3;
+      display: grid;
+      place-items: center;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #fff, #dbe4ff);
+      box-shadow: 0 16px 32px rgba(91, 124, 250, 0.22);
+      font-size: 36px;
+    }
+    .orb-a { width: 84px; height: 84px; left: 20px; top: 40px; transform: rotate(-10deg); }
+    .orb-b { width: 78px; height: 78px; right: 8px; top: 20px; transform: rotate(8deg); font-size: 34px; }
+    .orb-c { width: 72px; height: 72px; left: 40px; bottom: 10px; transform: rotate(5deg); font-size: 30px; }
+    .orb-d { width: 76px; height: 76px; right: 40px; bottom: 8px; transform: rotate(-6deg); font-size: 32px; }
+
+    .pill {
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .pill-a { left: 430px; top: 24px; transform: rotate(-4deg); }
+    .pill-b { left: 450px; bottom: 20px; transform: rotate(3deg); }
+
+    .panel {
+      position: absolute;
+      left: var(--qiko-safe);
+      right: var(--qiko-safe);
+      bottom: 200px;
+      padding: 32px 28px;
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--qiko-line);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.06);
+      z-index: 4;
+    }
+    .panel-title {
+      margin-bottom: 20px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--qiko-blue);
+    }
+    .icons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .icon-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .icon-glyph {
+      flex: 0 0 auto;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(62, 200, 255, 0.18), rgba(139, 92, 246, 0.18));
+      font-size: 24px;
+      line-height: 1;
+    }
+    .icon-label {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .footer {
+      position: absolute;
+      left: var(--qiko-safe);
+      right: var(--qiko-safe);
+      bottom: var(--qiko-safe);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 28px;
+      border-top: 1px solid var(--qiko-line);
+    }
+    .logo-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: #0b1220;
+    }
+    .logo { height: 36px; width: auto; display: block; }
+    .footer-note {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--qiko-ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="canvas" data-post="P01" data-option="B">
+    <div class="draft">Draft</div>
+    <p class="lead">Can AI find, understand and trust your business?</p>
+    <h1 class="headline">Is your company AI ready?</h1>
+    <div class="rule" aria-hidden="true"></div>
+
+    <section class="stage" aria-label="Illustrative readiness mockup">
+      <div class="stage-label">Illustrative</div>
+      <div class="blob blob-a" aria-hidden="true"></div>
+      <div class="blob blob-b" aria-hidden="true"></div>
+
+      <div class="orb orb-a" aria-hidden="true">🔍</div>
+      <div class="orb orb-b" aria-hidden="true">✨</div>
+      <div class="orb orb-c" aria-hidden="true">🛡️</div>
+      <div class="orb orb-d" aria-hidden="true">💬</div>
+      <div class="pill pill-a" aria-hidden="true">🌐 Your site</div>
+      <div class="pill pill-b" aria-hidden="true">🤖 AI answers</div>
+
+      <div class="phone" aria-hidden="true">
+        <div class="phone-screen">
+          <div class="bubble user">Can AI find this business?</div>
+          <div class="bubble ai"><strong>Assistant</strong>Looking across public information…</div>
+          <div class="bubble ai">Illustrative only · not a live score</div>
+        </div>
+      </div>
+
+      <div class="signal-card" aria-hidden="true">
+        <h3>AI readiness signals</h3>
+        <div class="bars">
+          <div class="bar"><i></i></div>
+          <div class="bar"><i></i></div>
+          <div class="bar"><i></i></div>
+        </div>
+        <div class="signal-note">Find · Understand · Trust</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Three readiness checks">
+      <div class="panel-title">Three checks</div>
+      <div class="icons">
+        <div class="icon-row">
+          <div class="icon-glyph" aria-hidden="true">🔍</div>
+          <div class="icon-label">Find</div>
+        </div>
+        <div class="icon-row">
+          <div class="icon-glyph" aria-hidden="true">🧠</div>
+          <div class="icon-label">Understand</div>
+        </div>
+        <div class="icon-row">
+          <div class="icon-glyph" aria-hidden="true">🛡️</div>
+          <div class="icon-label">Trust</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="logo-chip">
+        <img class="logo" src="../../../brand/qiko-logo.png" alt="Qiko" />
+      </div>
+      <div class="footer-note">qiko.ai</div>
+    </footer>
+  </main>
+</body>
+</html>

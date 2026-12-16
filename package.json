@@ -1,0 +1,22 @@
+{
+  "name": "qiko-content-calendar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "export:p01": "node scripts/export-png.mjs P01",
+    "export:p02": "node scripts/export-png.mjs P02",
+    "export:p03": "node scripts/export-png.mjs P03",
+    "export:p04": "node scripts/export-png.mjs P04",
+    "export:p05": "node scripts/export-png.mjs P05",
+    "export:p06": "node scripts/export-png.mjs P06",
+    "export:p07": "node scripts/export-png.mjs P07",
+    "export:p08": "node scripts/export-png.mjs P08",
+    "export:p09": "node scripts/export-png.mjs P09",
+    "build:calendar": "node scripts/build-calendar-pptx.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.57.0",
+    "pptxgenjs": "^4.0.1"
+  }
+}

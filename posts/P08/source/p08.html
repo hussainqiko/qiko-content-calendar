@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <title>P08</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../brand/tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1080px; height: 1350px; overflow: hidden; font-family: var(--qiko-font-display); background: var(--qiko-bg); color: var(--qiko-ink); }
+    .canvas {
+      position: relative; width: 1080px; height: 1350px; padding: 80px;
+      background:
+        radial-gradient(ellipse 55% 35% at 80% 18%, rgba(139,92,246,.18), transparent 60%),
+        radial-gradient(ellipse 50% 30% at 10% 12%, rgba(62,200,255,.18), transparent 55%),
+        var(--qiko-bg);
+    }
+    .draft { position: absolute; top: 36px; right: 36px; padding: 10px 16px; border-radius: 999px; background: rgba(11,18,32,.88); color: #fff; font-size: 18px; font-weight: 700; letter-spacing: .08em; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--qiko-blue); }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--qiko-gradient); }
+    .year {
+      margin-top: 80px;
+      font-size: 220px; line-height: .85; font-weight: 800; letter-spacing: -.06em;
+      background: var(--qiko-gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    h1 { margin-top: 36px; max-width: 860px; font-size: 64px; line-height: 1.05; font-weight: 800; letter-spacing: -.035em; }
+    p { margin-top: 24px; max-width: 760px; font-size: 32px; line-height: 1.35; font-weight: 500; color: var(--qiko-ink-muted); }
+    footer { position: absolute; left: 80px; right: 80px; bottom: 80px; display: flex; align-items: center; justify-content: space-between; padding-top: 28px; border-top: 1px solid var(--qiko-line); }
+    .chip { padding: 14px 18px; border-radius: 16px; background: #0b1220; }
+    .logo { height: 36px; display: block; }
+    .url { font-size: 20px; font-weight: 600; color: var(--qiko-ink-muted); }
+  </style>
+</head>
+<body>
+  <main class="canvas">
+    <div class="draft">DRAFT</div>
+    <div class="eyebrow"><span class="dot"></span> Signal</div>
+    <div class="year">2027</div>
+    <h1>New year. New ways to be discovered.</h1>
+    <p>Make AI readiness part of your 2027 plan.</p>
+    <footer>
+      <div class="chip"><img class="logo" src="../../../brand/qiko-logo.png" alt="Qiko" /></div>
+      <div class="url">qiko.ai</div>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <title>P03 — DRAFT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../brand/tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px; height: 1350px; overflow: hidden;
+      font-family: var(--qiko-font-display);
+      background: #070b18; color: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      position: relative; width: 1080px; height: 1350px; padding: 80px;
+      background:
+        radial-gradient(ellipse 70% 40% at 10% 0%, rgba(62,200,255,.22), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 18%, rgba(139,92,246,.28), transparent 55%),
+        #070b18;
+    }
+    .draft {
+      position: absolute; top: 36px; right: 36px; z-index: 5;
+      padding: 10px 16px; border-radius: 999px;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+      font-size: 18px; font-weight: 700; letter-spacing: .08em;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; margin-top: 12px;
+      font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #8fd8ff;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #3ec8ff; box-shadow: 0 0 12px #3ec8ff; }
+    h1 {
+      margin-top: 28px; max-width: 920px;
+      font-size: 64px; line-height: 1.05; font-weight: 800; letter-spacing: -.035em;
+    }
+    h1 span {
+      background: linear-gradient(90deg, #5fd6ff, #b07bff);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .paths {
+      margin-top: 36px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+    }
+    .between {
+      margin-top: 28px;
+      font-size: 28px;
+      font-weight: 600;
+      color: #d5dced;
+      max-width: 860px;
+    }
+    .card {
+      border-radius: 28px; padding: 28px 26px 30px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(160,180,255,.28);
+      min-height: 640px;
+    }
+    .tag {
+      display: inline-block; padding: 8px 14px; border-radius: 999px;
+      font-size: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      background: rgba(91,124,250,.2); color: #b9c6ff;
+    }
+    .card h2 { margin-top: 22px; font-size: 36px; letter-spacing: -.02em; }
+    .note { margin-top: 10px; font-size: 20px; color: #b7c0d4; line-height: 1.35; }
+    .row, .bubble {
+      margin-top: 16px; padding: 16px 18px; border-radius: 16px;
+      background: rgba(255,255,255,.08); font-size: 22px; font-weight: 650;
+    }
+    .row span, .bubble span { display: block; margin-top: 4px; font-size: 16px; font-weight: 500; color: #9aa6c2; }
+    .bubble.ask { background: linear-gradient(135deg, #5b7cfa, #8b5cf6); }
+    .bubble.ask span { color: rgba(255,255,255,.8); }
+    .foot-label {
+      margin-top: 22px; font-size: 18px; font-weight: 700; color: #8fd8ff;
+    }
+    footer {
+      position: absolute; left: 80px; right: 80px; bottom: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 24px; border-top: 1px solid rgba(160,180,255,.2);
+    }
+    .logo { height: 42px; mix-blend-mode: screen; }
+    .url { font-size: 20px; font-weight: 600; color: #b7c0d4; }
+  </style>
+</head>
+<body>
+  <main class="canvas">
+    <div class="draft">DRAFT</div>
+    <div class="eyebrow"><span class="dot"></span> Signal</div>
+    <h1>Ranking on Google is not the same as <span>being recommended by AI.</span></h1>
+    <section class="paths">
+      <article class="card">
+        <div class="tag">Path 1</div>
+        <h2>Search results</h2>
+        <p class="note">A list of links. Illustrative, not a live result.</p>
+        <div class="row">Aurelia Hotels<span>Beachfront hotel site</span></div>
+        <div class="row">Coastal stays<span>Travel guide</span></div>
+        <div class="row">Family hotels nearby<span>Directory page</span></div>
+        <p class="foot-label">No rank shown</p>
+      </article>
+      <article class="card">
+        <div class="tag">Path 2</div>
+        <h2>AI answer</h2>
+        <p class="note">A conversation. Illustrative, not a model output.</p>
+        <div class="bubble ask">A family-friendly hotel near the beach?<span>Traveller question</span></div>
+        <div class="bubble">An assistant may describe a few options in its own words.<span>Not the same list as search</span></div>
+        <p class="foot-label">No recommendation claimed</p>
+      </article>
+    </section>
+    <p class="between">Check both. Search and AI answers are different ways to be found.</p>
+    <footer>
+      <img class="logo" src="../../../brand/qiko-logo.png" alt="Qiko" />
+      <div class="url">qiko.ai</div>
+    </footer>
+  </main>
+</body>
+</html>

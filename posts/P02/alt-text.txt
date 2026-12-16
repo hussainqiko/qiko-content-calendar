@@ -1,0 +1,6 @@
+Slide 1: Qiko carousel cover asking whether AI can recommend you, not only find you. Draft watermark.
+Slide 2: Visibility layer highlighted. Asks if AI can find your business, with a short hotel search example.
+Slide 3: Understanding layer highlighted. Asks if AI can interpret what you offer, with a short clarity example.
+Slide 4: Trust layer highlighted. Asks if your information is reliable, with a consistency example.
+Slide 5: Transaction layer highlighted. Asks if AI can help customers take action, with a note that Signal does not enable bookings.
+Slide 6: Closing slide inviting viewers to check where their business stands via Signal on qiko.ai.

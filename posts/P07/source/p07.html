@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <title>P07</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../brand/tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1080px; height: 1350px; overflow: hidden; font-family: var(--qiko-font-display); background: var(--qiko-bg); color: var(--qiko-ink); }
+    .canvas {
+      position: relative; width: 1080px; height: 1350px; padding: 80px;
+      background:
+        radial-gradient(ellipse 70% 40% at 0% 0%, rgba(62,200,255,.16), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 10%, rgba(139,92,246,.14), transparent 50%),
+        var(--qiko-bg);
+    }
+    .draft { position: absolute; top: 36px; right: 36px; padding: 10px 16px; border-radius: 999px; background: rgba(11,18,32,.88); color: #fff; font-size: 18px; font-weight: 700; letter-spacing: .08em; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--qiko-blue); }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--qiko-gradient); }
+    h1 { margin-top: 28px; max-width: 900px; font-size: 72px; line-height: 1.02; font-weight: 800; letter-spacing: -.04em; }
+    h1 span { background: var(--qiko-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .support { margin-top: 18px; font-size: 30px; color: var(--qiko-ink-muted); font-weight: 500; }
+    .split { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card { border-radius: 28px; padding: 28px 26px; min-height: 560px; background: rgba(255,255,255,.9); border: 1px solid var(--qiko-line); }
+    .card.right { background: #0b1220; color: #fff; border-color: transparent; }
+    .tag { font-size: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--qiko-blue); }
+    .card.right .tag { color: #8fd8ff; }
+    h2 { margin-top: 14px; font-size: 32px; letter-spacing: -.02em; }
+    .line { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: #f4f6fb; font-size: 22px; font-weight: 650; }
+    .card.right .line { background: rgba(255,255,255,.08); }
+    .line span { display: block; margin-top: 4px; font-size: 16px; font-weight: 500; color: #64748b; }
+    .card.right .line span { color: #b7c0d4; }
+    footer { position: absolute; left: 80px; right: 80px; bottom: 72px; display: flex; align-items: center; justify-content: space-between; padding-top: 24px; border-top: 1px solid var(--qiko-line); }
+    .chip { padding: 14px 18px; border-radius: 16px; background: #0b1220; }
+    .logo { height: 36px; display: block; }
+    .url { font-size: 20px; font-weight: 600; color: var(--qiko-ink-muted); }
+  </style>
+</head>
+<body>
+  <main class="canvas">
+    <div class="draft">DRAFT</div>
+    <div class="eyebrow"><span class="dot"></span> Intelligence</div>
+    <h1>You have the data. <span>Do you have the insight?</span></h1>
+    <p class="support">Better questions lead to better decisions. Illustrative only.</p>
+    <section class="split">
+      <article class="card">
+        <div class="tag">Raw notes</div>
+        <h2>Separate messages</h2>
+        <div class="line">Can we leave later?<span>One guest note</span></div>
+        <div class="line">Is late checkout possible?<span>Another inbox</span></div>
+        <div class="line">Checkout time?<span>Front desk</span></div>
+      </article>
+      <article class="card right">
+        <div class="tag">Pattern</div>
+        <h2>One repeating question</h2>
+        <div class="line">Guests keep asking about checkout time.<span>The useful pattern</span></div>
+        <div class="line">Say the rule where guests already look.<span>A human decision, not a score</span></div>
+      </article>
+    </section>
+    <footer>
+      <div class="chip"><img class="logo" src="../../../brand/qiko-logo.png" alt="Qiko" /></div>
+      <div class="url">qiko.ai</div>
+    </footer>
+  </main>
+</body>
+</html>
