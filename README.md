@@ -2,6 +2,12 @@
 
 Private working repo for the 12-post Signal-led Instagram calendar (17 Dec 2026 – 15 Jan 2027).
 
+## Browse the calendar
+
+Open `index.html` locally, or the GitHub Pages site after merge:
+
+https://hussainqiko.github.io/qiko-content-calendar/
+
 ## Rebuild exports
 
 ```bash
