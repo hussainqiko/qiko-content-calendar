@@ -358,12 +358,38 @@ What claim should Qiko test next?
       day: "numeric",
     });
 
-  const monthLabel = (iso) =>
+  const weekdayLabel = (iso) =>
     new Date(`${iso}T12:00:00`).toLocaleDateString("en-GB", {
-      month: "short",
+      weekday: "short",
     });
 
+  const monthTitle = (ym) => {
+    const [y, m] = ym.split("-").map(Number);
+    return new Date(y, m - 1, 1).toLocaleDateString("en-GB", {
+      month: "long",
+      year: "numeric",
+    });
+  };
+
   const monthOf = (iso) => iso.slice(0, 7);
+
+  const toIso = (date) => {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  };
+
+  function eachDay(startIso, endIso) {
+    const days = [];
+    const cursor = new Date(`${startIso}T12:00:00`);
+    const end = new Date(`${endIso}T12:00:00`);
+    while (cursor <= end) {
+      days.push(toIso(cursor));
+      cursor.setDate(cursor.getDate() + 1);
+    }
+    return days;
+  }
 
   function filteredPosts() {
     const q = state.query.trim().toLowerCase();
@@ -471,55 +497,60 @@ What claim should Qiko test next?
   }
 
   function enableDrag(viewport, getX, setX) {
+    let pointerActive = false;
     let dragging = false;
-    let started = false;
     let startX = 0;
     let origin = 0;
     let moved = 0;
-
-    const onDown = (clientX) => {
-      dragging = true;
-      started = false;
-      moved = 0;
-      startX = clientX;
-      origin = getX();
-    };
-
-    const onMove = (clientX) => {
-      if (!dragging) return;
-      const dx = clientX - startX;
-      moved = Math.max(moved, Math.abs(dx));
-      if (!started && moved < 6) return;
-      started = true;
-      viewport.classList.add("dragging");
-      setX(origin + dx, false);
-    };
-
-    const onUp = () => {
-      if (!dragging) return;
-      dragging = false;
-      started = false;
-      viewport.classList.remove("dragging");
-      return moved;
-    };
+    let pointerId = null;
+    viewport._dragMoved = false;
 
     viewport.addEventListener("pointerdown", (event) => {
       if (event.button !== 0) return;
-      onDown(event.clientX);
-      viewport.setPointerCapture(event.pointerId);
+      pointerActive = true;
+      dragging = false;
+      moved = 0;
+      viewport._dragMoved = false;
+      startX = event.clientX;
+      origin = getX();
+      pointerId = event.pointerId;
     });
 
     viewport.addEventListener("pointermove", (event) => {
-      onMove(event.clientX);
+      if (!pointerActive || event.pointerId !== pointerId) return;
+      const dx = event.clientX - startX;
+      moved = Math.max(moved, Math.abs(dx));
+      if (!dragging && moved < 8) return;
+      if (!dragging) {
+        dragging = true;
+        viewport._dragMoved = true;
+        viewport.classList.add("dragging");
+        try {
+          viewport.setPointerCapture(event.pointerId);
+        } catch (_) {
+          /* ignore */
+        }
+      }
+      setX(origin + dx, false);
     });
 
-    viewport.addEventListener("pointerup", () => {
-      onUp();
-    });
+    const endPointer = (event) => {
+      if (!pointerActive || (event && pointerId != null && event.pointerId !== pointerId)) return;
+      if (moved > 8) viewport._dragMoved = true;
+      pointerActive = false;
+      dragging = false;
+      pointerId = null;
+      viewport.classList.remove("dragging");
+      // Keep _dragMoved true through the following click event, then clear.
+      if (viewport._dragMoved) {
+        window.setTimeout(() => {
+          viewport._dragMoved = false;
+        }, 0);
+      }
+    };
 
-    viewport.addEventListener("pointercancel", () => {
-      onUp();
-    });
+    viewport.addEventListener("pointerup", endPointer);
+    viewport.addEventListener("pointercancel", endPointer);
 
     viewport.addEventListener(
       "wheel",
@@ -531,20 +562,10 @@ What claim should Qiko test next?
       },
       { passive: false }
     );
-
-    return () => moved;
   }
 
-  const getMainMoved = enableDrag(
-    stage,
-    () => state.mainX,
-    (x, animate) => setMainX(x, animate)
-  );
-  const getNavMoved = enableDrag(
-    navTrack,
-    () => state.navX,
-    (x, animate) => setNavX(x, animate)
-  );
+  enableDrag(stage, () => state.mainX, (x, animate) => setMainX(x, animate));
+  enableDrag(navTrack, () => state.navX, (x, animate) => setNavX(x, animate));
 
   function renderTimeline() {
     const posts = filteredPosts();
@@ -560,17 +581,48 @@ What claim should Qiko test next?
     }
 
     const dateGroups = groupPostsByDate(posts);
-    navInner.innerHTML = dateGroups
-      .map((group) => {
-        const label = group.count === 1 ? "1 post" : `${group.count} posts`;
-        const ids = group.posts.map((p) => p.id).join(", ");
+    const byDate = new Map(dateGroups.map((g) => [g.date, g]));
+    const startIso = posts[0].date;
+    const endIso = posts[posts.length - 1].date;
+    const allDays = eachDay(startIso, endIso);
+
+    const months = [];
+    allDays.forEach((iso) => {
+      const ym = monthOf(iso);
+      if (!months.length || months[months.length - 1].ym !== ym) {
+        months.push({ ym, days: [] });
+      }
+      months[months.length - 1].days.push(iso);
+    });
+
+    navInner.innerHTML = months
+      .map((month) => {
+        const cells = month.days
+          .map((iso) => {
+            const group = byDate.get(iso);
+            if (!group) {
+              return `
+              <span class="nav-marker is-empty" aria-hidden="true">
+                <span class="nm-wd">${esc(weekdayLabel(iso))}</span>
+                <span class="nm-day">${esc(dayLabel(iso))}</span>
+              </span>`;
+            }
+            const label = group.count === 1 ? "1 post" : `${group.count} posts`;
+            const ids = group.posts.map((p) => p.id).join(", ");
+            return `
+            <button type="button" class="nav-marker has-post" data-date="${esc(iso)}" data-id="${esc(group.firstId)}" aria-label="${esc(fmtDate(iso))}: ${esc(label)} (${esc(ids)})">
+              <span class="nm-wd">${esc(weekdayLabel(iso))}</span>
+              <span class="nm-day">${esc(dayLabel(iso))}</span>
+              <span class="nm-count" title="${esc(label)}">${esc(String(group.count))}</span>
+            </button>`;
+          })
+          .join("");
+
         return `
-        <button type="button" class="nav-marker" data-date="${esc(group.date)}" data-id="${esc(group.firstId)}" aria-label="${esc(fmtDate(group.date))}: ${esc(label)} (${esc(ids)})">
-          <span class="nm-count" aria-hidden="true">${esc(String(group.count))}</span>
-          <span class="nm-day">${esc(dayLabel(group.date))}</span>
-          <span class="nm-mon">${esc(monthLabel(group.date))}</span>
-          <span class="nm-posts">${esc(label)}</span>
-        </button>`;
+        <section class="cal-month">
+          <p class="cal-month-label">${esc(monthTitle(month.ym))}</p>
+          <div class="cal-days">${cells}</div>
+        </section>`;
       })
       .join("");
 
@@ -607,8 +659,12 @@ What claim should Qiko test next?
     if (!post) return;
     const total = post.slides.length;
     const index = state.slideIndex;
+    const frame = imgEl.closest(".ig-frame");
+    if (frame) frame.style.aspectRatio = "";
     imgEl.src = post.slides[index];
     imgEl.alt = `${post.id} slide ${index + 1}`;
+    const openLink = document.getElementById("ig-open");
+    if (openLink) openLink.href = post.slides[index];
 
     const multi = total > 1;
     prevBtn.hidden = !multi;
@@ -635,12 +691,22 @@ What claim should Qiko test next?
     document.getElementById("ig-format").textContent = post.format;
     document.getElementById("ig-caption-text").textContent = post.caption;
     document.getElementById("ig-date").textContent = fmtDate(post.date);
-    document.getElementById("ig-id").textContent = `${post.id} · ${post.topic}`;
+    document.getElementById("ig-id").textContent = `${post.id} · ${post.format}`;
+    document.getElementById("ig-title").textContent = post.topic;
+    document.getElementById("ig-hook").textContent = post.hook;
     document.getElementById("ig-claims").href = post.claims;
-    document.getElementById("ig-title").textContent = `${post.id} · ${post.topic}`;
+    document.getElementById("ig-open").href = post.slides[0];
 
-    mediaEl.classList.toggle("reel-frame", post.format === "Reel");
+    const isReel = post.format === "Reel";
+    const postEl = viewer.querySelector(".ig-post");
+    mediaEl.classList.toggle("reel-frame", isReel);
+    mediaEl.classList.toggle("feed-frame", !isReel);
+    if (postEl) {
+      postEl.classList.toggle("is-reel", isReel);
+      postEl.classList.toggle("is-feed", !isReel);
+    }
     showSlide();
+    document.getElementById("ig-open").href = post.slides[state.slideIndex];
 
     viewer.hidden = false;
     document.body.style.overflow = "hidden";
@@ -681,32 +747,20 @@ What claim should Qiko test next?
     renderTimeline();
   });
 
-  navInner.addEventListener("click", (event) => {
-    const marker = event.target.closest(".nav-marker");
-    if (!marker) return;
-    event.preventDefault();
-    if (getNavMoved() > 8) return;
-    const id = marker.dataset.id;
-    if (!id) return;
-    setActiveId(id, true);
-  });
-
-  // Make date cards reliably clickable even when the nav track handles drag.
-  navInner.addEventListener("pointerup", (event) => {
-    const marker = event.target.closest(".nav-marker");
-    if (!marker) return;
-    if (getNavMoved() > 8) return;
-    // click event will also fire; keep this as a fallback for touch.
-    if (event.pointerType === "touch") {
-      setActiveId(marker.dataset.id, true);
-    }
-  });
-
   track.addEventListener("click", (event) => {
+    if (stage._dragMoved) return;
     const card = event.target.closest(".tl-card");
-    if (!card) return;
-    if (getMainMoved() > 8) return;
+    if (!card || !card.dataset.id) return;
+    event.preventDefault();
     openViewer(card.dataset.id);
+  });
+
+  navInner.addEventListener("click", (event) => {
+    if (navTrack._dragMoved) return;
+    const marker = event.target.closest(".nav-marker");
+    if (!marker || !marker.dataset.id) return;
+    event.preventDefault();
+    setActiveId(marker.dataset.id, true);
   });
 
   document.getElementById("nav-prev").addEventListener("click", () => {

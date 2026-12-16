@@ -27,12 +27,12 @@
     </div>
   </header>
 
-  <nav class="timeline-nav" aria-label="Timeline dates">
-    <button type="button" class="nav-arrow" id="nav-prev" aria-label="Scroll timeline left">‹</button>
+  <nav class="timeline-nav cal-nav" aria-label="Calendar dates">
+    <button type="button" class="nav-arrow" id="nav-prev" aria-label="Scroll calendar left">‹</button>
     <div class="timeline-nav-track" id="timeline-nav" tabindex="0">
-      <div class="timeline-nav-inner" id="timeline-nav-inner"></div>
+      <div class="timeline-nav-inner cal-strip" id="timeline-nav-inner"></div>
     </div>
-    <button type="button" class="nav-arrow" id="nav-next" aria-label="Scroll timeline right">›</button>
+    <button type="button" class="nav-arrow" id="nav-next" aria-label="Scroll calendar right">›</button>
   </nav>
 
   <section class="toolbar" aria-label="Filters">
@@ -71,7 +71,7 @@
       <div class="timeline-rail" aria-hidden="true"></div>
       <div class="timeline-track" id="timeline-track" aria-live="polite"></div>
     </div>
-    <p class="drag-hint" id="drag-hint">Drag timeline left or right · click a post for Instagram preview</p>
+    <p class="drag-hint" id="drag-hint">Drag timeline left or right · click a card for full preview</p>
   </main>
 
   <div id="ig-viewer" class="ig-viewer" hidden>
@@ -80,40 +80,42 @@
       <button type="button" class="ig-close" data-close aria-label="Close">×</button>
 
       <article class="ig-post">
-        <header class="ig-top">
-          <img class="ig-avatar" src="brand/qiko-logo.png" alt="" />
-          <div class="ig-user">
-            <strong>qiko.ai</strong>
-            <span id="ig-meta">Draft · Instagram</span>
-          </div>
-          <span class="ig-badge" id="ig-format">Static</span>
-        </header>
-
-        <div class="ig-media" id="ig-media">
+        <div class="ig-media feed-frame" id="ig-media">
           <button type="button" class="ig-nav ig-prev" id="ig-prev" aria-label="Previous slide" hidden>‹</button>
-          <img id="ig-img" alt="" />
+          <div class="ig-frame">
+            <img id="ig-img" alt="" />
+          </div>
           <button type="button" class="ig-nav ig-next" id="ig-next" aria-label="Next slide" hidden>›</button>
           <div class="ig-dots" id="ig-dots" hidden></div>
           <div class="ig-counter" id="ig-counter" hidden></div>
         </div>
 
-        <div class="ig-actions" aria-hidden="true">
-          <span class="ig-heart">♡</span>
-          <span>💬</span>
-          <span>✈</span>
-          <span class="ig-save">Bookmark</span>
-        </div>
+        <div class="ig-side">
+          <header class="ig-top">
+            <img class="ig-avatar" src="brand/qiko-logo.png" alt="" />
+            <div class="ig-user">
+              <strong>qiko.ai</strong>
+              <span id="ig-meta">Draft · Instagram</span>
+            </div>
+            <span class="ig-badge" id="ig-format">Static</span>
+          </header>
 
-        <div class="ig-caption-wrap">
-          <h2 class="sr-only" id="ig-title">Post caption</h2>
-          <p class="ig-caption"><strong>qiko.ai</strong> <span id="ig-caption-text"></span></p>
-          <p class="ig-date" id="ig-date"></p>
-        </div>
+          <div class="ig-side-body">
+            <p class="ig-kicker" id="ig-id"></p>
+            <h2 id="ig-title"></h2>
+            <p class="ig-hook" id="ig-hook"></p>
+            <div class="ig-caption-wrap">
+              <p class="ig-caption-label">Caption</p>
+              <p class="ig-caption" id="ig-caption-text"></p>
+              <p class="ig-date" id="ig-date"></p>
+            </div>
+          </div>
 
-        <footer class="ig-footer">
-          <span id="ig-id"></span>
-          <a id="ig-claims" class="ig-link" href="#" target="_blank" rel="noopener">Claims</a>
-        </footer>
+          <footer class="ig-footer">
+            <a id="ig-claims" class="ig-link" href="#" target="_blank" rel="noopener">Claims</a>
+            <a id="ig-open" class="ig-link primary" href="#" target="_blank" rel="noopener">Open asset</a>
+          </footer>
+        </div>
       </article>
     </div>
   </div>
