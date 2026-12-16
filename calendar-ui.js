@@ -249,14 +249,9 @@ Measure before you assume.
       hook: "Two hotels. One AI question. What will the answer tell us?",
       status: "Draft",
       claims: "sources/P11-experiment.md",
-      slides: [
-        "posts/P11/exports/P11_v2_cover.png",
-        "posts/P11/exports/P11_v2_hook.png",
-        "posts/P11/exports/P11_v2_query.png",
-        "posts/P11/exports/P11_v3_result.png",
-        "posts/P11/exports/P11_v2_limitation.png",
-        "posts/P11/exports/P11_v2_takeaway.png",
-      ],
+      video: "posts/P11/exports/P11_v1_reel.mp4",
+      poster: "posts/P11/exports/P11_v2_cover.png",
+      slides: ["posts/P11/exports/P11_v1_reel.mp4"],
       caption: `Two hotels. One AI question. What will the answer tell us?
 
 We asked Google Gemini the same family beach brief twice on 17 Dec 2026, comparing two Dubai hotels (anonymised here as Hotel A and Hotel B). Both runs preferred Hotel A for kids-club variety, connecting-room options and on-site activities.
@@ -279,15 +274,9 @@ Explore Signal when the CTA destination is confirmed.
       hook: "If you rank first on Google will AI recommend you too? Fact or hype?",
       status: "Draft",
       claims: "sources/P12-experiment.md",
-      slides: [
-        "posts/P12/exports/P12_v2_cover.png",
-        "posts/P12/exports/P12_v2_hook.png",
-        "posts/P12/exports/P12_v2_claim.png",
-        "posts/P12/exports/P12_v2_google.png",
-        "posts/P12/exports/P12_v2_ai.png",
-        "posts/P12/exports/P12_v2_compare.png",
-        "posts/P12/exports/P12_v2_verdict.png",
-      ],
+      video: "posts/P12/exports/P12_v1_reel.mp4",
+      poster: "posts/P12/exports/P12_v2_cover.png",
+      slides: ["posts/P12/exports/P12_v1_reel.mp4"],
       caption: `If you rank first on Google, will AI recommend you too? Fact or hype?
 
 We tested one query on 17 Dec 2026:
@@ -321,10 +310,37 @@ What claim should Qiko test next?
   const searchInput = document.getElementById("search");
   const mediaEl = document.getElementById("ig-media");
   const imgEl = document.getElementById("ig-img");
+  const videoEl = document.getElementById("ig-video");
   const prevBtn = document.getElementById("ig-prev");
   const nextBtn = document.getElementById("ig-next");
   const dotsEl = document.getElementById("ig-dots");
   const counterEl = document.getElementById("ig-counter");
+
+  const isVideoSrc = (src) => /\.mp4($|\?)/i.test(src || "");
+  const postThumb = (post) => post.poster || post.slides.find((s) => !isVideoSrc(s)) || post.slides[0] || "";
+  const postAsset = (post, index = 0) => {
+    if (post.video && (post.format === "Reel" || isVideoSrc(post.video))) {
+      return post.video;
+    }
+    return post.slides[index] || "";
+  };
+
+  const svgImageIcon = (size = 12) =>
+    `<svg viewBox="0 0 16 16" width="${size}" height="${size}" fill="none" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><circle cx="5.2" cy="6" r="1.2" fill="currentColor"/><path d="M2.5 11.5l3.2-3.2a1 1 0 011.3 0L10 11l1.4-1.4a1 1 0 011.3 0l1.3 1.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const svgReelIcon = (size = 12) =>
+    `<svg viewBox="0 0 16 16" width="${size}" height="${size}" fill="none" aria-hidden="true"><rect x="2" y="1.5" width="12" height="13" rx="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M6.2 5.2v5.6L11 8 6.2 5.2z" fill="currentColor"/></svg>`;
+  const formatIconHtml = (format, size = 12) =>
+    format === "Reel"
+      ? `<span class="fmt-icon is-reel" title="Reel">${svgReelIcon(size)}</span>`
+      : `<span class="fmt-icon is-image" title="${esc(format || "Image")}">${svgImageIcon(size)}</span>`;
+
+  function stopVideo() {
+    if (!videoEl) return;
+    videoEl.pause();
+    videoEl.removeAttribute("src");
+    videoEl.load();
+    videoEl.hidden = true;
+  }
 
   const state = {
     format: "all",
@@ -418,13 +434,14 @@ What claim should Qiko test next?
     navInner.style.transform = `translate3d(${state.navX}px, 0, 0)`;
   }
 
-  function setMainX(x, animate) {
+  function setMainX(x, animate, opts = {}) {
     const max = maxScroll(track, stage);
     state.mainX = -clamp(-x, 0, max);
     if (animate) track.style.transition = "transform 0.28s ease";
     else track.style.transition = "none";
     applyTransforms();
-    syncActiveFromScroll();
+    // Skip when selecting a card — sync would overwrite active before scroll settles.
+    if (opts.sync !== false) syncActiveFromScroll();
   }
 
   function setNavX(x, animate) {
@@ -472,7 +489,7 @@ What claim should Qiko test next?
       : null;
     if (card) {
       const target = -(card.offsetLeft - (stage.clientWidth - card.offsetWidth) / 2);
-      setMainX(target, true);
+      setMainX(target, true, { sync: false });
     }
     if (marker) {
       const target = -(marker.offsetLeft - (navTrack.clientWidth - marker.offsetWidth) / 2);
@@ -609,11 +626,17 @@ What claim should Qiko test next?
             }
             const label = group.count === 1 ? "1 post" : `${group.count} posts`;
             const ids = group.posts.map((p) => p.id).join(", ");
+            const hasReel = group.posts.some((p) => p.format === "Reel");
+            const hasImage = group.posts.some((p) => p.format !== "Reel");
+            const icons = [
+              hasImage ? `<span class="nm-icon nm-image">${svgImageIcon(12)}</span>` : "",
+              hasReel ? `<span class="nm-icon nm-reel">${svgReelIcon(12)}</span>` : "",
+            ].join("");
             return `
             <button type="button" class="nav-marker has-post" data-date="${esc(iso)}" data-id="${esc(group.firstId)}" aria-label="${esc(fmtDate(iso))}: ${esc(label)} (${esc(ids)})">
               <span class="nm-wd">${esc(weekdayLabel(iso))}</span>
               <span class="nm-day">${esc(dayLabel(iso))}</span>
-              <span class="nm-dot" title="${esc(label)}"></span>
+              <span class="nm-icons">${icons}</span>
             </button>`;
           })
           .join("");
@@ -632,15 +655,17 @@ What claim should Qiko test next?
         return `
         <button type="button" class="tl-card${reelClass}" data-id="${esc(post.id)}" aria-label="Open ${esc(post.id)} Instagram preview">
           <div class="tl-media">
-            <img src="${esc(post.slides[0])}" alt="" loading="lazy" draggable="false" />
+            <img src="${esc(postThumb(post))}" alt="" loading="lazy" draggable="false" />
             <div class="tl-badges">
               <span class="badge">${esc(post.id)}</span>
-              <span class="badge format">${esc(post.format)}</span>
             </div>
           </div>
           <div class="tl-body">
             <span class="tl-date">${esc(fmtDate(post.date))}</span>
-            <h2 class="tl-topic">${esc(post.topic)}</h2>
+            <div class="tl-title-row">
+              <span class="tl-format-icon">${formatIconHtml(post.format, 12)}</span>
+              <h2 class="tl-topic">${esc(post.topic)}</h2>
+            </div>
             <p class="tl-hook">${esc(post.hook)}</p>
           </div>
         </button>`;
@@ -657,15 +682,36 @@ What claim should Qiko test next?
   function showSlide() {
     const post = state.activePost;
     if (!post) return;
-    const total = post.slides.length;
-    const index = state.slideIndex;
+    const asset = postAsset(post, state.slideIndex);
+    const usingVideo = isVideoSrc(asset);
     const frame = imgEl.closest(".ig-frame");
     if (frame) frame.style.aspectRatio = "";
-    imgEl.src = post.slides[index];
-    imgEl.alt = `${post.id} slide ${index + 1}`;
-    const openLink = document.getElementById("ig-open");
-    if (openLink) openLink.href = post.slides[index];
 
+    const openLink = document.getElementById("ig-open");
+    if (openLink) openLink.href = asset;
+
+    if (usingVideo) {
+      imgEl.hidden = true;
+      imgEl.removeAttribute("src");
+      stopVideo();
+      videoEl.hidden = false;
+      videoEl.poster = post.poster || "";
+      videoEl.src = post.video || asset;
+      videoEl.play().catch(() => {});
+      prevBtn.hidden = true;
+      nextBtn.hidden = true;
+      dotsEl.hidden = true;
+      counterEl.hidden = true;
+      return;
+    }
+
+    stopVideo();
+    imgEl.hidden = false;
+    imgEl.src = asset;
+    imgEl.alt = `${post.id} slide ${state.slideIndex + 1}`;
+
+    const total = post.slides.length;
+    const index = state.slideIndex;
     const multi = total > 1;
     prevBtn.hidden = !multi;
     nextBtn.hidden = !multi;
@@ -695,9 +741,9 @@ What claim should Qiko test next?
     document.getElementById("ig-title").textContent = post.topic;
     document.getElementById("ig-hook").textContent = post.hook;
     document.getElementById("ig-claims").href = post.claims;
-    document.getElementById("ig-open").href = post.slides[0];
+    document.getElementById("ig-open").href = postAsset(post, 0);
 
-    const isReel = post.format === "Reel";
+    const isReel = post.format === "Reel" || Boolean(post.video);
     const postEl = viewer.querySelector(".ig-post");
     mediaEl.classList.toggle("reel-frame", isReel);
     mediaEl.classList.toggle("feed-frame", !isReel);
@@ -706,13 +752,15 @@ What claim should Qiko test next?
       postEl.classList.toggle("is-feed", !isReel);
     }
     showSlide();
-    document.getElementById("ig-open").href = post.slides[state.slideIndex];
+    document.getElementById("ig-open").href = postAsset(post, state.slideIndex);
 
     viewer.hidden = false;
     document.body.style.overflow = "hidden";
   }
 
   function closeViewer() {
+    stopVideo();
+    imgEl.hidden = false;
     viewer.hidden = true;
     document.body.style.overflow = "";
     state.activePost = null;
@@ -782,6 +830,7 @@ What claim should Qiko test next?
     const card = event.target.closest(".tl-card");
     if (!card || !card.dataset.id) return;
     event.preventDefault();
+    setActiveId(card.dataset.id, true);
     openViewer(card.dataset.id);
   });
 

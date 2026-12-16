@@ -124,22 +124,22 @@ body.app-shell {
 /* Top calendar navigation */
 .timeline-nav {
   max-width: 1280px;
-  margin: 2px auto 0;
+  margin: 4px auto 0;
   padding: 0 16px;
   display: grid;
-  grid-template-columns: 28px 1fr 28px;
-  gap: 4px;
+  grid-template-columns: 32px 1fr 32px;
+  gap: 6px;
   align-items: center;
 }
 
 .nav-arrow {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   color: var(--qiko-ink-muted);
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -198,18 +198,18 @@ body.app-shell {
 
 .cal-days {
   display: flex;
-  gap: 2px;
+  gap: 4px;
 }
 
 .nav-marker {
   appearance: none;
   position: relative;
   flex: 0 0 auto;
-  width: 32px;
+  width: 40px;
   min-height: 0;
-  padding: 2px 0 4px;
+  padding: 4px 0 6px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   color: var(--qiko-ink);
   font: inherit;
@@ -253,7 +253,7 @@ body.app-shell {
 
 .nav-marker .nm-wd {
   display: block;
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 650;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -263,32 +263,40 @@ body.app-shell {
 
 .nav-marker .nm-day {
   display: block;
-  margin-top: 2px;
-  font-size: 0.8rem;
+  margin-top: 3px;
+  font-size: 0.92rem;
   font-weight: 750;
   letter-spacing: -0.02em;
   line-height: 1;
 }
 
-.nav-marker .nm-count {
-  display: none;
+.nav-marker .nm-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  margin-top: 4px;
+  min-height: 12px;
+  color: var(--qiko-blue);
 }
 
-.nav-marker.has-post .nm-dot {
-  display: block;
-  width: 3px;
-  height: 3px;
-  margin: 4px auto 0;
-  border-radius: 50%;
-  background: var(--qiko-blue);
+.nav-marker .nm-icon svg {
+  width: 12px;
+  height: 12px;
 }
 
-.nav-marker.active .nm-dot {
-  background: var(--qiko-blue);
+.nav-marker .nm-icon {
+  display: inline-flex;
+  line-height: 0;
+  opacity: 0.85;
 }
 
-.nav-marker .nm-dot {
-  display: none;
+.nav-marker.active .nm-icons {
+  color: var(--qiko-blue);
+}
+
+.nav-marker.has-post:hover .nm-icons {
+  opacity: 1;
 }
 
 .toolbar {
@@ -422,8 +430,8 @@ body.app-shell {
 
 .timeline-track {
   display: flex;
-  align-items: stretch;
-  gap: 14px;
+  align-items: center;
+  gap: 12px;
   height: 100%;
   width: max-content;
   padding: 0 24px;
@@ -435,7 +443,8 @@ body.app-shell {
 .tl-card {
   appearance: none;
   position: relative;
-  height: 100%;
+  height: 82%;
+  max-height: 100%;
   width: auto;
   aspect-ratio: 4 / 5;
   flex: 0 0 auto;
@@ -443,24 +452,33 @@ body.app-shell {
   flex-direction: column;
   text-align: left;
   padding: 0;
-  border: 1px solid var(--qiko-line);
-  border-radius: 16px;
+  border: 2px solid var(--qiko-line);
+  border-radius: 14px;
   overflow: hidden;
   background: rgba(255, 255, 255, 0.94);
   cursor: pointer;
   font: inherit;
   color: inherit;
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .tl-card.is-reel { aspect-ratio: 9 / 16; }
 
 .tl-card:hover,
-.tl-card:focus-visible,
+.tl-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(91, 124, 250, 0.45);
+  box-shadow: 0 14px 30px rgba(91, 124, 250, 0.14);
+  outline: none;
+}
+
 .tl-card.active {
   transform: translateY(-3px);
-  box-shadow: 0 18px 36px rgba(91, 124, 250, 0.18);
+  border-color: var(--qiko-blue);
+  box-shadow:
+    0 0 0 1px var(--qiko-blue),
+    0 16px 34px rgba(91, 124, 250, 0.22);
   outline: none;
 }
 
@@ -519,8 +537,36 @@ body.app-shell {
   color: var(--qiko-blue);
 }
 
+.tl-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tl-format-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  color: var(--qiko-blue);
+  line-height: 0;
+}
+
+.tl-card.is-reel .tl-format-icon {
+  color: #7c3aed;
+}
+
+.tl-format-icon .fmt-icon {
+  display: inline-flex;
+  line-height: 0;
+}
+
 .tl-topic {
   margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -641,8 +687,9 @@ body.app-shell {
   border-radius: 0;
 }
 
-/* Full image height visible — size by height, width follows ratio. */
-.ig-media img {
+/* Full media height visible — size by height, width follows ratio. */
+.ig-media img,
+.ig-media video {
   display: block;
   height: 100%;
   width: auto;
@@ -655,7 +702,18 @@ body.app-shell {
   box-shadow: none;
 }
 
-.ig-media.reel-frame img {
+/* Author display:block must not override the hidden attribute. */
+.ig-media img[hidden],
+.ig-media video[hidden] {
+  display: none !important;
+}
+
+.ig-media video {
+  outline: none;
+}
+
+.ig-media.reel-frame img,
+.ig-media.reel-frame video {
   border-radius: 0;
   box-shadow: none;
 }
@@ -924,7 +982,7 @@ body.app-shell {
 }
 
 @media (max-width: 560px) {
-  .nav-marker { width: 30px; }
+  .nav-marker { width: 36px; }
   .ig-shell { padding: 8px; }
   .ig-post { border-radius: 16px; }
 }
