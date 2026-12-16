@@ -18,22 +18,22 @@
       <img class="brand-logo" src="brand/qiko-logo.png" alt="Qiko" />
       <div>
         <p class="eyebrow"><span class="dot"></span> Signal-led Instagram calendar</p>
-        <h1>Content Calendar</h1>
+        <h1>Content Timeline</h1>
       </div>
     </div>
     <div class="header-meta">
       <p class="range">17 Dec 2026 – 15 Jan 2027</p>
-      <p class="sub">12 posts · Draft · Ali gate before publish</p>
+      <p class="sub"><span id="stat-visible">12</span> showing · Draft · Ali gate</p>
     </div>
   </header>
 
-  <section class="stats" aria-label="Calendar summary">
-    <article class="stat"><strong id="stat-total">12</strong><span>Posts</span></article>
-    <article class="stat"><strong id="stat-static">0</strong><span>Static</span></article>
-    <article class="stat"><strong id="stat-carousel">0</strong><span>Carousel</span></article>
-    <article class="stat"><strong id="stat-reel">0</strong><span>Reel</span></article>
-    <article class="stat"><strong id="stat-visible">0</strong><span>Showing</span></article>
-  </section>
+  <nav class="timeline-nav" aria-label="Timeline dates">
+    <button type="button" class="nav-arrow" id="nav-prev" aria-label="Scroll timeline left">‹</button>
+    <div class="timeline-nav-track" id="timeline-nav" tabindex="0">
+      <div class="timeline-nav-inner" id="timeline-nav-inner"></div>
+    </div>
+    <button type="button" class="nav-arrow" id="nav-next" aria-label="Scroll timeline right">›</button>
+  </nav>
 
   <section class="toolbar" aria-label="Filters">
     <div class="filter-block">
@@ -66,8 +66,12 @@
     </label>
   </section>
 
-  <main>
-    <div id="grid" class="grid" aria-live="polite"></div>
+  <main class="timeline-main">
+    <div class="timeline-stage" id="timeline-stage">
+      <div class="timeline-rail" aria-hidden="true"></div>
+      <div class="timeline-track" id="timeline-track" aria-live="polite"></div>
+    </div>
+    <p class="drag-hint" id="drag-hint">Drag timeline left or right · click a post for Instagram preview</p>
   </main>
 
   <div id="ig-viewer" class="ig-viewer" hidden>

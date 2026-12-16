@@ -313,7 +313,10 @@ What claim should Qiko test next?
     },
   ];
 
-  const grid = document.getElementById("grid");
+  const track = document.getElementById("timeline-track");
+  const stage = document.getElementById("timeline-stage");
+  const navTrack = document.getElementById("timeline-nav");
+  const navInner = document.getElementById("timeline-nav-inner");
   const viewer = document.getElementById("ig-viewer");
   const searchInput = document.getElementById("search");
   const mediaEl = document.getElementById("ig-media");
@@ -328,8 +331,11 @@ What claim should Qiko test next?
     month: "all",
     status: "all",
     query: "",
+    activeId: null,
     activePost: null,
     slideIndex: 0,
+    mainX: 0,
+    navX: 0,
   };
 
   const esc = (value) =>
@@ -345,6 +351,16 @@ What claim should Qiko test next?
       day: "numeric",
       month: "short",
       year: "numeric",
+    });
+
+  const dayLabel = (iso) =>
+    new Date(`${iso}T12:00:00`).toLocaleDateString("en-GB", {
+      day: "numeric",
+    });
+
+  const monthLabel = (iso) =>
+    new Date(`${iso}T12:00:00`).toLocaleDateString("en-GB", {
+      month: "short",
     });
 
   const monthOf = (iso) => iso.slice(0, 7);
@@ -363,44 +379,197 @@ What claim should Qiko test next?
     });
   }
 
-  function updateStats(visibleCount) {
-    const count = (format) => POSTS.filter((p) => p.format === format).length;
-    document.getElementById("stat-total").textContent = String(POSTS.length);
-    document.getElementById("stat-static").textContent = String(count("Static"));
-    document.getElementById("stat-carousel").textContent = String(count("Carousel"));
-    document.getElementById("stat-reel").textContent = String(count("Reel"));
-    document.getElementById("stat-visible").textContent = String(visibleCount);
+  function clamp(value, min, max) {
+    return Math.min(max, Math.max(min, value));
   }
 
-  function renderGrid() {
+  function maxScroll(inner, viewport) {
+    return Math.max(0, inner.scrollWidth - viewport.clientWidth);
+  }
+
+  function applyTransforms() {
+    track.style.transform = `translate3d(${state.mainX}px, 0, 0)`;
+    navInner.style.transform = `translate3d(${state.navX}px, 0, 0)`;
+  }
+
+  function setMainX(x, animate) {
+    const max = maxScroll(track, stage);
+    state.mainX = -clamp(-x, 0, max);
+    if (animate) track.style.transition = "transform 0.28s ease";
+    else track.style.transition = "none";
+    applyTransforms();
+    syncActiveFromScroll();
+  }
+
+  function setNavX(x, animate) {
+    const max = maxScroll(navInner, navTrack);
+    state.navX = -clamp(-x, 0, max);
+    if (animate) navInner.style.transition = "transform 0.28s ease";
+    else navInner.style.transition = "none";
+    applyTransforms();
+  }
+
+  function syncActiveFromScroll() {
+    const cards = [...track.querySelectorAll(".tl-card")];
+    if (!cards.length) return;
+    const center = stage.clientWidth / 2;
+    let best = cards[0];
+    let bestDist = Infinity;
+    cards.forEach((card) => {
+      const rect = card.getBoundingClientRect();
+      const mid = rect.left + rect.width / 2;
+      const dist = Math.abs(mid - center);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = card;
+      }
+    });
+    setActiveId(best.dataset.id, false);
+  }
+
+  function setActiveId(id, scrollTo) {
+    state.activeId = id;
+    track.querySelectorAll(".tl-card").forEach((card) => {
+      card.classList.toggle("active", card.dataset.id === id);
+    });
+    navInner.querySelectorAll(".nav-marker").forEach((marker) => {
+      marker.classList.toggle("active", marker.dataset.id === id);
+    });
+
+    if (!scrollTo) return;
+    const card = track.querySelector(`.tl-card[data-id="${id}"]`);
+    const marker = navInner.querySelector(`.nav-marker[data-id="${id}"]`);
+    if (card) {
+      const target = -(card.offsetLeft - (stage.clientWidth - card.offsetWidth) / 2);
+      setMainX(target, true);
+    }
+    if (marker) {
+      const target = -(marker.offsetLeft - (navTrack.clientWidth - marker.offsetWidth) / 2);
+      setNavX(target, true);
+    }
+  }
+
+  function enableDrag(viewport, getX, setX) {
+    let dragging = false;
+    let startX = 0;
+    let origin = 0;
+    let moved = 0;
+
+    const onDown = (clientX) => {
+      dragging = true;
+      moved = 0;
+      startX = clientX;
+      origin = getX();
+      viewport.classList.add("dragging");
+    };
+
+    const onMove = (clientX) => {
+      if (!dragging) return;
+      const dx = clientX - startX;
+      moved = Math.max(moved, Math.abs(dx));
+      setX(origin + dx, false);
+    };
+
+    const onUp = () => {
+      if (!dragging) return;
+      dragging = false;
+      viewport.classList.remove("dragging");
+      return moved;
+    };
+
+    viewport.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0) return;
+      onDown(event.clientX);
+      viewport.setPointerCapture(event.pointerId);
+    });
+
+    viewport.addEventListener("pointermove", (event) => {
+      onMove(event.clientX);
+    });
+
+    viewport.addEventListener("pointerup", () => {
+      onUp();
+    });
+
+    viewport.addEventListener("pointercancel", () => {
+      onUp();
+    });
+
+    viewport.addEventListener(
+      "wheel",
+      (event) => {
+        if (Math.abs(event.deltaX) < Math.abs(event.deltaY) && Math.abs(event.deltaY) < 2) return;
+        event.preventDefault();
+        const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+        setX(getX() - delta, false);
+      },
+      { passive: false }
+    );
+
+    return () => moved;
+  }
+
+  const getMainMoved = enableDrag(
+    stage,
+    () => state.mainX,
+    (x, animate) => setMainX(x, animate)
+  );
+  const getNavMoved = enableDrag(
+    navTrack,
+    () => state.navX,
+    (x, animate) => setNavX(x, animate)
+  );
+
+  function renderTimeline() {
     const posts = filteredPosts();
-    updateStats(posts.length);
+    document.getElementById("stat-visible").textContent = String(posts.length);
 
     if (!posts.length) {
-      grid.innerHTML = `<p class="empty">No posts match these filters.</p>`;
+      navInner.innerHTML = "";
+      track.innerHTML = `<p class="empty">No posts match these filters.</p>`;
+      state.mainX = 0;
+      state.navX = 0;
+      applyTransforms();
       return;
     }
 
-    grid.innerHTML = posts
+    navInner.innerHTML = posts
+      .map(
+        (post) => `
+        <button type="button" class="nav-marker" data-id="${esc(post.id)}" aria-label="Jump to ${esc(post.id)}">
+          <span class="nm-id">${esc(post.id)}</span>
+          <span class="nm-day">${esc(dayLabel(post.date))}</span>
+          <span class="nm-mon">${esc(monthLabel(post.date))}</span>
+        </button>`
+      )
+      .join("");
+
+    track.innerHTML = posts
       .map((post) => {
         const reelClass = post.format === "Reel" ? " reel" : "";
         return `
-        <button type="button" class="card" data-id="${esc(post.id)}" aria-label="Open ${esc(post.id)} Instagram preview">
-          <div class="card-media${reelClass}">
-            <img src="${esc(post.slides[0])}" alt="" loading="lazy" />
-            <div class="badges">
+        <button type="button" class="tl-card" data-id="${esc(post.id)}" aria-label="Open ${esc(post.id)} Instagram preview">
+          <div class="tl-media${reelClass}">
+            <img src="${esc(post.slides[0])}" alt="" loading="lazy" draggable="false" />
+            <div class="tl-badges">
               <span class="badge">${esc(post.id)}</span>
               <span class="badge format">${esc(post.format)}</span>
             </div>
           </div>
-          <div class="card-body">
-            <span class="card-id">${esc(post.id)} · ${esc(fmtDate(post.date))}</span>
-            <h2 class="card-topic">${esc(post.topic)}</h2>
-            <p class="card-hook">${esc(post.hook)}</p>
+          <div class="tl-body">
+            <span class="tl-date">${esc(fmtDate(post.date))}</span>
+            <h2 class="tl-topic">${esc(post.topic)}</h2>
+            <p class="tl-hook">${esc(post.hook)}</p>
           </div>
         </button>`;
       })
       .join("");
+
+    state.mainX = 0;
+    state.navX = 0;
+    applyTransforms();
+    const firstId = posts[0].id;
+    setActiveId(state.activeId && posts.some((p) => p.id === state.activeId) ? state.activeId : firstId, false);
   }
 
   function showSlide() {
@@ -430,6 +599,7 @@ What claim should Qiko test next?
 
     state.activePost = post;
     state.slideIndex = 0;
+    setActiveId(id, true);
 
     document.getElementById("ig-meta").textContent = `${post.status} · ${fmtDate(post.date)}`;
     document.getElementById("ig-format").textContent = post.format;
@@ -468,7 +638,7 @@ What claim should Qiko test next?
       if (!chip) return;
       state[key] = chip.dataset[attr] || "all";
       root.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
-      renderGrid();
+      renderTimeline();
     });
   }
 
@@ -478,12 +648,31 @@ What claim should Qiko test next?
 
   searchInput.addEventListener("input", () => {
     state.query = searchInput.value;
-    renderGrid();
+    renderTimeline();
   });
 
-  grid.addEventListener("click", (event) => {
-    const card = event.target.closest(".card");
-    if (card) openViewer(card.dataset.id);
+  navInner.addEventListener("click", (event) => {
+    const marker = event.target.closest(".nav-marker");
+    if (!marker) return;
+    if (getNavMoved() > 8) return;
+    setActiveId(marker.dataset.id, true);
+  });
+
+  track.addEventListener("click", (event) => {
+    const card = event.target.closest(".tl-card");
+    if (!card) return;
+    if (getMainMoved() > 8) return;
+    openViewer(card.dataset.id);
+  });
+
+  document.getElementById("nav-prev").addEventListener("click", () => {
+    setMainX(state.mainX + Math.min(320, stage.clientWidth * 0.7), true);
+    setNavX(state.navX + Math.min(220, navTrack.clientWidth * 0.55), true);
+  });
+
+  document.getElementById("nav-next").addEventListener("click", () => {
+    setMainX(state.mainX - Math.min(320, stage.clientWidth * 0.7), true);
+    setNavX(state.navX - Math.min(220, navTrack.clientWidth * 0.55), true);
   });
 
   viewer.addEventListener("click", (event) => {
@@ -494,13 +683,22 @@ What claim should Qiko test next?
   nextBtn.addEventListener("click", () => stepSlide(1));
 
   document.addEventListener("keydown", (event) => {
-    if (viewer.hidden) return;
-    if (event.key === "Escape") closeViewer();
-    if (event.key === "ArrowLeft") stepSlide(-1);
-    if (event.key === "ArrowRight") stepSlide(1);
+    if (!viewer.hidden) {
+      if (event.key === "Escape") closeViewer();
+      if (event.key === "ArrowLeft") stepSlide(-1);
+      if (event.key === "ArrowRight") stepSlide(1);
+      return;
+    }
+    if (event.key === "ArrowLeft") {
+      setMainX(state.mainX + 280, true);
+      setNavX(state.navX + 160, true);
+    }
+    if (event.key === "ArrowRight") {
+      setMainX(state.mainX - 280, true);
+      setNavX(state.navX - 160, true);
+    }
   });
 
-  // Touch swipe on media
   let touchX = null;
   mediaEl.addEventListener(
     "touchstart",
@@ -521,5 +719,11 @@ What claim should Qiko test next?
     { passive: true }
   );
 
-  renderGrid();
+  window.addEventListener("resize", () => {
+    setMainX(state.mainX, false);
+    setNavX(state.navX, false);
+  });
+
+  renderTimeline();
 })();
+
