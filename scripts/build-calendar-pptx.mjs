@@ -258,10 +258,10 @@ s3.addTable(
   makeTable([
     ["P07", "30 Dec", "Static", "Data is not the same as insight", "Intelligence / engagement", "Briefed · Batch 2"],
     ["P08", "1 Jan", "Static", "Make 2027 the year you become AI ready", "Signal / awareness", "Briefed · Batch 2"],
-    ["P09", "4 Jan", "Carousel (7)", "Five checks for AI visibility", "Signal / saves", "Briefed · Batch 3"],
-    ["P10", "7 Jan", "Carousel (6)", "AI visibility: claim vs evidence", "Signal / trust", "Briefed · Batch 3"],
-    ["P11", "11 Jan", "Reel (25-40s)", "Two hotels, one AI question", "Signal / experiment", "Briefed · Reels last"],
-    ["P12", "15 Jan", "Reel (35-45s)", "Fact or Hype: Google vs AI", "Signal / retention", "Briefed · Reels last"],
+    ["P09", "4 Jan", "Carousel (7)", "Five checks for AI visibility", "Signal / saves", "Draft · Batch 3"],
+    ["P10", "7 Jan", "Carousel (6)", "AI visibility: claim vs evidence", "Signal / trust", "Draft · Batch 3"],
+    ["P11", "11 Jan", "Reel (25-40s)", "Two hotels, one AI question", "Signal / experiment", "Draft · Experiment logged"],
+    ["P12", "15 Jan", "Reel (35-45s)", "Fact or Hype: Google vs AI", "Signal / retention", "Draft · Verdict Hype"],
   ]),
   {
     x: 0.55, y: 1.3, w: 12.23, h: 4.35,

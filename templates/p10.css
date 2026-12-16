@@ -1,0 +1,235 @@
+/* P10 — claim vs evidence: two labelled illustrative site mockups */
+
+.compare {
+  position: absolute;
+  left: var(--qiko-safe);
+  right: var(--qiko-safe);
+  bottom: 200px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  z-index: 4;
+}
+
+.site {
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--qiko-line);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+}
+
+.site.solo {
+  grid-column: 1 / -1;
+  max-width: 640px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.site-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 14px;
+  background: #f1f3f9;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+.site-bar .dots {
+  display: flex;
+  gap: 6px;
+}
+
+.site-bar .dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: block;
+}
+
+.site-bar .dots i:nth-child(1) { background: #ff5f57; }
+.site-bar .dots i:nth-child(2) { background: #febc2e; }
+.site-bar .dots i:nth-child(3) { background: #28c840; }
+
+.site-bar .url {
+  flex: 1;
+  height: 20px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.site-body {
+  padding: 22px 20px 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.site-label {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.site.vague .site-label {
+  background: rgba(148, 163, 184, 0.2);
+  color: #475569;
+}
+
+.site.specific .site-label {
+  background: rgba(91, 124, 250, 0.14);
+  color: var(--qiko-blue);
+}
+
+.site-title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--qiko-ink);
+}
+
+.site-copy {
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--qiko-ink-muted);
+}
+
+.site.vague .site-copy {
+  color: #94a3b8;
+}
+
+.site-facts {
+  margin-top: 6px;
+  display: grid;
+  gap: 8px;
+}
+
+.site-facts li {
+  list-style: none;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(62, 200, 255, 0.1), rgba(139, 92, 246, 0.1));
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--qiko-ink);
+}
+
+.site.vague .hero-block {
+  height: 88px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+}
+
+.site.specific .hero-block {
+  height: 72px;
+  border-radius: 14px;
+  background: var(--qiko-gradient);
+  opacity: 0.85;
+}
+
+.site-tag {
+  margin-top: auto;
+  font-size: 15px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.pill {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(11, 18, 32, 0.88);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.test-card {
+  position: absolute;
+  left: var(--qiko-safe);
+  right: var(--qiko-safe);
+  bottom: 200px;
+  padding: 32px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--qiko-line);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.06);
+  z-index: 4;
+}
+
+.test-card ol {
+  margin-top: 18px;
+  display: grid;
+  gap: 14px;
+  padding-left: 0;
+}
+
+.test-card li {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 14px;
+  align-items: start;
+  font-size: 28px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--qiko-ink);
+}
+
+.test-card .n {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--qiko-gradient);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.takeaway {
+  position: absolute;
+  left: var(--qiko-safe);
+  right: var(--qiko-safe);
+  bottom: 200px;
+  padding: 36px 32px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--qiko-line);
+  z-index: 4;
+}
+
+.takeaway .cta-line {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.takeaway .note {
+  margin-top: 16px;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--qiko-ink-muted);
+  line-height: 1.35;
+}

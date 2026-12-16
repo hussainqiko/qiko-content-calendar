@@ -24,9 +24,11 @@ node scripts/export-png.mjs P01 option-a
 
 - **Calendar (`calendar.csv` & `calendar/Qiko_Content_Calendar_P01_to_P12.pptx`)** covers all 12 core posts (P01–P12, 17 Dec 2026 – 15 Jan 2027).
 - **P01** Option A format approved (v3 base → `v9` with realistic fictional brand **Aurelia Hotels**). Marked DRAFT pending Ali publish approval.
-- **P02** six-slide carousel + contact sheet drafted. Marked DRAFT.
-- **P03–P12** briefed in calendar & PPTX; production starts after Ali approves P01 and P02.
-- Do not publish without approval.
+- **P02–P09** drafted (statics + carousels + contact sheets where applicable). Marked DRAFT.
+- **P10** six-slide claim-vs-evidence carousel drafted (vague vs specific illustrative sites). Marked DRAFT.
+- **P11** reel drafted: documented Gemini experiment (2 consistent runs), anonymised Hotel A/B frames, cover, storyboard, caption. Rebuild with `npm run export:p11`.
+- **P12** reel drafted: logged Google vs Gemini comparison; verdict **Hype** for automatic equivalence in this snapshot. Rebuild with `npm run export:p12`.
+- Full P01–P12 draft set now exists. Do not publish without Ali approval.
 
 ## Brand
 

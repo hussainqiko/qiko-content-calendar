@@ -1,0 +1,109 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  font-family: var(--qiko-font-display);
+  background: var(--qiko-bg);
+  color: var(--qiko-ink);
+  -webkit-font-smoothing: antialiased;
+}
+.canvas {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  padding: 96px 80px;
+  background:
+    radial-gradient(ellipse 100% 50% at 15% 8%, rgba(62, 200, 255, 0.18), transparent 55%),
+    radial-gradient(ellipse 80% 45% at 95% 18%, rgba(139, 92, 246, 0.16), transparent 50%),
+    radial-gradient(ellipse 70% 40% at 50% 100%, rgba(91, 124, 250, 0.12), transparent 55%),
+    var(--qiko-bg);
+}
+.draft {
+  position: absolute;
+  top: 48px;
+  right: 48px;
+  z-index: 5;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(11, 18, 32, 0.88);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-right: 160px;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--qiko-blue);
+}
+.eyebrow-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--qiko-gradient);
+}
+.frame-no {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--qiko-ink-muted);
+}
+.headline {
+  margin-top: 64px;
+  max-width: 920px;
+  font-size: 78px;
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.headline .grad {
+  background: var(--qiko-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.support {
+  margin-top: 28px;
+  max-width: 900px;
+  font-size: 36px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--qiko-ink-muted);
+}
+.footer {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  bottom: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 28px;
+  border-top: 1px solid var(--qiko-line);
+}
+.logo-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #0b1220;
+}
+.logo { height: 36px; width: auto; display: block; }
+.footer-note {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--qiko-ink-muted);
+}

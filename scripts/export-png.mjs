@@ -19,10 +19,15 @@ const jobs = {
     { label: "option-b", html: "posts/P01/source/p01-option-b.html" },
     { label: "option-c", html: "posts/P01/source/p01-option-c.html" },
   ],
+  P10: [1, 2, 3, 4, 5, 6].map((n) => {
+    const id = String(n).padStart(2, "0");
+    return { label: `slide-${id}`, html: `posts/P10/source/slide-${id}.html` };
+  }),
   P09: [1, 2, 3, 4, 5, 6, 7].map((n) => {
     const id = String(n).padStart(2, "0");
     return { label: `slide-${id}`, html: `posts/P09/source/slide-${id}.html` };
   }),
+
   P08: [{ label: "static", html: "posts/P08/source/p08.html" }],
   P07: [{ label: "static", html: "posts/P07/source/p07.html" }],
   P06: [1, 2, 3, 4, 5, 6].map((n) => {
@@ -117,7 +122,7 @@ for (const job of selected) {
   anyChanged ||= saved.changed;
 }
 
-if ((postId === "P02" || postId === "P04" || postId === "P06" || postId === "P09") && !onlyLabel) {
+if ((postId === "P02" || postId === "P04" || postId === "P06" || postId === "P09" || postId === "P10") && !onlyLabel) {
   const thumbs = [];
   for (const filePath of written) {
     const bytes = await fs.readFile(filePath);

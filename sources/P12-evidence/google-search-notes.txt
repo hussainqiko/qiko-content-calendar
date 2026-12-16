@@ -1,0 +1,11 @@
+﻿Query: family friendly hotel near the beach Dubai
+URL: https://www.google.com/search?q=family+friendly+hotel+near+the+beach+Dubai&hl=en&gl=ae
+Locale: hl=en, gl=ae
+Location chip: Unknown - Can't determine location
+
+Observed (not invented):
+1) First classic organic web result: "The best family hotels in Dubai for 2026" — Condé Nast Traveller Middle East (listicle, not a hotel property).
+2) Second organic: Tripadvisor "THE 10 BEST Dubai Family Resorts 2026".
+3) First hotel-property organic result: Centara Mirage Beach Resort Dubai (Centara Hotels & Resorts).
+4) Google AI Overview comparison table (when shown) led with Rove La Mer Beach, Jumeirah among named hotels.
+5) Sponsored hotel carousel present above/within results — excluded from organic ranking claims.

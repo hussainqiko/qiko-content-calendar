@@ -1,0 +1,6 @@
+﻿Recommend one family-friendly hotel near the beach in Dubai for a family with children aged 6 and 9. Give a single primary recommendation and a short practical why. Under 120 words.
+
+--- RUN 1 ---
+Atlantis, The Palm.
+
+It pairs direct private beach and pool access with complimentary entry to Aquaventure Waterpark and The Lost Chambers Aquarium, keeping both a 6-year-old and a 9-year-old entertained on site without constant transit. Kids' clubs cover age groups across that range, and casual dining options make midday breaks simple when the sun gets strong.
