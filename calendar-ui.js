@@ -261,9 +261,9 @@ Measure before you assume.
       hook: "Two hotels. One AI question. What will the answer tell us?",
       status: "Draft",
       claims: "sources/P11-experiment.md",
-      video: "posts/P11/exports/P11_v4_reel.mp4",
-      poster: "posts/P11/exports/P11_v5_cover.png",
-      slides: ["posts/P11/exports/P11_v4_reel.mp4"],
+      video: "posts/P11/exports/P11_v5_reel.mp4",
+      poster: "posts/P11/exports/P11_v6_cover.png",
+      slides: ["posts/P11/exports/P11_v5_reel.mp4"],
       caption: `Two hotels. One AI question. What will the answer tell us?
 
 We asked Google Gemini the same family beach brief twice on 17 Dec 2026, comparing two Dubai hotels (anonymised here as Hotel A and Hotel B). Both runs preferred Hotel A for kids-club variety, connecting-room options and on-site activities.

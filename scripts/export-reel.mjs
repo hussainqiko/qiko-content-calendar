@@ -155,7 +155,7 @@ for (const job of jobs[postId]) {
   const saved = await saveVersion(job.label, buffer, "png");
   if (job.seconds > 0) framePaths.push({ path: saved.path, seconds: job.seconds, label: job.label });
 
-  // Record live CSS motion for timed scenes (floating emojis + text zoom + person)
+  // Record live CSS motion for timed scenes (floating emojis + text zoom)
   if (job.seconds > 0 && !framesOnly && hasFfmpeg) {
     const context = await browser.newContext({
       viewport: { width: 1080, height: 1920 },
