@@ -1,13 +1,15 @@
-# P12 — Fact or Hype: Google vs AI
+﻿# P12 — Same question. Two very different answers.
 
-Reel · ~40s · 15 Jan 2027 · Signal / retention · Draft
+| Field | Value |
+|---|---|
+| ID | P12 |
+| Date | 15 Jan 2027 |
+| Format | Reel · 1080 × 1920 |
+| Status | Draft |
 
-Hook: If you rank first on Google, will AI recommend you too? Fact or hype?
+## Assets
+- **option-a (new poster):** Signal reel cover. Google vs Gemini frames + Watch CTA.
+- **P12_v2_reel.mp4 (kept):** Existing reel cut.
+- **cover / storyboard frames (kept):** Prior Fact or Hype frames.
 
-Experiment: complete — `sources/P12-experiment.md`. Verdict: **Hype** for automatic equivalence in this snapshot.
-
-Visual: Google → AI → Verdict diagram; logged Google SERP + Gemini screenshots; side-by-side compare; Signal on verdict frame.
-
-**Video:** frames exported only for now (`--frames-only`). Rebuild MP4 when asked: `npm run export:p12`.
-
-Latest frames: `posts/P12/exports/P12_v2_*.png`.
+Claims register: `sources/P12-experiment.md`

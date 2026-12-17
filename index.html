@@ -32,6 +32,12 @@
       </div>
     </header>
 
+    <div class="page-tabs" role="tablist" aria-label="Sections">
+      <button type="button" class="page-tab active" role="tab" id="tab-posts" aria-controls="panel-posts" aria-selected="true" data-tab="posts">Post Content</button>
+      <button type="button" class="page-tab" role="tab" id="tab-memory" aria-controls="design-memory" aria-selected="false" data-tab="memory">Design memory</button>
+    </div>
+
+    <div id="panel-posts-chrome" data-panel="posts">
     <nav class="timeline-nav cal-nav" aria-label="Calendar dates">
       <button type="button" class="nav-arrow" id="nav-prev" aria-label="Scroll calendar left">‹</button>
       <div class="timeline-nav-track" id="timeline-nav" tabindex="0">
@@ -76,9 +82,10 @@
         download="Qiko_Image_Caption_P01_to_P12.pptx"
       >Download file</a>
     </section>
+    </div>
   </div>
 
-  <main class="timeline-main">
+  <main class="timeline-main" id="panel-posts" role="tabpanel" aria-labelledby="tab-posts" data-panel="posts">
     <div class="timeline-stage" id="timeline-stage">
       <div class="timeline-rail" aria-hidden="true"></div>
       <div class="timeline-track" id="timeline-track" aria-live="polite"></div>
@@ -114,6 +121,12 @@
 
           <div class="ig-side-body">
             <p class="ig-kicker" id="ig-id"></p>
+            <div class="ig-design-id">
+              <span class="ig-design-label">Design ID</span>
+              <code id="ig-design-id"></code>
+              <span class="ig-asset-tag" id="ig-asset-tag">Draft</span>
+              <button type="button" class="ig-copy" id="ig-copy-design" aria-label="Copy design ID">Copy</button>
+            </div>
             <h2 id="ig-title"></h2>
             <p class="ig-hook" id="ig-hook"></p>
             <div class="ig-caption-wrap">
@@ -135,7 +148,45 @@
     </div>
   </div>
 
+  <section id="design-memory" class="memory" role="tabpanel" aria-labelledby="tab-memory" data-panel="memory" hidden>
+    <div class="memory-panel">
+      <header class="memory-head">
+        <div>
+          <p class="eyebrow"><span class="dot"></span> Future reference</p>
+          <h2 id="memory-title">Design memory</h2>
+        </div>
+        <button type="button" class="memory-add-btn" id="memory-add-open">Add</button>
+      </header>
+      <p class="memory-lead">Grid shows the sample shot, tag, and name. Open View for id, theme posts, and the prompt — edits save in this browser as you type.</p>
+      <div class="memory-body">
+        <div id="memory-list" class="memory-list"></div>
+      </div>
+    </div>
+    <div id="memory-add-modal" class="memory-modal" hidden>
+      <div class="memory-modal-panel" role="dialog" aria-modal="true" aria-labelledby="memory-add-title">
+        <button type="button" class="memory-modal-close" id="memory-add-close" aria-label="Close">×</button>
+        <form id="memory-form" class="memory-form">
+          <h3 id="memory-add-title">Add inspiration</h3>
+          <label>Unique name<input name="name" required maxlength="48" placeholder="Studio Stage" /></label>
+          <label>Tag
+            <select name="tag" required>
+              <option value="character">Character</option>
+              <option value="style">Style</option>
+              <option value="layout">Layout</option>
+              <option value="colour">Colour</option>
+            </select>
+          </label>
+          <label>Sample image<input name="image" type="file" accept="image/*" required /></label>
+          <label>Prompt<textarea name="prompt" required rows="4" placeholder="What future posts must keep from this reference."></textarea></label>
+          <button type="submit">Save to memory</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <script src="auth.js"></script>
   <script src="calendar-ui.js"></script>
+  <script src="references/design-memory/memory-data.js"></script>
+  <script src="design-memory.js"></script>
 </body>
 </html>

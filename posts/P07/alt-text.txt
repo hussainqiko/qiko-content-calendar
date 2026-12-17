@@ -1,1 +1,11 @@
-Qiko Intelligence graphic. Headline asks: you have the data — do you have the insight? A three-step diagram shows Notes, Pattern, Decision with 3D icons. A framed example board compares raw guest notes on the left with a repeating checkout pattern and a human decision on the right. Illustrative only; no numbers or client records. Draft watermark shown.
+﻿Audit carousel (primary)
+Slide 1: Cover. Is AI getting your business right? Practical audit, four live tests. Draft badge.
+Slide 2: Accuracy. Prompt for opening hours, address and cancellation policy. Pass if core facts match the site.
+Slide 3: Discovery. Unbranded Dubai beach hotel category prompt. Pass if your brand appears in the shortlist.
+Slide 4: Details. Amenity and policy prompt for interconnecting rooms, late check-out and clear pricing.
+Slide 5: Sources. Ask which websites were used. Pass if AI cites your own up-to-date pages.
+Slide 6: Fix the gap before guests ask. Save and share checklist CTA.
+
+Kept alternates
+Option A: Your business does not need more data. It needs better answers.
+Static: Earlier notes to pattern board.

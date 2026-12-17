@@ -1,11 +1,18 @@
-# P04 — Can AI recommend your hotel?
+﻿# P04 — Would AI recommend your hotel to this guest?
 
-Carousel · 6 slides · 23 Dec 2026 · Signal / hospitality · Draft
+| Field | Value |
+|---|---|
+| ID | P04 |
+| Date | 23 Dec 2026 |
+| Format | Carousel · 4 slides · 1080 × 1350 |
+| Theme | Signal / hospitality photography |
+| Status | Draft |
 
-Continuous illustrative story. Fictional hotel: Aurelia Hotels. No model answer, ranking or booking.
+## V1 feedback redesign
+Replaced the 6-slide Find→Understand→Verify emoji story with a 4-slide Signal photo set matching the approved reference frames:
+1. Hook: Would AI recommend your hotel to this guest?
+2. Real traveller prompt (illustrative Dubai filters)
+3. Tangible details grid (pool / rooms / dining / check-out)
+4. If buried in a PDF, AI cannot recommend it + audit CTA
 
-Visual system: 3D emojis (`brand/emoji-3d`), Find → Understand → Verify diagram, Signal AIO screenshot (`posts/P01/source/assets/signal-aio-score.png`).
-
-Slides: hook + screenshot, traveller question, find, understand, verify, diagram + screenshot + CTA.
-
-Latest export: `posts/P04/exports/P04_v2_slide-01` … `slide-06.png`.
+Prior 6-slide set archived under `posts/P04/source/classic/` and `posts/P04/exports/classic/`.

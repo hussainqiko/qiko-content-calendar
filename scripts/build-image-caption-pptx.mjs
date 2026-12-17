@@ -57,7 +57,8 @@ const posts = [
     format: "Static",
     topic: "Is your company AI ready?",
     dir: "posts/P01/exports",
-    labels: ["option-a", "option-c", "option-b"],
+    // Draft-only labels for MCP / Google Slides. Archive options stay in calendar-ui only.
+    labels: ["option-c", "option-c2"],
   },
   {
     id: "P02",
@@ -65,23 +66,23 @@ const posts = [
     format: "Carousel",
     topic: "The four layers of AI readiness",
     dir: "posts/P02/exports",
-    labels: ["slide-01", "slide-02", "slide-03", "slide-04", "slide-05", "slide-06"],
+    labels: ["gates-01", "gates-02", "gates-03", "gates-04", "gates-05", "gates-06"],
   },
   {
     id: "P03",
     date: "21 Dec 2026",
-    format: "Static",
-    topic: "Google visibility is not AI visibility",
+    format: "Carousel",
+    topic: "Google vs AI",
     dir: "posts/P03/exports",
-    labels: ["static"],
+    labels: ["slide-01", "slide-02", "slide-03"],
   },
   {
     id: "P04",
     date: "23 Dec 2026",
     format: "Carousel",
-    topic: "Can AI recommend your hotel?",
+    topic: "Would AI recommend your hotel to this guest?",
     dir: "posts/P04/exports",
-    labels: ["slide-01", "slide-02", "slide-03", "slide-04", "slide-05", "slide-06"],
+    labels: ["slide-01", "slide-02", "slide-03", "slide-04"],
   },
   {
     id: "P05",
@@ -89,7 +90,7 @@ const posts = [
     format: "Static",
     topic: "Christmas greeting",
     dir: "posts/P05/exports",
-    labels: ["option-a", "option-b"],
+    labels: ["option-c", "option-d", "option-e"],
   },
   {
     id: "P06",
@@ -102,18 +103,18 @@ const posts = [
   {
     id: "P07",
     date: "30 Dec 2026",
-    format: "Static",
-    topic: "Data is not the same as insight",
+    format: "Carousel",
+    topic: "Is AI getting your business right?",
     dir: "posts/P07/exports",
-    labels: ["static"],
+    labels: ["slide-01", "slide-02", "slide-03", "slide-04", "slide-05", "slide-06"],
   },
   {
     id: "P08",
     date: "1 Jan 2027",
     format: "Static",
-    topic: "Make 2027 the year you become AI ready",
+    topic: "A new year for how people discover",
     dir: "posts/P08/exports",
-    labels: ["static"],
+    labels: ["option-a"],
   },
   {
     id: "P09",
@@ -135,19 +136,46 @@ const posts = [
     id: "P11",
     date: "11 Jan 2027",
     format: "Reel",
-    topic: "Two hotels, one AI question",
+    topic: "Which hotel does AI actually pick?",
     dir: "posts/P11/exports",
-    labels: ["cover", "hook", "query", "result", "limitation", "takeaway"],
+    labels: ["option-a"],
     portrait: true,
+  },
+  {
+    id: "P15",
+    date: "21 Jan 2027",
+    format: "Carousel",
+    topic: "What changed in AI this week.",
+    dir: "posts/P15/exports",
+    labels: ["option-a"],
+  },
+  {
+    id: "P14",
+    date: "19 Jan 2027",
+    format: "Static",
+    topic: "Skip the 5-year predictions. Check what AI says today.",
+    dir: "posts/P14/exports",
+    labels: ["option-a"],
   },
   {
     id: "P12",
     date: "15 Jan 2027",
     format: "Reel",
-    topic: "Fact or Hype: Google vs AI",
+    topic: "Same question. Two very different answers.",
     dir: "posts/P12/exports",
-    labels: ["cover", "hook", "claim", "google", "ai", "compare", "verdict"],
+    labels: ["option-a"],
     portrait: true,
+  },
+  {
+    id: "AIW01",
+    date: "17 Jan 2027",
+    format: "Carousel",
+    topic: "Qiko AI Watch / 01 · GPT-6.3 Astra",
+    dir: "posts/AIW01/exports",
+    labels: [
+      "01-cover", "02-document", "03-cars", "04-car-diagnosis", "05-property-tour",
+      "06-football", "07-tennis", "08-environment", "09-water-simulation", "10-closing",
+    ],
   },
 ];
 
@@ -155,8 +183,8 @@ const pptx = new PptxGenJS();
 pptx.defineLayout({ name: "WIDE", width: 13.333, height: 7.5 });
 pptx.layout = "WIDE";
 pptx.author = "Qiko Content Production";
-pptx.title = "Qiko Image + Caption Review | P01 – P12";
-pptx.subject = "One slide per creative: image left, caption right";
+pptx.title = "Qiko Image + Caption Review | P01 – AIW01";
+pptx.subject = "One large image per slide so creative text stays readable";
 
 function addChrome(slide, pageNum, total) {
   slide.background = { color: C.bg };
@@ -179,46 +207,54 @@ function addChrome(slide, pageNum, total) {
   });
 }
 
-function fitImage(slide, imgPath, boxX, boxY, boxW, boxH, portrait) {
-  // Feed 1080x1350 vs reel 1080x1920
-  const aspect = portrait ? 1080 / 1920 : 1080 / 1350;
-  let w = boxW;
-  let h = w / aspect;
-  if (h > boxH) {
-    h = boxH;
-    w = h * aspect;
-  }
-  const x = boxX + (boxW - w) / 2;
-  const y = boxY + (boxH - h) / 2;
+function addFittedImage(slide, imgPath, x, y, w, h) {
   slide.addShape(pptx.ShapeType.roundRect, {
-    x: x - 0.04,
-    y: y - 0.04,
-    w: w + 0.08,
-    h: h + 0.08,
-    rectRadius: 0.08,
-    fill: { color: C.white },
-    line: { color: C.border, pt: 1 },
+    x: x - 0.03, y: y - 0.03, w: w + 0.06, h: h + 0.06, rectRadius: 0.06,
+    fill: { color: C.white }, line: { color: C.border, pt: 0.8 },
   });
   slide.addImage({ path: imgPath, x, y, w, h });
 }
 
-// Collect pages first so we know total
-const pages = [];
+function designIdFromPath(imgPath) {
+  const file = path.basename(imgPath).replace(/\.[a-z0-9]+$/i, "");
+  const match = file.match(/^([A-Za-z0-9]+)_v(\d+)_(.+)$/);
+  if (match) return `${match[1]}-${match[3]} · v${match[2]}`;
+  return file;
+}
+
+/** One large image: fill left column; keep aspect so small creative text stays readable. */
+function largeImageBox(portrait) {
+  const aspect = portrait ? 1080 / 1920 : 1080 / 1350;
+  const maxH = 6.35;
+  const maxW = 8.35;
+  let h = maxH;
+  let w = h * aspect;
+  if (w > maxW) {
+    w = maxW;
+    h = w / aspect;
+  }
+  return { w, h, x: 0.35, y: 0.95 + (maxH - h) / 2 };
+}
+
+const decks = [];
 for (const post of posts) {
   const caption = await readCaption(post.id);
+  const imgs = [];
   for (const label of post.labels) {
     const img = await latestPng(post.dir, label);
     if (!img) {
       console.warn(`Skip missing ${post.id} ${label}`);
       continue;
     }
-    pages.push({ post, label, img, caption });
+    imgs.push({ label, img });
   }
+  if (!imgs.length) continue;
+  decks.push({ post, caption, imgs });
 }
 
-const total = pages.length + 1; // + title
+const imagePages = decks.reduce((n, d) => n + d.imgs.length, 0);
+const total = imagePages + 1;
 
-// Title
 {
   const s = pptx.addSlide();
   addChrome(s, 1, total);
@@ -226,64 +262,67 @@ const total = pages.length + 1; // + title
     x: 0.6, y: 2.35, w: 12, h: 0.7,
     fontFace: FONT, fontSize: 40, bold: true, color: C.ink, margin: 0,
   });
-  s.addText("Each slide = [ creative image  |  Instagram caption ]", {
+  s.addText("One large image per slide so creative text stays readable.", {
     x: 0.6, y: 3.15, w: 12, h: 0.45,
     fontFace: FONT, fontSize: 22, color: C.blue, margin: 0,
   });
-  s.addText(`P01–P12 · ${pages.length} creative slides · Hussain - Draft`, {
+  s.addText(`P01–P12, P14, P15, AIW01 · ${decks.length} posts · ${imagePages} images · Hussain - Draft`, {
     x: 0.6, y: 3.8, w: 12, h: 0.4,
     fontFace: FONT, fontSize: 16, color: C.muted, margin: 0,
   });
 }
 
 let pageNum = 2;
-for (const item of pages) {
-  const { post, label, img, caption } = item;
-  const s = pptx.addSlide();
-  addChrome(s, pageNum, total);
+for (const { post, caption, imgs } of decks) {
+  const portrait = Boolean(post.portrait);
+  const box = largeImageBox(portrait);
+  const sideX = box.x + box.w + 0.28;
+  const sideW = 12.95 - sideX;
 
-  // Left panel — image
-  s.addShape(pptx.ShapeType.roundRect, {
-    x: 0.35, y: 0.28, w: 6.7, h: 6.7,
-    rectRadius: 0.12,
-    fill: { color: C.white },
-    line: { color: C.border, pt: 1 },
-  });
-  fitImage(s, img, 0.5, 0.42, 6.4, 6.4, Boolean(post.portrait));
+  imgs.forEach((item, i) => {
+    const s = pptx.addSlide();
+    addChrome(s, pageNum, total);
+    const designId = designIdFromPath(item.img);
 
-  // Divider
-  s.addShape(pptx.ShapeType.rect, {
-    x: 7.2, y: 0.45, w: 0.02, h: 6.4,
-    fill: { color: C.border },
-    line: { transparency: 100 },
+    s.addText(`${post.id}  ·  ${post.date}  ·  ${post.format}  ·  ${i + 1}/${imgs.length}`, {
+      x: 0.35, y: 0.16, w: 12.5, h: 0.26,
+      fontFace: FONT, fontSize: 12, bold: true, color: C.blue, margin: 0,
+    });
+    s.addText(post.topic, {
+      x: 0.35, y: 0.42, w: box.w + 0.1, h: 0.42,
+      fontFace: FONT, fontSize: 18, bold: true, color: C.ink, margin: 0,
+    });
+
+    addFittedImage(s, item.img, box.x, box.y, box.w, box.h);
+
+    s.addText("DESIGN ID", {
+      x: sideX, y: 0.95, w: sideW, h: 0.22,
+      fontFace: FONT, fontSize: 10, bold: true, color: C.violet, charSpacing: 1.1, margin: 0,
+    });
+    s.addText(designId, {
+      x: sideX, y: 1.16, w: sideW, h: 0.34,
+      fontFace: FONT, fontSize: 14, bold: true, color: C.ink, margin: 0,
+    });
+    s.addText(`Label · ${item.label}`, {
+      x: sideX, y: 1.52, w: sideW, h: 0.26,
+      fontFace: FONT, fontSize: 12, color: C.muted, margin: 0,
+    });
+    s.addText("CAPTION", {
+      x: sideX, y: 2.0, w: sideW, h: 0.24,
+      fontFace: FONT, fontSize: 10, bold: true, color: C.violet, charSpacing: 1.1, margin: 0,
+    });
+    s.addText(caption || "(no caption.txt)", {
+      x: sideX, y: 2.28, w: sideW, h: 4.55,
+      fontFace: FONT, fontSize: 13, color: C.ink, valign: "top", margin: 0, fit: "shrink",
+    });
+
+    pageNum += 1;
   });
 
-  // Right panel — caption
-  s.addText(`${post.id}  ·  ${post.date}  ·  ${post.format}`, {
-    x: 7.5, y: 0.35, w: 5.4, h: 0.32,
-    fontFace: FONT, fontSize: 12, bold: true, color: C.blue, margin: 0,
-  });
-  s.addText(post.topic, {
-    x: 7.5, y: 0.7, w: 5.4, h: 0.7,
-    fontFace: FONT, fontSize: 20, bold: true, color: C.ink, margin: 0,
-  });
-  s.addText(`Asset · ${label}`, {
-    x: 7.5, y: 1.4, w: 5.4, h: 0.28,
-    fontFace: FONT, fontSize: 12, color: C.muted, margin: 0,
-  });
-  s.addText("CAPTION", {
-    x: 7.5, y: 1.85, w: 5.4, h: 0.28,
-    fontFace: FONT, fontSize: 11, bold: true, color: C.violet, charSpacing: 1.2, margin: 0,
-  });
-  s.addText(caption || "(no caption.txt)", {
-    x: 7.5, y: 2.2, w: 5.4, h: 4.55,
-    fontFace: FONT, fontSize: 13, color: C.ink, valign: "top", margin: 0,
-  });
-
-  pageNum += 1;
+  console.log(`${post.id}: ${imgs.length} large image slides`);
 }
 
 await fs.mkdir(path.join(root, "calendar"), { recursive: true });
 const out = path.join(root, "calendar", "Qiko_Image_Caption_P01_to_P12.pptx");
 await pptx.writeFile({ fileName: out });
-console.log(`Wrote ${path.relative(root, out)} (${pages.length} image|caption slides + title)`);
+console.log(`Wrote ${path.relative(root, out)} (${decks.length} posts + title)`);

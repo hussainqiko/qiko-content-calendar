@@ -241,15 +241,21 @@ for (const post of posts) {
       x += w + gap;
     }
   } else {
-    // reel portrait frames
     const n = imgs.length;
-    const h = 5.35;
-    const gap = 0.12;
-    const sampleW = h * (1080 / 1920);
-    const total = n * sampleW + (n - 1) * gap;
-    let x = Math.max(0.35, (13.333 - total) / 2);
+    const gap = 0.1;
+    const maxW = 12.5;
+    const maxH = 5.5;
+    const aspect = 1080 / 1920;
+    let h = maxH;
+    let w = h * aspect;
+    if (n * w + (n - 1) * gap > maxW) {
+      w = (maxW - (n - 1) * gap) / n;
+      h = w / aspect;
+    }
+    const total = n * w + (n - 1) * gap;
+    let x = (13.333 - total) / 2;
     for (const img of imgs) {
-      const w = addReelThumb(s, img.path, x, 1.1, h);
+      addReelThumb(s, img.path, x, 1.15, h);
       x += w + gap;
     }
   }

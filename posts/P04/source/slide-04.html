@@ -1,33 +1,28 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en-GB">
 <head>
   <meta charset="utf-8" />
-  <title>P04 Slide 04</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../../brand/tokens.css" />
-  <link rel="stylesheet" href="../../../templates/qiko-collage-v1.css" />
-  <link rel="stylesheet" href="../../../templates/carousel-slide.css" />
-  <link rel="stylesheet" href="../../../templates/p02-v3.css" />
-  <link rel="stylesheet" href="../../../templates/p04.css" />
+  <meta name="viewport" content="width=1080" />
+  <title>P04 Slide 4 — DRAFT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1080px; height: 1350px; overflow: hidden; background: #000; }
+    .canvas { position: relative; width: 1080px; height: 1350px; overflow: hidden; }
+    .ref { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .draft {
+      position: absolute; top: 48px; right: 48px; z-index: 2;
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.45);
+      color: #fff; font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+      font-size: 15px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+  </style>
 </head>
 <body>
-  <main class="canvas">
+  <main class="canvas" data-post="P04" data-slide="4">
+    <img class="ref" src="assets/ref-04.jpg" alt="If it is buried in a PDF, AI cannot recommend it." />
     <div class="draft">Draft</div>
-    <div class="watermark">04</div>
-    <div class="topbar"><div class="eyebrow"><span class="eyebrow-dot"></span> Signal</div><div class="slide-no">04 / 06</div></div>
-    <h1 class="headline">Check 02 · <span class="grad">Understand</span></h1>
-    <p class="support">Can the site explain what the hotel is — without vague marketing blur?</p>
-    <section class="idea-card check-slide">
-      <div class="idea-icon"><img src="../../../brand/emoji-3d/brain.png" alt="" /></div>
-      <p class="idea-copy"><strong>Clarity</strong>Family, beach, rooms, amenities — stated in plain language.</p>
-    </section>
-    <section class="checklist">
-      <div class="check-row"><img src="../../../brand/emoji-3d/check.png" alt="" /><span>Who it is for (family, couples, business)</span></div>
-      <div class="check-row"><img src="../../../brand/emoji-3d/check.png" alt="" /><span>What guests get (rooms, dining, beach)</span></div>
-      <div class="check-row"><img src="../../../brand/emoji-3d/sparkles.png" alt="" /><span>Facts first — not slogans only</span></div>
-    </section>
-    <div class="swipe">Swipe →</div>
-    <footer class="footer"><div class="logo-chip"><img class="logo" src="../../../brand/qiko-logo.png" alt="Qiko" /></div><div class="footer-note">qiko.ai</div></footer>
   </main>
 </body>
 </html>

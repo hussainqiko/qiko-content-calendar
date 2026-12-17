@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080" />
+  <title>P02 Gates 06 — DRAFT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../brand/tokens.css" />
+  <link rel="stylesheet" href="../../../templates/p02-gates.css" />
+  <style>
+    .close {
+      position: absolute;
+      top: 160px;
+      left: 80px;
+      right: 80px;
+      font-size: 96px;
+      line-height: 1.02;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+    }
+    .close span {
+      background: linear-gradient(90deg, #5fd6ff 0%, #7c8cff 45%, #f07bd8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .list {
+      position: absolute;
+      top: 400px;
+      left: 80px;
+      right: 80px;
+      display: grid;
+      gap: 14px;
+    }
+    .item {
+      display: grid;
+      grid-template-columns: 64px 1fr 56px;
+      align-items: center;
+      gap: 22px;
+      padding: 30px 28px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .item img { width: 60px; height: 60px; object-fit: contain; }
+    .item b { display: block; font-size: 32px; font-weight: 800; }
+    .item span { display: block; margin-top: 6px; font-size: 24px; font-weight: 600; color: rgba(226, 232, 255, 0.7); }
+    .box { width: 48px; height: 48px; border-radius: 12px; border: 3px solid rgba(255, 255, 255, 0.4); }
+    .save {
+      position: absolute;
+      top: 1026px;
+      left: 80px;
+      right: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 28px 32px;
+      border-radius: 26px;
+      background: #f5f7fc;
+      color: #0b1220;
+    }
+    .save p { font-size: 30px; line-height: 1.25; font-weight: 800; }
+    .save p small { display: block; margin-top: 6px; font-size: 22px; font-weight: 600; color: #4b5563; }
+    .save .cta {
+      flex: 0 0 auto;
+      padding: 18px 26px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3ec8ff, #5b7cfa 50%, #8b5cf6);
+      color: #fff;
+      font-size: 24px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <main class="canvas g2" data-post="P02" data-slide="6">
+    <div class="top">
+      <div class="rail"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      <div class="slide-no">06 / 06</div>
+      <div class="draft">Draft</div>
+    </div>
+
+    <h2 class="close">Which gate <span>stops you?</span></h2>
+
+    <section class="list" aria-label="Four gate checklist">
+      <div class="item"><img src="../../../brand/emoji-3d/magnifier.png" alt="" /><div><b>1 Found</b><span>You appear for the question guests ask</span></div><i class="box"></i></div>
+      <div class="item"><img src="../../../brand/emoji-3d/brain.png" alt="" /><div><b>2 Understood</b><span>Key details are specific and easy to find</span></div><i class="box"></i></div>
+      <div class="item"><img src="../../../brand/emoji-3d/shield.png" alt="" /><div><b>3 Trusted</b><span>Hours, prices and phone match everywhere</span></div><i class="box"></i></div>
+      <div class="item"><img src="../../../brand/emoji-3d/check.png" alt="" /><div><b>4 Acted on</b><span>One clear way to book, call or enquire</span></div><i class="box"></i></div>
+    </section>
+
+    <section class="save">
+      <p>Save this. Run all four this week.<small>Send it to whoever runs your website.</small></p>
+      <span class="cta">Explore Signal</span>
+    </section>
+
+    <footer class="footer">
+      <img class="logo" src="../../../brand/qiko-logo.png" alt="Qiko" />
+      <div class="footer-note">qiko.ai</div>
+    </footer>
+  </main>
+</body>
+</html>

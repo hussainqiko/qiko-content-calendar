@@ -1,0 +1,174 @@
+/* P14 — horizon claim. Tiles sit in the top and bottom bands.
+   Center type stays on .hero-type from the collage theme. */
+.claim,
+.pair,
+.checks,
+.example,
+.year {
+  position: absolute;
+  z-index: 4;
+}
+.claim {
+  top: 196px;
+  right: 72px;
+  width: 300px;
+  padding: 16px 18px 18px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(91, 124, 250, 0.16);
+}
+.claim b {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--qiko-blue);
+}
+.claim span {
+  display: block;
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.year {
+  left: 48px;
+  bottom: 230px;
+  font-size: 132px;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+  background: var(--qiko-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.28;
+}
+/* Cutout clipart sits in the empty upper and lower bands. Center type stays clear. */
+.emoji-orb {
+  position: absolute;
+  z-index: 5;
+  width: 156px;
+  height: 156px;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 18px rgba(91, 124, 250, 0.22)) !important;
+}
+.emoji-orb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.emoji-orb.lg { width: 196px; height: 196px; }
+.emoji-orb.sm { width: 124px; height: 124px; }
+/* Slide 01 only. Type stays Plus Jakarta Sans at the shared headline size. */
+.canvas.s1 {
+  background: #07080c !important;
+  color: #f7f8fb;
+}
+.canvas.s1::before {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) !important;
+  background-size: 80px 80px !important;
+  filter: none !important;
+  opacity: 1 !important;
+  mask-image: none !important;
+}
+.canvas.s1 .hero-type .line { color: #f7f8fb !important; }
+.canvas.s1 .hero-type .line.accent {
+  background: none !important;
+  color: #d6ff3a !important;
+  -webkit-text-fill-color: #d6ff3a !important;
+}
+.canvas.s1 .hero-type .kicker,
+.canvas.s1 .hero-type .support { color: rgba(255, 255, 255, 0.72) !important; }
+.canvas.s1 .eyebrow { color: #f7f8fb; }
+.canvas.s1 .eyebrow-dot { background: #d6ff3a; }
+.canvas.s1 .slide-no { color: rgba(255, 255, 255, 0.72); }
+.canvas.s1 .draft {
+  background: #d6ff3a;
+  color: #111318;
+  border-radius: 10px;
+}
+.canvas.s1 .claim {
+  background: rgba(12, 14, 18, 0.88);
+  border-color: rgba(214, 255, 58, 0.4);
+  color: #f7f8fb;
+}
+.canvas.s1 .claim b { color: #d6ff3a; }
+.canvas.s1 .year {
+  font-size: 280px;
+  left: 28px;
+  bottom: 96px;
+  z-index: 1;
+  opacity: 0.16;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #f7f8fb;
+  -webkit-text-fill-color: #f7f8fb;
+}
+.canvas.s1 .footer { border-top-color: rgba(255, 255, 255, 0.14) !important; }
+.canvas.s1 .footer-note { color: rgba(255, 255, 255, 0.7); }
+.s1-globe-cut,
+.s1-scope {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+}
+.s1-globe-cut { top: 148px; left: 36px; width: 390px; height: 390px; }
+.s1-scope { right: 28px; bottom: 168px; width: 340px; height: 340px; z-index: 5; }
+.s1-globe-cut img,
+.s1-scope img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.s2-globe { top: 142px; left: 72px; }
+.s2-cal { left: 80px; bottom: 210px; }
+.s3-warn { top: 136px; left: 76px; }
+.s3-balance { top: 154px; right: 80px; }
+.s4-clip { top: 138px; left: 72px; }
+.s4-mag { top: 162px; right: 76px; }
+.s5-bulb { top: 132px; left: 72px; }
+.s5-memo { right: 76px; bottom: 196px; }
+.s6-page { top: 134px; left: 72px; }
+.s6-bot { top: 158px; right: 78px; }
+.pair {
+  left: 64px;
+  right: 64px;
+  bottom: 168px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.pair div, .checks div, .example {
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(91, 124, 250, 0.16);
+}
+.pair b, .checks b, .example b {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+}
+.pair span, .checks span, .example span {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--qiko-ink-muted);
+}
+.checks {
+  left: 64px;
+  right: 64px;
+  bottom: 168px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.checks div { text-align: center; }
+.example {
+  left: 64px;
+  bottom: 168px;
+  width: 640px;
+}
+.example em { font-style: normal; font-weight: 800; color: var(--qiko-ink); }

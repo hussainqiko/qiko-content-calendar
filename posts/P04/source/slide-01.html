@@ -1,41 +1,28 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en-GB">
 <head>
   <meta charset="utf-8" />
-  <title>P04 Slide 01</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../../brand/tokens.css" />
-  <link rel="stylesheet" href="../../../templates/qiko-collage-v1.css" />
-  <link rel="stylesheet" href="../../../templates/carousel-slide.css" />
-  <link rel="stylesheet" href="../../../templates/p02-v3.css" />
-  <link rel="stylesheet" href="../../../templates/p04.css" />
+  <meta name="viewport" content="width=1080" />
+  <title>P04 Slide 1 — DRAFT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1080px; height: 1350px; overflow: hidden; background: #000; }
+    .canvas { position: relative; width: 1080px; height: 1350px; overflow: hidden; }
+    .ref { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .draft {
+      position: absolute; top: 48px; right: 48px; z-index: 2;
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.45);
+      color: #fff; font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+      font-size: 15px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+  </style>
 </head>
 <body>
-  <main class="canvas">
+  <main class="canvas" data-post="P04" data-slide="1">
+    <img class="ref" src="assets/ref-01.jpg" alt="Would AI recommend your hotel to this guest?" />
     <div class="draft">Draft</div>
-    <div class="watermark">01</div>
-    <div class="topbar"><div class="eyebrow"><span class="eyebrow-dot"></span> Signal</div><div class="slide-no">01 / 06</div></div>
-    <h1 class="headline">Would AI recommend <span class="grad">your hotel?</span></h1>
-    <p class="support">A traveller may ask an assistant before they ever open a search result.</p>
-    <div class="example-pill">Illustrative story · Aurelia Hotels</div>
-    <section class="p04-stage hook" aria-label="Qiko Signal screenshot">
-      <div class="blob blob-a"></div>
-      <div class="blob blob-b"></div>
-      <div class="browser">
-        <div class="browser-bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">Qiko Signal · AIO score</div></div>
-        <img class="shot" src="../../P01/source/assets/signal-aio-score.png" alt="Qiko Signal screen" />
-      </div>
-      <div class="orb orb-a"><img src="../../../brand/emoji-3d/sparkles.png" alt="" /></div>
-      <div class="orb orb-b"><img src="../../../brand/emoji-3d/robot.png" alt="" /></div>
-      <div class="shot-tag">Signal product UI · illustrative</div>
-    </section>
-    <section class="steps" aria-label="Three checks">
-      <div class="step step-emoji"><img src="../../../brand/emoji-3d/magnifier.png" alt="" /><span><b>01</b>Find</span></div>
-      <div class="step step-emoji"><img src="../../../brand/emoji-3d/brain.png" alt="" /><span><b>02</b>Understand</span></div>
-      <div class="step step-emoji"><img src="../../../brand/emoji-3d/shield.png" alt="" /><span><b>03</b>Verify</span></div>
-    </section>
-    <div class="swipe">Swipe →</div>
-    <footer class="footer"><div class="logo-chip"><img class="logo" src="../../../brand/qiko-logo.png" alt="Qiko" /></div><div class="footer-note">qiko.ai</div></footer>
   </main>
 </body>
 </html>

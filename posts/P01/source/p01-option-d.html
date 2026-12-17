@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <title>P01 Option D — Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../brand/tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+      background: #07060b;
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 70% 40% at 50% -10%, rgba(91, 124, 250, 0.22), transparent 60%),
+        #07060b;
+    }
+    .dune {
+      position: absolute;
+      left: -80px;
+      right: -80px;
+      bottom: -80px;
+      height: 620px;
+      background:
+        radial-gradient(ellipse 55% 42% at 22% 72%, rgba(255, 186, 72, 0.55), transparent 68%),
+        radial-gradient(ellipse 48% 36% at 68% 78%, rgba(255, 140, 48, 0.42), transparent 70%),
+        radial-gradient(ellipse 36% 28% at 48% 48%, rgba(62, 200, 255, 0.16), transparent 72%);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+    .dune-line {
+      position: absolute;
+      left: -40px;
+      right: -40px;
+      height: 180px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 214, 140, 0.18);
+      box-shadow: 0 0 40px rgba(255, 186, 72, 0.12);
+      pointer-events: none;
+    }
+    .dune-line.a { bottom: 210px; transform: rotate(-6deg); }
+    .dune-line.b { bottom: 120px; transform: rotate(4deg); opacity: 0.7; }
+    .dune-line.c { bottom: 40px; transform: rotate(-3deg); opacity: 0.45; }
+    .stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.4px 1.4px at 12px 18px, rgba(255, 226, 160, 0.95), transparent),
+        radial-gradient(1.2px 1.2px at 48px 64px, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1.6px 1.6px at 90px 28px, rgba(255, 196, 90, 0.9), transparent),
+        radial-gradient(1px 1px at 130px 88px, rgba(62, 200, 255, 0.8), transparent),
+        radial-gradient(1.3px 1.3px at 20px 110px, rgba(255, 220, 150, 0.75), transparent);
+      background-size: 160px 140px;
+      mask-image: linear-gradient(to bottom, transparent 0 38%, #000 62%, #000 88%, transparent);
+      opacity: 0.85;
+    }
+    .stars.b {
+      background-size: 220px 180px;
+      background-position: 40px 20px;
+      opacity: 0.55;
+    }
+    .draft {
+      position: absolute;
+      top: 36px;
+      right: 36px;
+      z-index: 20;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #111318;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .brand {
+      position: absolute;
+      top: 48px;
+      left: 0;
+      right: 0;
+      z-index: 12;
+      display: flex;
+      justify-content: center;
+    }
+    .brand img { height: 42px; width: auto; display: block; }
+    .hero {
+      position: absolute;
+      top: 128px;
+      left: 72px;
+      right: 72px;
+      z-index: 12;
+      text-align: center;
+    }
+    .kicker {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    h1 {
+      margin-top: 18px;
+      font-size: 92px;
+      line-height: 0.96;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+    }
+    h1 span { display: block; }
+    .support {
+      margin: 22px auto 0;
+      max-width: 720px;
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .stage {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 36px;
+      height: 760px;
+      z-index: 8;
+      perspective: 1600px;
+    }
+    .laptop {
+      position: absolute;
+      left: 78px;
+      bottom: 70px;
+      width: 760px;
+      transform: rotateX(16deg) rotateY(-14deg) rotateZ(-2deg);
+      transform-origin: center bottom;
+    }
+    .bezel {
+      padding: 16px 16px 22px;
+      border-radius: 22px 22px 16px 16px;
+      background: linear-gradient(180deg, #2a2d36, #12141a);
+      box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.45),
+        0 0 40px rgba(255, 186, 72, 0.18);
+    }
+    .screen {
+      width: 728px;
+      height: 378px;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #f4f6fb;
+    }
+    .shot-stage {
+      width: 820px;
+      height: 426px;
+      position: relative;
+      transform: scale(0.8878);
+      transform-origin: top left;
+    }
+    .shot { display: block; width: 820px; height: 426px; object-fit: cover; object-position: top left; }
+    .acct {
+      position: absolute;
+      left: 0;
+      top: 46px;
+      width: 156px;
+      height: 78px;
+      background: #f3f5fb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      z-index: 3;
+    }
+    .acct-text { display: flex; flex-direction: column; gap: 1px; }
+    .acct-welcome, .acct-domain { font-size: 6.5px; line-height: 1.1; color: #64748b; font-weight: 500; }
+    .acct-text strong { font-size: 9.5px; line-height: 1.15; color: #0b1220; font-weight: 700; }
+    .acct-avatar {
+      flex: 0 0 19px;
+      height: 19px;
+      border-radius: 999px;
+      background: #ede9fe;
+      color: #7c3aed;
+      font-size: 7px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    .lip {
+      height: 14px;
+      margin: 0 80px;
+      border-radius: 0 0 10px 10px;
+      background: linear-gradient(180deg, #3a3e49, #1a1c22);
+    }
+    .base {
+      height: 16px;
+      margin: 0 18px;
+      border-radius: 0 0 18px 18px;
+      background: linear-gradient(180deg, #4a4e5a, #1c1e26);
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.35);
+    }
+    .bloom {
+      position: absolute;
+      right: 18px;
+      bottom: 36px;
+      width: 340px;
+      height: 340px;
+      z-index: 10;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45));
+      pointer-events: none;
+    }
+    .note {
+      position: absolute;
+      left: 72px;
+      bottom: 48px;
+      z-index: 14;
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.78);
+    }
+  </style>
+</head>
+<body>
+  <main class="canvas" data-post="P01" data-option="D">
+    <div class="dune" aria-hidden="true"></div>
+    <div class="dune-line a" aria-hidden="true"></div>
+    <div class="dune-line b" aria-hidden="true"></div>
+    <div class="dune-line c" aria-hidden="true"></div>
+    <div class="stars" aria-hidden="true"></div>
+    <div class="stars b" aria-hidden="true"></div>
+    <div class="draft">Draft</div>
+    <div class="brand"><img src="../../../brand/qiko-logo.png" alt="Qiko" /></div>
+    <div class="hero">
+      <div class="kicker">Signal</div>
+      <h1>
+        <span>Is your company</span>
+        <span>AI ready?</span>
+      </h1>
+      <p class="support">Can AI find, understand and trust your business?</p>
+    </div>
+    <div class="stage">
+      <div class="laptop">
+        <div class="bezel">
+          <div class="screen">
+            <div class="shot-stage">
+              <img class="shot" src="assets/signal-aio-score.png" alt="Qiko Signal sample screen" />
+              <div class="acct" aria-hidden="true">
+                <div class="acct-text">
+                  <span class="acct-welcome">Welcome,</span>
+                  <strong>Aurelia Hotels</strong>
+                  <span class="acct-domain">aureliahotels.com</span>
+                </div>
+                <div class="acct-avatar">AH</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lip"></div>
+        <div class="base"></div>
+      </div>
+      <img class="bloom" src="assets/bloom-cut.png" alt="" />
+    </div>
+    <div class="note">Sample Signal screen · Aurelia Hotels</div>
+  </main>
+</body>
+</html>

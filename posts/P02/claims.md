@@ -8,6 +8,9 @@
 | “Signal checks visibility readiness; it does not claim to enable bookings itself” | Product boundary | Playbook P02 + qiko.ai (Transact “on the horizon”) | Important caveat retained on slide 5 |
 | CTA to explore Signal | CTA | qiko.ai | URL pending Ali confirmation |
 
+| Gates set: traveller prompt, vague vs clear details, mismatched listing table, Book/Call/Enquire path | Illustrative fiction | V1 feedback: practical example per layer | Labelled "Illustrative" / "sample name" on art. No real AI output shown. |
+| Practical tests on slides 2–5 | Advice | Self-run checks, no outcome promised | OK |
+
 ## Explicitly not claimed
 - No scores, rankings or model outputs
 - No named hotels or real assessment results

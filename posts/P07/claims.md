@@ -1,6 +1,11 @@
-# P07 — claims
+﻿# P07 — claims
 
-The guest notes are an illustration, continuing the fictional example from P06. They are not client records.
-No numeric chart, score or volume is shown.
-The decision ("say the rule where guests already look") is a human next step, not a Qiko automation claim.
-Caption asks an engagement question and does not link to an unconfirmed intelligence product page.
+| Statement | Type | Status |
+|---|---|---|
+| Is AI getting your business right? | Question | OK |
+| Four live tests / exact prompts | Advice | Self-run checks. No outcome promised. |
+| Illustrative Dubai category prompt | Fiction | Not a live AI answer or ranking. |
+| Pass criteria on each test slide | Editorial checklist | Framing only. |
+
+## Kept prior art
+option-a and static remain available; still no invented metrics.

@@ -1,5 +1,10 @@
-# P08 — claims
+﻿# P08 — claims
 
-"New ways to be discovered" is an invitation, not a forecast.
-No score, ranking or promise that 2027 will change AI recommendations.
-Signal CTA appears only in the caption. The link is still the qiko.ai placeholder.
+| Statement | Type | Status |
+|---|---|---|
+| A new year for how people discover | Editorial | OK |
+| Less searching. More asking. Show up where decisions start. | Editorial | Framing only. Not a prediction stated as fact. |
+| 2027 | Calendar year | Seasonal New Year post. |
+
+## Kept prior art
+Earlier Be found → Be clear → Be ready static remains available.

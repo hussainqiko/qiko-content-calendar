@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080" />
+  <title>P02 Gates 01 — DRAFT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../brand/tokens.css" />
+  <link rel="stylesheet" href="../../../templates/p02-gates.css" />
+  <style>
+    .hook {
+      position: absolute;
+      top: 170px;
+      left: 80px;
+      right: 80px;
+      font-size: 92px;
+      line-height: 1.02;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+    }
+    .hook span {
+      background: linear-gradient(90deg, #5fd6ff 0%, #7c8cff 45%, #f07bd8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead {
+      position: absolute;
+      top: 500px;
+      left: 80px;
+      right: 80px;
+      font-size: 34px;
+      line-height: 1.32;
+      font-weight: 600;
+      color: rgba(226, 232, 255, 0.84);
+    }
+    .gates {
+      position: absolute;
+      top: 650px;
+      left: 80px;
+      right: 80px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .gate {
+      height: 430px;
+      padding: 26px 22px;
+      border-radius: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .gate b { display: block; font-size: 64px; font-weight: 800; letter-spacing: -0.04em; color: rgba(255, 255, 255, 0.25); }
+    .gate span { display: block; font-size: 28px; font-weight: 800; line-height: 1.15; color: rgba(255, 255, 255, 0.45); }
+    .gate.on { background: #f5f7fc; border-color: transparent; }
+    .gate.on b { color: #2563eb; }
+    .gate.on span { color: #0b1220; }
+    .gate.on small { display: block; margin-top: 8px; font-size: 18px; font-weight: 700; color: #16a34a; letter-spacing: 0.06em; text-transform: uppercase; }
+    .gate img { width: 64px; height: 64px; object-fit: contain; opacity: 0.45; }
+    .gate.on img { opacity: 1; }
+  </style>
+</head>
+<body>
+  <main class="canvas g1" data-post="P02" data-slide="1">
+    <div class="top">
+      <div class="rail"><i></i><i></i><i></i><i></i></div>
+      <div class="slide-no">01 / 06</div>
+      <div class="draft">Draft</div>
+    </div>
+
+    <h1 class="hook">Found is step one. <span>Recommended takes three more.</span></h1>
+    <p class="lead">Follow one traveller question through the four gates AI checks before it suggests a business.</p>
+
+    <section class="gates" aria-label="Four gates">
+      <div class="gate on">
+        <img src="../../../brand/emoji-3d/magnifier.png" alt="" />
+        <div><b>1</b><span>Found</span><small>Start here</small></div>
+      </div>
+      <div class="gate">
+        <img src="../../../brand/emoji-3d/brain.png" alt="" />
+        <div><b>2</b><span>Understood</span></div>
+      </div>
+      <div class="gate">
+        <img src="../../../brand/emoji-3d/shield.png" alt="" />
+        <div><b>3</b><span>Trusted</span></div>
+      </div>
+      <div class="gate">
+        <img src="../../../brand/emoji-3d/check.png" alt="" />
+        <div><b>4</b><span>Acted on</span></div>
+      </div>
+    </section>
+
+    <div class="next"><span><strong>Gate 1:</strong> does AI even list you?</span><i>→</i></div>
+    <footer class="footer">
+      <img class="logo" src="../../../brand/qiko-logo.png" alt="Qiko" />
+      <div class="footer-note">qiko.ai</div>
+    </footer>
+  </main>
+</body>
+</html>

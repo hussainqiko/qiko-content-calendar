@@ -17,6 +17,20 @@ const jobs = {
     { label: "option-a-classic", html: "posts/P01/source/p01-option-a-classic.html" },
     { label: "option-b", html: "posts/P01/source/p01-option-b.html" },
     { label: "option-c", html: "posts/P01/source/p01-option-c.html" },
+    { label: "option-c2", html: "posts/P01/source/p01-option-c2.html" },
+    { label: "option-d", html: "posts/P01/source/p01-option-d.html" },
+    { label: "option-e", html: "posts/P01/source/p01-option-e.html" },
+  ],
+  P15: [
+    { label: "option-a", html: "posts/P15/source/p15-option-a.html" },
+    ...[1, 2, 3, 4, 5, 6].map((n) => {
+      const id = String(n).padStart(2, "0");
+      return { label: `slide-${id}`, html: `posts/P15/source/slide-${id}.html` };
+    }),
+  ],
+  P14: [
+    { label: "option-a", html: "posts/P14/source/p14-option-a.html" },
+    { label: "slide-01", html: "posts/P14/source/slide-01.html" },
   ],
   P10: [1, 2, 3, 4, 5, 6].map((n) => {
     const id = String(n).padStart(2, "0");
@@ -27,8 +41,18 @@ const jobs = {
     return { label: `slide-${id}`, html: `posts/P09/source/slide-${id}.html` };
   }),
 
-  P08: [{ label: "static", html: "posts/P08/source/p08.html" }],
-  P07: [{ label: "static", html: "posts/P07/source/p07.html" }],
+  P08: [
+    { label: "option-a", html: "posts/P08/source/p08-option-a.html" },
+    { label: "static", html: "posts/P08/source/p08.html" },
+  ],
+  P07: [
+    ...[1, 2, 3, 4, 5, 6].map((n) => {
+      const id = String(n).padStart(2, "0");
+      return { label: `slide-${id}`, html: `posts/P07/source/slide-${id}.html` };
+    }),
+    { label: "option-a", html: "posts/P07/source/p07-option-a.html" },
+    { label: "static", html: "posts/P07/source/p07.html" },
+  ],
   P06: [1, 2, 3, 4, 5, 6].map((n) => {
     const id = String(n).padStart(2, "0");
     return { label: `slide-${id}`, html: `posts/P06/source/slide-${id}.html` };
@@ -36,16 +60,33 @@ const jobs = {
   P05: [
     { label: "option-a", html: "posts/P05/source/p05-option-a.html" },
     { label: "option-b", html: "posts/P05/source/p05-option-b.html" },
+    { label: "option-c", html: "posts/P05/source/p05-option-c.html" },
+    { label: "option-d", html: "posts/P05/source/p05-option-d.html" },
+    { label: "option-e", html: "posts/P05/source/p05-option-e.html" },
   ],
-  P03: [{ label: "static", html: "posts/P03/source/p03.html" }],
-  P04: [1, 2, 3, 4, 5, 6].map((n) => {
+  P03: [
+    { label: "slide-01", html: "posts/P03/source/slide-01.html" },
+    { label: "slide-02", html: "posts/P03/source/slide-02.html" },
+    { label: "slide-03", html: "posts/P03/source/slide-03.html" },
+  ],
+  P04: [1, 2, 3, 4].map((n) => {
     const id = String(n).padStart(2, "0");
     return { label: `slide-${id}`, html: `posts/P04/source/slide-${id}.html` };
   }),
-  P02: [1, 2, 3, 4, 5, 6].map((n) => {
-    const id = String(n).padStart(2, "0");
-    return { label: `slide-${id}`, html: `posts/P02/source/slide-${id}.html` };
-  }),
+  P02: [
+    ...[1, 2, 3, 4, 5, 6].map((n) => {
+      const id = String(n).padStart(2, "0");
+      return { label: `slide-${id}`, html: `posts/P02/source/slide-${id}.html` };
+    }),
+    ...[1, 2, 3, 4, 5, 6].map((n) => {
+      const id = String(n).padStart(2, "0");
+      return { label: `studio-${id}`, html: `posts/P02/source/studio-${id}.html` };
+    }),
+    ...[1, 2, 3, 4, 5, 6].map((n) => {
+      const id = String(n).padStart(2, "0");
+      return { label: `gates-${id}`, html: `posts/P02/source/gates-${id}.html` };
+    }),
+  ],
   AIW01: [
     { label: "01-cover", html: "posts/AIW01/source/01-cover.html" },
     { label: "02-document", html: "posts/AIW01/source/02-document.html" },

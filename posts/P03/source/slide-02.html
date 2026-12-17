@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080" />
+  <title>P03 Slide 02 — DRAFT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../brand/tokens.css" />
+  <link rel="stylesheet" href="../../../templates/p03-signal.css" />
+  <style>
+    .title {
+      position: absolute;
+      top: 150px;
+      left: 72px;
+      right: 72px;
+      font-size: 64px;
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+    .charts {
+      position: absolute;
+      top: 340px;
+      left: 72px;
+      right: 72px;
+    }
+    .row { margin-bottom: 54px; }
+    .row .meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .row .meta span {
+      font-size: 26px;
+      font-weight: 700;
+      color: rgba(226, 232, 255, 0.78);
+    }
+    .row .meta b {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .row.uae .meta b { color: #7dd3fc; }
+    .row.global .meta b { color: rgba(226, 232, 255, 0.55); }
+    .track {
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .row.uae .fill {
+      width: 60%;
+      background: linear-gradient(90deg, #3ec8ff, #5b7cfa 55%, #a78bfa);
+      box-shadow: 0 0 24px rgba(62, 200, 255, 0.45);
+    }
+    .row.global .fill {
+      width: 48%;
+      background: rgba(255, 255, 255, 0.22);
+    }
+    .scale {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 18px;
+      font-size: 18px;
+      font-weight: 600;
+      color: rgba(226, 232, 255, 0.35);
+    }
+    .rule {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      top: 720px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .stats {
+      position: absolute;
+      top: 760px;
+      left: 72px;
+      right: 72px;
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 0;
+      align-items: start;
+    }
+    .stat { padding: 8px 36px 0 0; }
+    .stat:last-child { padding: 8px 0 0 36px; }
+    .stats .div {
+      align-self: stretch;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .stat .big {
+      font-size: 110px;
+      line-height: 0.92;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      margin-bottom: 18px;
+    }
+    .stat p {
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 700;
+      color: rgba(226, 232, 255, 0.72);
+      max-width: 360px;
+    }
+    .sources {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      top: 1120px;
+      font-size: 18px;
+      font-weight: 600;
+      color: rgba(226, 232, 255, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <main class="canvas" data-post="P03" data-slide="2">
+    <div class="top">
+      <div class="signal"><i></i>Signal</div>
+      <div class="top-right">
+        <div class="slide-no">02 / 03</div>
+        <div class="draft">Draft</div>
+      </div>
+    </div>
+
+    <h1 class="title">Search habits shifted<br />faster in the UAE.</h1>
+
+    <section class="charts" aria-label="AI trip planning rates">
+      <div class="row uae">
+        <div class="meta"><span>UAE travellers using AI to plan trips</span><b>60%</b></div>
+        <div class="track"><div class="fill"></div></div>
+      </div>
+      <div class="row global">
+        <div class="meta"><span>Global average</span><b>48%</b></div>
+        <div class="track"><div class="fill"></div></div>
+      </div>
+      <div class="scale"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+    </section>
+
+    <div class="rule" aria-hidden="true"></div>
+
+    <section class="stats" aria-label="Query behaviour">
+      <div class="stat">
+        <div class="big">3x</div>
+        <p>Longer AI Mode queries</p>
+      </div>
+      <div class="div" aria-hidden="true"></div>
+      <div class="stat">
+        <div class="big">2x</div>
+        <p>More follow-up questions</p>
+      </div>
+    </section>
+
+    <p class="sources">Sources: ATM Travel Trends Report 2025 · Google Year in Search 2026 (UAE)</p>
+
+    <footer class="footer">
+      <img class="logo" src="../../../brand/qiko-logo.png" alt="Qiko" />
+      <div class="footer-note">qiko.ai</div>
+    </footer>
+  </main>
+</body>
+</html>

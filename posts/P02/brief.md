@@ -37,6 +37,9 @@ Layer names follow the playbook brief. qiko.ai also frames Discover → Be Under
 ## CTA
 Invite Signal assessment via approved link. Placeholder: `https://qiko.ai` (confirm with Ali).
 
+## V1 feedback revision (gates set, primary)
+Feedback: give each readiness layer a distinct visual and practical example; avoid repeating the existing framework verbatim. Response: one traveller question passes four gates (Found, Understood, Trusted, Acted on). Dark editorial system (`templates/p02-gates.css`), one accent per gate, a "Try this today" test on every layer slide, a next-swipe teaser, and a save/share close. Source `posts/P02/source/gates-01.html` … `gates-06.html`. Collage and studio sets stay as alternates.
+
 ## Paths
 - Source: `posts/P02/source/slide-01.html` … `slide-06.html`
 - Exports: `posts/P02/exports/P02_v<N>_slide-01.png` … `slide-06` (highest v is latest per slide)

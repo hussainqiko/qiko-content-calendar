@@ -1,22 +1,21 @@
-# P03 — Google visibility is not AI visibility
+# P03 — Google vs AI
 
 | Field | Value |
 |---|---|
 | ID | P03 |
 | Date | 21 Dec 2026 (proposed UAE) |
-| Format | Static · 1080 × 1350 |
-| Theme | Signal / curiosity |
+| Format | Carousel · 3 slides · 1080 × 1350 |
+| Theme | Signal / dark editorial |
 | Status | Draft |
-| Look | Qiko collage theme (light); layout distinct from P01/P02 |
+| Look | Dark Signal set (`templates/p03-signal.css`); not collage |
 
-## Objective
-Show that a search results list and an AI conversation are different discovery experiences. Do not imply Google rankings are irrelevant.
+## V1 feedback redesign
+Replaced the light collage static with a 3-slide dark set matching the approved reference frames:
+1. Google vs AI (list of links vs 1 shortlist) + UAE AI travel planning stat
+2. UAE vs global AI trip-planning rates + AI Mode query behaviour
+3. Clarity actions + save/share CTA
 
-## On-art copy
-Headline: Ranking on Google is not the same as being recommended by AI.
-Diagram: Search → list of links ≠ Ask AI → conversation.
-Two labelled paths with mock search + chat UI, 3D icons, and a labelled Signal product screenshot.
-Example business: Aurelia Hotels (fictional). Marked illustrative. No ranks or live AI answers.
+Prior collage art archived under `posts/P03/source/classic/` and `posts/P03/exports/classic/`.
 
 ## CTA
-Encourage readers to check both search and AI answers. Link placeholder: https://qiko.ai
+Save this for your next search audit → https://qiko.ai

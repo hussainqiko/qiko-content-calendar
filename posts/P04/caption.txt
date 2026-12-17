@@ -1,11 +1,17 @@
-Travellers can ask an assistant for a hotel before they ever scan a list of links.
+﻿Would AI recommend your hotel to this guest?
 
-Would AI recommend your hotel? It depends on whether an assistant can find the property, understand the amenities, and trust the details.
+Travellers no longer search "5-star hotel". They ask with real filters: shaded kids' pool, interconnecting rooms, late check-out, quiet dining, under 30 min from DXB.
 
-This carousel uses a hypothetical prompt and a fictional hotel, Aurelia Hotels. It is not a live AI answer, a ranking or a booking.
+Generic promises lose. Tangible details win.
+1. Name real amenities in plain HTML
+2. Publish clear policies
+3. Test the exact prompt guests ask
 
-Explore Signal and see how visible your hotel is.
+If it is buried in a PDF, AI cannot recommend it.
+
+Save this for your next hotel content audit.
 → https://qiko.ai
-(CTA destination pending Ali confirmation)
+
+Illustrative prompt only. Not a live AI answer or ranking.
 
 #AIvisibility #Hotels #Signal #Qiko

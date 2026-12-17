@@ -1,3 +1,12 @@
+Gates set (primary)
+Slide 1: Dark cover. Headline "Found is step one. Recommended takes three more." Four gate cards: Found (highlighted), Understood, Trusted, Acted on.
+Slide 2: Gate 1, Found. An illustrative traveller prompt asks for a quiet hotel near the marina with late check-in. Two blank shortlist rows and a dashed row asking whether Aurelia Hotels, a sample name, is on the list. Test: ask an assistant the exact question your guests ask.
+Slide 3: Gate 2, Understood. Side-by-side panels compare vague hotel copy such as "Great amenities" with specific details such as check-in until 2am. Test: can a stranger find check-in time and cancellation rule in 10 seconds.
+Slide 4: Gate 3, Trusted. A table compares the same hotel on its website, a map listing and a booking site; the map listing shows a different check-in time and an old phone number. Test: check that hours and phone match.
+Slide 5: Gate 4, Acted on. A three-step path from guest question to AI suggestion to one clear action with Book, Call and Enquire chips. Note that Signal checks readiness and does not book the stay.
+Slide 6: Checklist of the four gates with empty tick boxes, a prompt to save and share, and an Explore Signal button.
+
+Collage set (alternate)
 Slide 1: Qiko carousel cover asking whether AI can recommend you, not only find you. Draft watermark.
 Slide 2: Visibility layer highlighted. Asks if AI can find your business, with a short hotel search example.
 Slide 3: Understanding layer highlighted. Asks if AI can interpret what you offer, with a short clarity example.

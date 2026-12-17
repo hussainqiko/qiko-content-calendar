@@ -1,33 +1,28 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en-GB">
 <head>
   <meta charset="utf-8" />
-  <title>P04 Slide 03</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../../brand/tokens.css" />
-  <link rel="stylesheet" href="../../../templates/qiko-collage-v1.css" />
-  <link rel="stylesheet" href="../../../templates/carousel-slide.css" />
-  <link rel="stylesheet" href="../../../templates/p02-v3.css" />
-  <link rel="stylesheet" href="../../../templates/p04.css" />
+  <meta name="viewport" content="width=1080" />
+  <title>P04 Slide 3 — DRAFT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1080px; height: 1350px; overflow: hidden; background: #000; }
+    .canvas { position: relative; width: 1080px; height: 1350px; overflow: hidden; }
+    .ref { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .draft {
+      position: absolute; top: 48px; right: 48px; z-index: 2;
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.45);
+      color: #fff; font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+      font-size: 15px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+  </style>
 </head>
 <body>
-  <main class="canvas">
+  <main class="canvas" data-post="P04" data-slide="3">
+    <img class="ref" src="assets/ref-03.jpg" alt="Generic promises lose. Tangible details win." />
     <div class="draft">Draft</div>
-    <div class="watermark">03</div>
-    <div class="topbar"><div class="eyebrow"><span class="eyebrow-dot"></span> Signal</div><div class="slide-no">03 / 06</div></div>
-    <h1 class="headline">Check 01 · <span class="grad">Find</span></h1>
-    <p class="support">Can an AI system locate the hotel from clear, consistent public pages?</p>
-    <section class="idea-card check-slide">
-      <div class="idea-icon"><img src="../../../brand/emoji-3d/magnifier.png" alt="" /></div>
-      <p class="idea-copy"><strong>Findability</strong>Names, locations, and page titles need to match what travellers type.</p>
-    </section>
-    <section class="checklist">
-      <div class="check-row"><img src="../../../brand/emoji-3d/check.png" alt="" /><span>Consistent hotel name across pages</span></div>
-      <div class="check-row"><img src="../../../brand/emoji-3d/check.png" alt="" /><span>Clear location and property cues</span></div>
-      <div class="check-row"><img src="../../../brand/emoji-3d/globe.png" alt="" /><span>Public pages that travel systems can read</span></div>
-    </section>
-    <div class="swipe">Swipe →</div>
-    <footer class="footer"><div class="logo-chip"><img class="logo" src="../../../brand/qiko-logo.png" alt="Qiko" /></div><div class="footer-note">qiko.ai</div></footer>
   </main>
 </body>
 </html>

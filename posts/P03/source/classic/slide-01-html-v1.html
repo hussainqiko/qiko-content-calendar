@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080" />
+  <title>P03 Slide 01 — DRAFT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../brand/tokens.css" />
+  <link rel="stylesheet" href="../../../templates/p03-signal.css" />
+  <style>
+    .title {
+      position: absolute;
+      top: 150px;
+      left: 72px;
+      right: 72px;
+      font-size: 92px;
+      line-height: 1.02;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+    }
+    .sub {
+      position: absolute;
+      top: 368px;
+      left: 72px;
+      right: 72px;
+      font-size: 30px;
+      font-weight: 600;
+      color: rgba(226, 232, 255, 0.55);
+    }
+    .compare {
+      position: absolute;
+      top: 460px;
+      left: 72px;
+      right: 72px;
+      height: 520px;
+      display: grid;
+      grid-template-columns: 1fr 56px 1fr;
+      gap: 0;
+      align-items: stretch;
+    }
+    .panel {
+      padding: 28px 26px 30px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+    .panel.ai {
+      border-color: rgba(62, 200, 255, 0.45);
+      box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.18), 0 0 40px rgba(62, 200, 255, 0.12);
+      background: linear-gradient(180deg, rgba(62, 200, 255, 0.06), rgba(255, 255, 255, 0.02));
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(226, 232, 255, 0.72);
+    }
+    .head img { width: 36px; height: 36px; object-fit: contain; }
+    .bars { display: flex; flex-direction: column; gap: 18px; flex: 1; padding-top: 8px; }
+    .bars b {
+      display: block;
+      height: 22px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .bars b:nth-child(1) { width: 92%; }
+    .bars b:nth-child(2) { width: 78%; }
+    .bars b:nth-child(3) { width: 86%; }
+    .bars b:nth-child(4) { width: 64%; }
+    .bars b:nth-child(5) { width: 72%; }
+    .answer {
+      margin-top: 8px;
+      padding: 22px 20px;
+      border-radius: 18px;
+      background: rgba(62, 200, 255, 0.1);
+      border: 1px solid rgba(62, 200, 255, 0.28);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .answer .tick {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #3ec8ff;
+      color: #0a0a0c;
+      font-size: 20px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      margin-top: 2px;
+    }
+    .answer .lines { flex: 1; display: flex; flex-direction: column; gap: 14px; padding-top: 6px; }
+    .answer .lines i {
+      display: block;
+      height: 14px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.78);
+    }
+    .answer .lines i:nth-child(1) { width: 92%; }
+    .answer .lines i:nth-child(2) { width: 78%; }
+    .answer .lines i:nth-child(3) { width: 64%; }
+    .label {
+      margin-top: auto;
+      padding-top: 28px;
+    }
+    .label strong {
+      display: block;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .label span {
+      font-size: 22px;
+      font-weight: 600;
+      color: rgba(226, 232, 255, 0.5);
+    }
+    .mid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .mid::before {
+      content: "";
+      position: absolute;
+      top: 8%;
+      bottom: 8%;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .vs {
+      position: relative;
+      z-index: 1;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #12141c;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: rgba(226, 232, 255, 0.7);
+    }
+    .stat {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      top: 1020px;
+      height: 92px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px 0 0;
+      overflow: hidden;
+    }
+    .stat::before {
+      content: "";
+      width: 6px;
+      align-self: stretch;
+      background: linear-gradient(180deg, #3ec8ff, #8b5cf6);
+      margin-right: 24px;
+    }
+    .stat b {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .stat small {
+      font-size: 18px;
+      font-weight: 600;
+      color: rgba(226, 232, 255, 0.45);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <main class="canvas" data-post="P03" data-slide="1">
+    <div class="top">
+      <div class="signal"><i></i>Signal</div>
+      <div class="top-right">
+        <div class="slide-no">01 / 03</div>
+        <div class="draft">Draft</div>
+      </div>
+    </div>
+
+    <h1 class="title">Google vs <span class="grad">AI</span></h1>
+    <p class="sub">10 links to click. Or 1 answer to trust.</p>
+
+    <section class="compare" aria-label="Google versus AI search">
+      <div class="panel">
+        <div class="head"><img src="../../../brand/emoji-3d/magnifier.png" alt="" />Google</div>
+        <div class="bars" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+        <div class="label"><strong>List of links</strong><span>You compare</span></div>
+      </div>
+      <div class="mid"><div class="vs">VS</div></div>
+      <div class="panel ai">
+        <div class="head"><img src="../../../brand/emoji-3d/sparkles.png" alt="" />AI Search</div>
+        <div class="answer">
+          <div class="tick">✓</div>
+          <div class="lines" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <div class="label"><strong>1 shortlist</strong><span>It picks for you</span></div>
+      </div>
+    </section>
+
+    <div class="stat">
+      <b>60% of UAE travellers plan trips with AI</b>
+      <small>ATM Travel Trends Report</small>
+    </div>
+
+    <footer class="footer">
+      <img class="logo" src="../../../brand/qiko-logo.png" alt="Qiko" />
+      <div class="footer-note">qiko.ai</div>
+    </footer>
+  </main>
+</body>
+</html>

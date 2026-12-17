@@ -1,11 +1,12 @@
-# P08 — Make 2027 the year you become AI ready
+﻿# P08 — A new year for how people discover
 
-Static · 1 Jan 2027 · Signal · Draft
+| Field | Value |
+|---|---|
+| ID | P08 |
+| Date | 1 Jan 2027 |
+| Format | Static · 1080 × 1350 · options |
+| Status | Draft |
 
-Large 2027 in the Qiko gradient with festive 3D icons (calendar, rocket, sparkles).
-Diagram: Be found → Be clear → Be ready.
-Signal AIO screenshot (illustrative). CTA stays in the caption only.
-
-No prediction stated as fact. No score/ranking promise.
-
-Latest export: `posts/P08/exports/P08_v1_static.png`.
+## Options
+- **option-a (new primary):** Signal skyline poster with glass 2027. Less searching. More asking.
+- **static (kept):** Prior New Year AI-ready layout. Not deleted.

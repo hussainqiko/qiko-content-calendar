@@ -1,7 +1,12 @@
-You have the data. Do you have the insight?
+﻿Is AI getting your business right?
 
-A pile of separate notes is not the same as a pattern you can act on. Better questions lead to better decisions.
+Four live tests to run today, with the exact prompts to try:
+1. Accuracy: hours, address, cancellation
+2. Discovery: unbranded category shortlist
+3. Details: amenities and policies
+4. Sources: which pages get cited
 
-Which business question do you wish your data could answer?
+Save and share this check with your team. Run it every quarter.
+→ https://qiko.ai
 
-The notes in the graphic are an illustration, not a client record.
+#AIvisibility #Signal #Qiko

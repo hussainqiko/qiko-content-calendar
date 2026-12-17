@@ -1,13 +1,11 @@
-Two hotels. One AI question. What will the answer tell us?
+﻿Which hotel does AI actually pick?
 
-We asked Google Gemini the same family beach brief twice on 17 Dec 2026, comparing two Dubai hotels (anonymised here as Hotel A and Hotel B). Both runs preferred Hotel A for kids-club variety, connecting-room options and on-site activities.
+Find a quiet Dubai beach hotel with a shaded kids' pool.
 
-This is a snapshot, not a definitive ranking. Answers can change by model, date and settings. Always confirm connecting rooms with the hotel.
+Watch the live prompt test, then ask: would your hotel make the shortlist?
 
-Clear public details help assistants compare. Vague pages leave them guessing.
+This reel uses a logged snapshot. It is not a definitive ranking. Answers can change by model, date and settings.
 
-Explore Signal when the CTA destination is confirmed.
 → https://qiko.ai
-(pending Ali confirmation)
 
-#AIvisibility #Signal #Qiko #FactCheck
+#AIvisibility #Signal #Qiko

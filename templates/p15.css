@@ -1,0 +1,76 @@
+/* P15 — demo vs discovery. Note sits top-left. Pills sit in the bottom band. */
+.note,
+.pills,
+.side {
+  position: absolute;
+  z-index: 4;
+}
+.note {
+  top: 168px;
+  left: 64px;
+  width: 380px;
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(91, 124, 250, 0.16);
+}
+.note b {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--qiko-blue);
+}
+.note span {
+  display: block;
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.emoji-orb {
+  position: absolute;
+  z-index: 5;
+  top: 176px;
+  right: 72px;
+  width: 96px;
+  height: 96px;
+}
+.emoji-orb img { width: 100%; height: 100%; object-fit: contain; }
+.pills {
+  left: 64px;
+  right: 64px;
+  bottom: 168px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.pills span {
+  display: block;
+  padding: 16px 12px;
+  border-radius: 999px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(91, 124, 250, 0.16);
+  font-size: 18px;
+  font-weight: 800;
+}
+.side {
+  left: 64px;
+  bottom: 168px;
+  width: 520px;
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(91, 124, 250, 0.16);
+}
+.side b { display: block; font-size: 18px; }
+.side span {
+  display: block;
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--qiko-ink-muted);
+}

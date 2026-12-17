@@ -1,11 +1,16 @@
-# P07 — Data is not the same as insight
+﻿# P07 — Is AI getting your business right?
 
-Static · 30 Dec 2026 · Intelligence · Draft
+| Field | Value |
+|---|---|
+| ID | P07 |
+| Date | 30 Dec 2026 |
+| Format | Carousel · 6 slides · 1080 × 1350 (+ kept static options) |
+| Status | Draft |
 
-Split layout inside a browser-frame board. Left: separate guest notes with 3D icons. Right: one repeating checkout question and a human decision. Bridge: magnifier.
+## Primary
+Practical audit carousel from approved Signal references:
+Accuracy → Discovery → Details → Sources → Fix the gap.
 
-Diagram: Notes → Pattern → Decision.
-
-No numbers, no chart values, no client records. Continues P06 fictional example.
-
-Latest export: `posts/P07/exports/P07_v1_static.png`.
+## Kept
+- option-a: better answers poster
+- static: notes/pattern board
