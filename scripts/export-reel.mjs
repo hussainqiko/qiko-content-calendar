@@ -36,6 +36,23 @@ if (!jobs[postId]) {
   process.exit(1);
 }
 
+// Optional VO manifest (P11 talking host) overrides scene durations + muxes audio.
+const voByLabel = new Map();
+try {
+  const voManifestPath = path.join(root, `posts/${postId}/source/vo/manifest.json`);
+  const vo = JSON.parse(await fs.readFile(voManifestPath, "utf8"));
+  for (const scene of vo.scenes || []) {
+    voByLabel.set(scene.id, scene);
+  }
+  for (const job of jobs[postId]) {
+    const voScene = voByLabel.get(job.label);
+    if (voScene?.seconds) job.seconds = voScene.seconds;
+  }
+  console.log(`VO manifest loaded for ${postId} (${voByLabel.size} scenes)`);
+} catch {
+  // no VO for this post
+}
+
 const exportsDir = path.join(root, "posts", postId, "exports");
 await fs.mkdir(exportsDir, { recursive: true });
 
@@ -74,25 +91,31 @@ async function saveVersion(label, buffer, ext = "png") {
   return { path: outPath, changed: true, v };
 }
 
-function findFfmpeg() {
+async function findFfmpeg() {
+  const candidates = [];
   const which = spawnSync(process.platform === "win32" ? "where" : "which", ["ffmpeg"], {
     encoding: "utf8",
   });
   if (which.status === 0) {
     const line = which.stdout.trim().split(/\r?\n/)[0];
-    if (line) return line;
+    if (line) candidates.push(line);
   }
-  return path.join(
-    os.homedir(),
-    "AppData",
-    "Local",
-    "ms-playwright",
-    "ffmpeg-1013",
-    "ffmpeg-win64.exe"
+  candidates.push(
+    "C:\\ffmpeg\\bin\\ffmpeg.exe",
+    path.join(os.homedir(), "AppData", "Local", "ms-playwright", "ffmpeg-1013", "ffmpeg-win64.exe")
   );
+  for (const c of candidates) {
+    try {
+      await fs.access(c);
+      return c;
+    } catch {
+      // try next
+    }
+  }
+  return candidates[0];
 }
 
-const ffmpeg = findFfmpeg();
+const ffmpeg = await findFfmpeg();
 let hasFfmpeg = true;
 try {
   await fs.access(ffmpeg);
@@ -147,31 +170,54 @@ for (const job of jobs[postId]) {
     await context.close();
     const rawPath = await video.path();
     const clipMp4 = path.join(tmpDir, `${job.label}.mp4`);
-    const enc = spawnSync(
-      ffmpeg,
-      [
-        "-y",
-        "-i",
-        rawPath,
-        "-t",
-        String(job.seconds),
-        "-vf",
-        "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p",
-        "-c:v",
-        "libx264",
-        "-pix_fmt",
-        "yuv420p",
-        "-an",
-        clipMp4,
-      ],
-      { encoding: "utf8" }
-    );
+    const voScene = voByLabel.get(job.label);
+    const voFile = voScene?.file ? path.join(root, voScene.file) : null;
+    const encArgs = voFile
+      ? [
+          "-y",
+          "-i",
+          rawPath,
+          "-i",
+          voFile,
+          "-t",
+          String(job.seconds),
+          "-vf",
+          "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p",
+          "-c:v",
+          "libx264",
+          "-pix_fmt",
+          "yuv420p",
+          "-c:a",
+          "aac",
+          "-b:a",
+          "192k",
+          "-shortest",
+          "-movflags",
+          "+faststart",
+          clipMp4,
+        ]
+      : [
+          "-y",
+          "-i",
+          rawPath,
+          "-t",
+          String(job.seconds),
+          "-vf",
+          "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p",
+          "-c:v",
+          "libx264",
+          "-pix_fmt",
+          "yuv420p",
+          "-an",
+          clipMp4,
+        ];
+    const enc = spawnSync(ffmpeg, encArgs, { encoding: "utf8" });
     if (enc.status !== 0) {
       console.warn(`Scene encode failed for ${job.label}; falling back to still.`);
       console.warn(enc.stderr || enc.stdout);
     } else {
       sceneClips.push(clipMp4);
-      console.log(`Recorded scene ${job.label} (${job.seconds}s)`);
+      console.log(`Recorded scene ${job.label} (${job.seconds}s${voFile ? " + VO" : ""})`);
     }
   }
 }
@@ -197,22 +243,44 @@ const listFile = path.join(exportsDir, `_concat_tmp.txt`);
 if (sceneClips.length === framePaths.length && sceneClips.length > 0) {
   const concat = sceneClips.map((p) => `file '${p.replace(/\\/g, "/")}'`).join("\n") + "\n";
   await fs.writeFile(listFile, concat, "utf8");
+  const hasVo = voByLabel.size > 0;
   const result = spawnSync(
     ffmpeg,
-    [
-      "-y",
-      "-f",
-      "concat",
-      "-safe",
-      "0",
-      "-i",
-      listFile,
-      "-c",
-      "copy",
-      "-movflags",
-      "+faststart",
-      mp4Path,
-    ],
+    hasVo
+      ? [
+          "-y",
+          "-f",
+          "concat",
+          "-safe",
+          "0",
+          "-i",
+          listFile,
+          "-c:v",
+          "libx264",
+          "-pix_fmt",
+          "yuv420p",
+          "-c:a",
+          "aac",
+          "-b:a",
+          "192k",
+          "-movflags",
+          "+faststart",
+          mp4Path,
+        ]
+      : [
+          "-y",
+          "-f",
+          "concat",
+          "-safe",
+          "0",
+          "-i",
+          listFile,
+          "-c",
+          "copy",
+          "-movflags",
+          "+faststart",
+          mp4Path,
+        ],
     { encoding: "utf8" }
   );
   await fs.unlink(listFile).catch(() => {});
@@ -220,7 +288,7 @@ if (sceneClips.length === framePaths.length && sceneClips.length > 0) {
     console.error(result.stderr || result.stdout);
     console.warn("Animated concat failed; trying still-frame fallback.");
   } else {
-    console.log(`Wrote ${path.relative(root, mp4Path)} (animated)`);
+    console.log(`Wrote ${path.relative(root, mp4Path)} (animated${hasVo ? " + talking VO" : ""})`);
     await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
     process.exit(0);
   }

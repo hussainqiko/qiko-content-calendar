@@ -261,9 +261,9 @@ Measure before you assume.
       hook: "Two hotels. One AI question. What will the answer tell us?",
       status: "Draft",
       claims: "sources/P11-experiment.md",
-      video: "posts/P11/exports/P11_v3_reel.mp4",
-      poster: "posts/P11/exports/P11_v4_cover.png",
-      slides: ["posts/P11/exports/P11_v3_reel.mp4"],
+      video: "posts/P11/exports/P11_v4_reel.mp4",
+      poster: "posts/P11/exports/P11_v5_cover.png",
+      slides: ["posts/P11/exports/P11_v4_reel.mp4"],
       caption: `Two hotels. One AI question. What will the answer tell us?
 
 We asked Google Gemini the same family beach brief twice on 17 Dec 2026, comparing two Dubai hotels (anonymised here as Hotel A and Hotel B). Both runs preferred Hotel A for kids-club variety, connecting-room options and on-site activities.
@@ -745,7 +745,7 @@ What claim should Qiko test next?
     state.slideIndex = 0;
     setActiveId(id, true);
 
-    document.getElementById("ig-meta").textContent = `${post.status} · ${fmtDate(post.date)}`;
+    document.getElementById("ig-meta").textContent = `Hussain - ${post.status} · ${fmtDate(post.date)}`;
     document.getElementById("ig-format").textContent = post.format;
     document.getElementById("ig-caption-text").textContent = post.caption;
     document.getElementById("ig-date").textContent = fmtDate(post.date);

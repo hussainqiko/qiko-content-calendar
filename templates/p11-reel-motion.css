@@ -70,24 +70,29 @@
   50% { transform: translateY(-28px) rotate(8deg) scale(1.08); }
 }
 
-/* Presenter person — bottom-right floating card */
+/* Presenter person — talking host */
 .person {
   position: absolute;
-  right: 48px;
-  bottom: 140px;
+  right: 40px;
+  bottom: 120px;
   z-index: 8;
-  width: 280px;
+  width: 300px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  animation: p11-person-bob 3s ease-in-out infinite;
+  animation: p11-person-bob 2.6s ease-in-out infinite;
   pointer-events: none;
 }
 
+.person.speaking .avatar {
+  animation: p11-talk-pulse 0.42s ease-in-out infinite;
+}
+
 .person .avatar {
-  width: 220px;
-  height: 220px;
+  position: relative;
+  width: 240px;
+  height: 240px;
   border-radius: 50%;
   overflow: hidden;
   background:
@@ -97,8 +102,23 @@
   border: 4px solid rgba(255, 255, 255, 0.95);
   box-shadow:
     0 0 0 1px rgba(91, 124, 250, 0.2),
-    0 0 32px rgba(62, 200, 255, 0.35),
+    0 0 36px rgba(62, 200, 255, 0.4),
     0 22px 44px rgba(91, 124, 250, 0.28);
+}
+
+.person .avatar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  width: 42px;
+  height: 14px;
+  margin-left: -21px;
+  border-radius: 0 0 22px 22px;
+  background: rgba(40, 24, 24, 0.55);
+  transform-origin: center top;
+  animation: p11-mouth 0.28s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .person .avatar img {
@@ -110,9 +130,12 @@
 }
 
 .person .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 8px 14px;
   border-radius: 999px;
-  background: rgba(11, 18, 32, 0.9);
+  background: rgba(11, 18, 32, 0.92);
   color: #fff;
   font-size: 15px;
   font-weight: 750;
@@ -121,9 +144,59 @@
   border: 1px solid rgba(62, 200, 255, 0.28);
 }
 
+.person .tag .live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+  animation: p11-live 1s ease-in-out infinite;
+}
+
+.person .waves {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+.person .waves i {
+  display: block;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #3ec8ff, #8b5cf6);
+  animation: p11-wave 0.55s ease-in-out infinite;
+}
+
+.person .waves i:nth-child(1) { height: 6px; animation-delay: 0s; }
+.person .waves i:nth-child(2) { height: 12px; animation-delay: 0.1s; }
+.person .waves i:nth-child(3) { height: 8px; animation-delay: 0.2s; }
+.person .waves i:nth-child(4) { height: 14px; animation-delay: 0.08s; }
+.person .waves i:nth-child(5) { height: 7px; animation-delay: 0.16s; }
+
 @keyframes p11-person-bob {
   0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-16px) scale(1.03); }
+  50% { transform: translateY(-12px) scale(1.02); }
+}
+
+@keyframes p11-talk-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(62, 200, 255, 0.35); }
+  50% { transform: scale(1.035); box-shadow: 0 0 0 10px rgba(62, 200, 255, 0); }
+}
+
+@keyframes p11-mouth {
+  0%, 100% { transform: scaleY(0.35); opacity: 0.75; }
+  50% { transform: scaleY(1); opacity: 0.95; }
+}
+
+@keyframes p11-wave {
+  0%, 100% { transform: scaleY(0.55); opacity: 0.7; }
+  50% { transform: scaleY(1.25); opacity: 1; }
+}
+
+@keyframes p11-live {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
 }
 
 /* Keep footer above floats */

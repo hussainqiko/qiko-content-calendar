@@ -402,6 +402,26 @@ body.app-shell {
   align-self: flex-end;
 }
 
+.download-pptx {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 750;
+  color: #fff;
+  background: var(--qiko-gradient);
+  box-shadow: 0 8px 18px rgba(91, 124, 250, 0.25);
+  white-space: nowrap;
+}
+
+.download-pptx:hover {
+  filter: brightness(1.04);
+}
+
 .search input {
   width: min(200px, 55vw);
   padding: 4px 0;

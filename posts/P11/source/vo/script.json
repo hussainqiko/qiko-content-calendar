@@ -1,0 +1,25 @@
+{
+  "voice": "en-GB-RyanNeural",
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Two hotels. One AI question. What will the answer tell us?"
+    },
+    {
+      "id": "query",
+      "text": "We asked Gemini the same family beach brief, twice. Hotel A versus Hotel B. Kids, beach, connecting rooms, kids club."
+    },
+    {
+      "id": "result",
+      "text": "Both runs preferred Hotel A — for kids-club variety, connecting-room options, and on-site activities. Wording changed. The preference matched."
+    },
+    {
+      "id": "limitation",
+      "text": "This is a snapshot, not a definitive ranking. Answers can change by model, date, and settings. Always confirm connecting rooms with the hotel."
+    },
+    {
+      "id": "takeaway",
+      "text": "Clear public details help assistants compare. If your pages are vague, the answer may skip you. Explore Signal on qiko.ai."
+    }
+  ]
+}

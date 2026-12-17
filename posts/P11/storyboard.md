@@ -1,6 +1,6 @@
 # P11 timed storyboard (Draft)
 
-Runtime target: **~32 seconds** · 1080 × 1920 · H.264 · 30 fps  
+Runtime target: **~50 seconds** · 1080 × 1920 · H.264 · 30 fps · AAC VO  
 Evidence: `sources/P11-experiment.md` (Gemini Auto, 17 Dec 2026, 2 consistent runs)
 
 ## Hook variants
@@ -22,7 +22,7 @@ Evidence: `sources/P11-experiment.md` (Gemini Auto, 17 Dec 2026, 2 consistent ru
 `cover` still: same hook + DRAFT + Signal eyebrow. Used as Instagram cover.
 
 ## Production notes
-- Animated reel: floating 3D emojis, headline zoom in/out, host person avatar on every timed scene.
-- Export records live CSS motion via Playwright video (`npm run export:p11`).
+- Talking-host reel: floating emojis, text zoom, speaking avatar (mouth + waveform), British TTS VO (`en-GB-RyanNeural`).
+- VO script: `posts/P11/source/vo/script.json` · generate with `npm run vo:p11` · muxed in `npm run export:p11`.
 - Real hotel names stay in the experiment log; reel uses Hotel A / Hotel B.
 - Do not invent extra model quotes beyond the logged summaries.

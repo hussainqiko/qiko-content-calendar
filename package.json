@@ -14,10 +14,12 @@
     "export:p08": "node scripts/export-png.mjs P08",
     "export:p09": "node scripts/export-png.mjs P09",
     "export:p10": "node scripts/export-png.mjs P10",
+    "vo:p11": "node scripts/generate-p11-vo.mjs",
     "export:p11": "node scripts/export-reel.mjs P11",
     "export:p12": "node scripts/export-reel.mjs P12",
     "build:calendar": "node scripts/build-calendar-pptx.mjs",
-    "build:visual-review": "node scripts/build-visual-review-pptx.mjs"
+    "build:visual-review": "node scripts/build-visual-review-pptx.mjs",
+    "build:image-caption": "node scripts/build-image-caption-pptx.mjs"
   },
   "devDependencies": {
     "playwright": "^1.57.0",
