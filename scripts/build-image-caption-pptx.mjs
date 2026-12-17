@@ -188,6 +188,7 @@ const posts = [
     labels: ["template"],
     portrait: true,
     video: "posts/P18/exports/P18_v1_reel-deck.mp4",
+    videoDriveUrl: "https://drive.google.com/file/d/1dR_fD6ZFg5hgqnjXJ8HoIBPCAUtiI6ZN/view?usp=drivesdk",
   },
   {
     id: "P19",
@@ -199,6 +200,7 @@ const posts = [
     portrait: true,
     // Compact mute clip for PPTX/MCP size; full 44s reel stays in calendar-ui.
     video: "posts/P19/exports/P19_v1_reel-deck.mp4",
+    videoDriveUrl: "https://drive.google.com/file/d/1OUfWP37rzp2aTP7Y_PuIXvjnAFnFyZUv/view?usp=drivesdk",
   },
 ];
 
@@ -347,12 +349,30 @@ for (const { post, caption, imgs, videoPath } of decks) {
       x: sideX, y: 1.92, w: sideW, h: 0.26,
       fontFace: FONT, fontSize: 12, color: C.muted, margin: 0,
     });
+    let captionY = 2.35;
+    if (post.videoDriveUrl) {
+      s.addText("REEL VIDEO", {
+        x: sideX, y: captionY, w: sideW, h: 0.22,
+        fontFace: FONT, fontSize: 10, bold: true, color: C.violet, charSpacing: 1.1, margin: 0,
+      });
+      s.addText("▶ Play reel on Google Drive", {
+        x: sideX, y: captionY + 0.24, w: sideW, h: 0.32,
+        fontFace: FONT, fontSize: 14, bold: true, color: C.blue, margin: 0,
+        hyperlink: { url: post.videoDriveUrl },
+      });
+      s.addText(post.videoDriveUrl, {
+        x: sideX, y: captionY + 0.56, w: sideW, h: 0.55,
+        fontFace: FONT, fontSize: 11, color: C.muted, margin: 0, valign: "top",
+        hyperlink: { url: post.videoDriveUrl },
+      });
+      captionY = 3.25;
+    }
     s.addText("CAPTION", {
-      x: sideX, y: 2.35, w: sideW, h: 0.24,
+      x: sideX, y: captionY, w: sideW, h: 0.24,
       fontFace: FONT, fontSize: 10, bold: true, color: C.violet, charSpacing: 1.1, margin: 0,
     });
     s.addText(caption || "(no caption.txt)", {
-      x: sideX, y: 2.62, w: sideW, h: 4.2,
+      x: sideX, y: captionY + 0.28, w: sideW, h: Math.max(2.8, 6.85 - (captionY + 0.28)),
       fontFace: FONT, fontSize: 13, color: C.ink, valign: "top", margin: 0, fit: "shrink",
     });
 
@@ -392,7 +412,7 @@ for (const { post, caption, imgs, videoPath } of decks) {
       x: sideX, y: 1.35, w: sideW, h: 0.22,
       fontFace: FONT, fontSize: 10, bold: true, color: C.violet, charSpacing: 1.1, margin: 0,
     });
-    s.addText(`${post.id}-reel · v1 · 44s`, {
+    s.addText(`${post.id}-reel · Drive`, {
       x: sideX, y: 1.56, w: sideW, h: 0.34,
       fontFace: FONT, fontSize: 14, bold: true, color: C.ink, margin: 0,
     });
@@ -400,12 +420,30 @@ for (const { post, caption, imgs, videoPath } of decks) {
       x: sideX, y: 1.92, w: sideW, h: 0.26,
       fontFace: FONT, fontSize: 12, color: C.muted, margin: 0,
     });
+    let captionY = 2.35;
+    if (post.videoDriveUrl) {
+      s.addText("REEL VIDEO", {
+        x: sideX, y: captionY, w: sideW, h: 0.22,
+        fontFace: FONT, fontSize: 10, bold: true, color: C.violet, charSpacing: 1.1, margin: 0,
+      });
+      s.addText("▶ Play reel on Google Drive", {
+        x: sideX, y: captionY + 0.24, w: sideW, h: 0.32,
+        fontFace: FONT, fontSize: 14, bold: true, color: C.blue, margin: 0,
+        hyperlink: { url: post.videoDriveUrl },
+      });
+      s.addText(post.videoDriveUrl, {
+        x: sideX, y: captionY + 0.56, w: sideW, h: 0.55,
+        fontFace: FONT, fontSize: 11, color: C.muted, margin: 0, valign: "top",
+        hyperlink: { url: post.videoDriveUrl },
+      });
+      captionY = 3.25;
+    }
     s.addText("CAPTION", {
-      x: sideX, y: 2.35, w: sideW, h: 0.24,
+      x: sideX, y: captionY, w: sideW, h: 0.24,
       fontFace: FONT, fontSize: 10, bold: true, color: C.violet, charSpacing: 1.1, margin: 0,
     });
     s.addText(caption || "(no caption.txt)", {
-      x: sideX, y: 2.62, w: sideW, h: 4.2,
+      x: sideX, y: captionY + 0.28, w: sideW, h: Math.max(2.8, 6.85 - (captionY + 0.28)),
       fontFace: FONT, fontSize: 13, color: C.ink, valign: "top", margin: 0, fit: "shrink",
     });
     pageNum += 1;
