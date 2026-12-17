@@ -127,8 +127,11 @@
   border-radius: 22px;
   overflow: hidden;
   background: #fff;
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  box-shadow: 0 40px 80px rgba(15, 23, 42, 0.22), 0 10px 24px rgba(91, 124, 250, 0.14);
+  border: 1px solid rgba(91, 124, 250, 0.18);
+  box-shadow:
+    0 0 0 1px rgba(62, 200, 255, 0.12),
+    0 0 32px rgba(91, 124, 250, 0.28),
+    0 40px 80px rgba(15, 23, 42, 0.18);
   transform: perspective(1600px) rotateX(7deg) rotateY(-4deg);
   z-index: 2;
 }
@@ -214,14 +217,15 @@
   position: absolute;
   display: grid;
   place-items: center;
-  border-radius: 28px;
+  border-radius: 0;
   z-index: 3;
-  box-shadow: 0 22px 40px rgba(91, 124, 250, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  background: linear-gradient(145deg, #ffffff 0%, #e8eefc 45%, #dbe4ff 100%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  overflow: hidden;
+  box-shadow: none;
+  background: none;
+  border: 0;
+  overflow: visible;
+  filter: drop-shadow(0 0 14px rgba(62, 200, 255, 0.5)) drop-shadow(0 10px 22px rgba(91, 124, 250, 0.28));
 }
-.orb img { width: 56px; height: 56px; object-fit: contain; display: block; }
+.orb img { width: 64px; height: 64px; object-fit: contain; display: block; }
 .orb-a { width: 96px; height: 96px; left: -8px; top: 0; transform: rotate(-10deg); }
 .orb-b { width: 104px; height: 104px; right: -8px; top: -6px; transform: rotate(10deg); }
 

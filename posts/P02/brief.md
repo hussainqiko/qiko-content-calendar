@@ -29,7 +29,7 @@ Business owners, marketing leaders, hospitality decision-makers.
 6. Where does your business stand?
 
 ## Visual system
-Viral carousel refresh: oversized watermark numbers, 3D brand icons, glass idea cards, progress rail, swipe cue. Progressive four-layer highlight on slides 2–5. Light editorial. DRAFT badge. Safe margins ≥ 80 px.
+P01 collage theme: centered monumental headlines, Qiko glow edges, floating idea cards + progress rail, Signal screenshot with corner emojis on slides 1 and 6. Same layer icons (magnifier / brain / shield / speech). DRAFT badge. Classic sources archived under `source/classic/`.
 
 ## Framework note
 Layer names follow the playbook brief. qiko.ai also frames Discover → Be Understood → Transact; Trust is called out explicitly here. **Signal** assesses visibility readiness; transaction is aspirational / on the horizon, not a Signal capability claim.

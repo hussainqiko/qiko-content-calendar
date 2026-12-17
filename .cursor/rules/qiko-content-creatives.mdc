@@ -1,0 +1,45 @@
+---
+description: Qiko Instagram creatives — formats, collage theme, per-post layout variety
+globs: posts/**/*.{html,css,md},templates/**/*.css,calendar-ui.js,calendar.csv
+alwaysApply: true
+---
+
+# Qiko content creatives
+
+## Formats (do not forget)
+
+| ID | Format | Notes |
+|---|---|---|
+| P01 | **Static** | Single frame (option-a primary) |
+| P02 | **Carousel** | Exactly **6 slides** (`slide-01` … `slide-06`); swipe cues; multi-export |
+| P03 | **Static** | Single frame; Search vs Ask AI comparison |
+| P11 / P12 | **Reel** | Play **MP4** in viewer, not PNG storyboard slides |
+| Others | Per `calendar.csv` / `calendar-ui.js` | Keep format + asset type aligned |
+
+When redesigning a post, check `format` in `calendar-ui.js` / brief first.
+
+## Collage / P01 theme rules
+
+- Font: **Plus Jakarta Sans** only (brand) — do not swap display fonts.
+- **Headline (all collage posts):** same size via `templates/qiko-collage-v1.css` — `.hero-type .line` = **64px**, dead **horizontal + vertical center** (`top: 50%; transform: translateY(-50%); text-align: center`). Do not override size/position per post.
+- Keep floating boxes in **upper and/or lower bands** so the middle headline stays clear.
+- Emojis: free-floating 3D assets from `brand/emoji-3d/` — **no white boxes** around them.
+- Glow: edge / tile / emoji glow OK; **no glow washing the main headline** (keep center type crisp).
+- Signal screenshot: **show once** per frame (no 3–4 repeated crops of the same UI).
+- Prefer screenshot **corner / mid-edge** emoji anchors, not a cloud of icons above the headline.
+
+## Layout variety (critical)
+
+**Do not copy the same x/y placement across posts.** Same theme ≠ same composition.
+
+- **P01:** screenshot **top-left**; feature cards **scattered corners**; emojis on shot **outer corners**.
+- **P02:** screenshot **top-right** (hook) / **bottom-right** (close); layer cards as a **left stack**; emojis on shot **mid-sides**; idea card on layer slides sits **right**, not dead-center.
+- **P03:** Search + Ask AI path cards as a **top row** with center **≠**; screenshot **bottom-center** once; emojis on **path-card outer edges** (not shot corners).
+
+Before shipping a new post collage, change at least: shot side, card cluster axis, emoji anchors, and icon set order vs the previous post.
+
+## Exports
+
+- Source HTML under `posts/PXX/source/`; PNG via `npm run export:pXX` (or `export-png.mjs`).
+- Point `calendar-ui.js` (and csv notes) at the **highest version** per label after export.
+- Archive prior art under `classic/` when replacing a chosen design; do not overwrite without renaming first.

@@ -121,6 +121,38 @@ body.app-shell {
   font-size: 0.72rem;
 }
 
+.auth-bar {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.auth-user {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--qiko-ink-muted);
+}
+
+.auth-logout {
+  appearance: none;
+  border: 1px solid rgba(91, 124, 250, 0.22);
+  background: #fff;
+  color: var(--qiko-ink);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.auth-logout:hover {
+  border-color: rgba(91, 124, 250, 0.4);
+  box-shadow: 0 6px 16px rgba(91, 124, 250, 0.12);
+}
+
 /* Top calendar navigation */
 .timeline-nav {
   max-width: 1280px;

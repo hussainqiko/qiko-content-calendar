@@ -6,12 +6,15 @@ import fs from "node:fs/promises";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const postId = (process.argv[2] || "P01").toUpperCase();
-const onlyLabel = process.argv[3];
+const args = process.argv.slice(3);
+const forceV1 = args.includes("--force-v1");
+const onlyLabel = args.find((a) => !a.startsWith("--"));
 
 // Output name: <POST>_v<N>_<label>.png, versioned per label.
 const jobs = {
   P01: [
     { label: "option-a", html: "posts/P01/source/p01-option-a.html" },
+    { label: "option-a-classic", html: "posts/P01/source/p01-option-a-classic.html" },
     { label: "option-b", html: "posts/P01/source/p01-option-b.html" },
     { label: "option-c", html: "posts/P01/source/p01-option-c.html" },
   ],
@@ -67,6 +70,12 @@ async function versionsOf(label) {
 
 // Skips writing when the render is byte-identical to the latest version.
 async function saveVersion(label, buffer) {
+  if (forceV1) {
+    const outPath = path.join(exportsDir, `${postId}_v1_${label}.png`);
+    await fs.writeFile(outPath, buffer);
+    console.log(`Wrote ${path.relative(root, outPath)} (force v1)`);
+    return { path: outPath, changed: true };
+  }
   const last = (await versionsOf(label)).at(-1);
   if (last) {
     const lastPath = path.join(exportsDir, last.file);

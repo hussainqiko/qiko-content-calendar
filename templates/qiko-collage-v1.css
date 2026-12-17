@@ -1,0 +1,136 @@
+/* Qiko collage v1 theme — shared visual language from P01 redesign.
+   Soft brand glow, floating tiles, free (unboxed) emoji orbs, crisp type.
+
+   Shared hero: every collage post uses the same heading size, dead-center. */
+.hero-type {
+  position: absolute !important;
+  left: 64px !important;
+  right: 64px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 12 !important;
+  text-align: center !important;
+  pointer-events: none !important;
+}
+
+.hero-type .line {
+  display: block !important;
+  font-size: 64px !important;
+  font-weight: 800 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.045em !important;
+  color: var(--qiko-ink);
+}
+
+.hero-type .line.sm {
+  font-size: 64px !important;
+}
+
+.hero-type .accent {
+  background: var(--qiko-gradient) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  filter: none !important;
+}
+
+.hero-type .support {
+  margin: 22px auto 0 !important;
+  max-width: 760px !important;
+  font-size: 26px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  color: var(--qiko-ink-muted) !important;
+}
+
+.hero-type .kicker {
+  display: inline-flex !important;
+  margin-bottom: 16px !important;
+  font-size: 16px !important;
+}
+
+.canvas {
+  background:
+    radial-gradient(ellipse 80% 55% at 12% 8%, rgba(62, 200, 255, 0.22), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 92% 18%, rgba(139, 92, 246, 0.18), transparent 50%),
+    radial-gradient(ellipse 65% 40% at 50% 100%, rgba(91, 124, 250, 0.16), transparent 55%),
+    var(--qiko-bg) !important;
+  overflow: hidden;
+}
+
+.canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 45% 35% at 8% 20%, rgba(62, 200, 255, 0.28), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 94% 22%, rgba(139, 92, 246, 0.24), transparent 70%),
+    radial-gradient(ellipse 50% 30% at 50% 100%, rgba(91, 124, 250, 0.18), transparent 70%);
+  filter: blur(16px);
+  opacity: 0.85;
+  mask-image: radial-gradient(ellipse 42% 36% at 50% 42%, transparent 55%, #000 100%);
+}
+
+.headline .grad,
+.headline .accent,
+.grad {
+  background: var(--qiko-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Product / browser tiles — glow, not flat */
+.browser,
+.shot-frame,
+.device,
+.product,
+.idea-card,
+.cta-panel,
+.layer,
+.site,
+.hotel,
+.fh-card,
+.vs-card,
+.hook-card,
+.test-card {
+  box-shadow:
+    0 0 0 1px rgba(62, 200, 255, 0.1),
+    0 0 28px rgba(91, 124, 250, 0.22),
+    0 22px 48px rgba(91, 124, 250, 0.14) !important;
+  border-color: rgba(91, 124, 250, 0.16) !important;
+}
+
+/* Free floating emojis — no white box around orbs */
+.orb,
+.bridge-orb,
+.site-float,
+.emoji-orb {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  overflow: visible !important;
+  filter: drop-shadow(0 0 14px rgba(62, 200, 255, 0.5)) drop-shadow(0 10px 22px rgba(91, 124, 250, 0.3));
+}
+
+.orb img,
+.bridge-orb img,
+.site-float img,
+.emoji-orb img {
+  filter: drop-shadow(0 0 8px rgba(91, 124, 250, 0.35));
+}
+
+/* Logo — no black pill */
+.logo-chip {
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.footer {
+  border-top-color: rgba(91, 124, 250, 0.12) !important;
+}

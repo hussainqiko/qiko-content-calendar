@@ -22,6 +22,7 @@ Evidence: `sources/P11-experiment.md` (Gemini Auto, 17 Dec 2026, 2 consistent ru
 `cover` still: same hook + DRAFT + Signal eyebrow. Used as Instagram cover.
 
 ## Production notes
-- Motion graphics / typed chat UI only (no presenter required).
+- Animated reel: floating 3D emojis, headline zoom in/out, host person avatar on every timed scene.
+- Export records live CSS motion via Playwright video (`npm run export:p11`).
 - Real hotel names stay in the experiment log; reel uses Hotel A / Hotel B.
 - Do not invent extra model quotes beyond the logged summaries.

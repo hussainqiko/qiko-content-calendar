@@ -1,6 +1,17 @@
 (() => {
   "use strict";
 
+  const auth = window.QikoAuth;
+  if (!auth || !auth.requireAuth()) return;
+
+  const session = auth.readSession();
+  const authUserEl = document.getElementById("auth-user");
+  const authLogoutEl = document.getElementById("auth-logout");
+  if (authUserEl && session?.email) authUserEl.textContent = session.email;
+  if (authLogoutEl) {
+    authLogoutEl.addEventListener("click", () => auth.logout());
+  }
+
   const POSTS = [
     {
       id: "P01",
@@ -11,8 +22,9 @@
       status: "Draft",
       claims: "posts/P01/claims.md",
       slides: [
-        "posts/P01/exports/P01_v1_option-a.png",
+        "posts/P01/exports/P01_v2_option-a.png",
         "posts/P01/exports/P01_v1_option-c.png",
+        "posts/P01/exports/P01_v10_option-b.png",
       ],
       caption: `Is your company AI ready?
 
@@ -35,12 +47,12 @@ Explore Signal and see how your business appears in AI answers.
       status: "Draft",
       claims: "posts/P02/claims.md",
       slides: [
-        "posts/P02/exports/P02_v1_slide-01.png",
-        "posts/P02/exports/P02_v1_slide-02.png",
-        "posts/P02/exports/P02_v1_slide-03.png",
-        "posts/P02/exports/P02_v1_slide-04.png",
-        "posts/P02/exports/P02_v1_slide-05.png",
-        "posts/P02/exports/P02_v1_slide-06.png",
+        "posts/P02/exports/P02_v5_slide-01.png",
+        "posts/P02/exports/P02_v4_slide-02.png",
+        "posts/P02/exports/P02_v4_slide-03.png",
+        "posts/P02/exports/P02_v4_slide-04.png",
+        "posts/P02/exports/P02_v4_slide-05.png",
+        "posts/P02/exports/P02_v4_slide-06.png",
       ],
       caption: `AI can find you. But can it recommend you?
 
@@ -62,7 +74,7 @@ Swipe through the four layers, then check where you stand.
       hook: "Ranking on Google is not the same as being recommended by AI.",
       status: "Draft",
       claims: "posts/P03/claims.md",
-      slides: ["posts/P03/exports/P03_v1_static.png"],
+      slides: ["posts/P03/exports/P03_v6_static.png"],
       caption: `Search and AI answers are different ways people discover a business.
 
 Ranking in search does not, by itself, mean an assistant will recommend you. And an AI mention is not the same as a search ranking.
@@ -82,12 +94,12 @@ Check both. See how your business shows up in search, and what an assistant actu
       status: "Draft",
       claims: "posts/P04/claims.md",
       slides: [
-        "posts/P04/exports/P04_v2_slide-01.png",
-        "posts/P04/exports/P04_v2_slide-02.png",
-        "posts/P04/exports/P04_v2_slide-03.png",
-        "posts/P04/exports/P04_v2_slide-04.png",
-        "posts/P04/exports/P04_v2_slide-05.png",
-        "posts/P04/exports/P04_v2_slide-06.png",
+        "posts/P04/exports/P04_v1_slide-01.png",
+        "posts/P04/exports/P04_v1_slide-02.png",
+        "posts/P04/exports/P04_v1_slide-03.png",
+        "posts/P04/exports/P04_v1_slide-04.png",
+        "posts/P04/exports/P04_v1_slide-05.png",
+        "posts/P04/exports/P04_v1_slide-06.png",
       ],
       caption: `Travellers can ask an assistant for a hotel before they ever scan a list of links.
 
@@ -110,8 +122,8 @@ Explore Signal and see how visible your hotel is.
       status: "Draft",
       claims: "posts/P05/claims.md",
       slides: [
-        "posts/P05/exports/P05_v3_option-a.png",
-        "posts/P05/exports/P05_v3_option-b.png",
+        "posts/P05/exports/P05_v1_option-a.png",
+        "posts/P05/exports/P05_v1_option-b.png",
       ],
       caption: `Merry Christmas.
 
@@ -249,9 +261,9 @@ Measure before you assume.
       hook: "Two hotels. One AI question. What will the answer tell us?",
       status: "Draft",
       claims: "sources/P11-experiment.md",
-      video: "posts/P11/exports/P11_v1_reel.mp4",
-      poster: "posts/P11/exports/P11_v2_cover.png",
-      slides: ["posts/P11/exports/P11_v1_reel.mp4"],
+      video: "posts/P11/exports/P11_v3_reel.mp4",
+      poster: "posts/P11/exports/P11_v4_cover.png",
+      slides: ["posts/P11/exports/P11_v3_reel.mp4"],
       caption: `Two hotels. One AI question. What will the answer tell us?
 
 We asked Google Gemini the same family beach brief twice on 17 Dec 2026, comparing two Dubai hotels (anonymised here as Hotel A and Hotel B). Both runs preferred Hotel A for kids-club variety, connecting-room options and on-site activities.
@@ -275,7 +287,7 @@ Explore Signal when the CTA destination is confirmed.
       status: "Draft",
       claims: "sources/P12-experiment.md",
       video: "posts/P12/exports/P12_v1_reel.mp4",
-      poster: "posts/P12/exports/P12_v2_cover.png",
+      poster: "posts/P12/exports/P12_v1_cover.png",
       slides: ["posts/P12/exports/P12_v1_reel.mp4"],
       caption: `If you rank first on Google, will AI recommend you too? Fact or hype?
 

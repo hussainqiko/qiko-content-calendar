@@ -9,6 +9,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const postId = (process.argv[2] || "P11").toUpperCase();
 const framesOnly = process.argv.includes("--frames-only");
+const forceV1 = process.argv.includes("--force-v1");
 
 const jobs = {
   P11: [
@@ -51,6 +52,12 @@ async function versionsOf(label, ext = "png") {
 }
 
 async function saveVersion(label, buffer, ext = "png") {
+  if (forceV1 && ext === "png") {
+    const outPath = path.join(exportsDir, `${postId}_v1_${label}.png`);
+    await fs.writeFile(outPath, buffer);
+    console.log(`Wrote ${path.relative(root, outPath)} (force v1)`);
+    return { path: outPath, changed: true, v: 1 };
+  }
   const last = (await versionsOf(label, ext)).at(-1);
   if (last && ext === "png") {
     const lastPath = path.join(exportsDir, last.file);
@@ -67,40 +74,6 @@ async function saveVersion(label, buffer, ext = "png") {
   return { path: outPath, changed: true, v };
 }
 
-const browser = await chromium.launch();
-const page = await browser.newPage({
-  viewport: { width: 1080, height: 1920 },
-  deviceScaleFactor: 1,
-});
-
-const framePaths = [];
-for (const job of jobs[postId]) {
-  const htmlPath = path.join(root, job.html);
-  await page.goto(pathToFileURL(htmlPath).href, { waitUntil: "networkidle" });
-  const box = await page.evaluate(() => {
-    const el = document.querySelector(".canvas, body");
-    const r = el.getBoundingClientRect();
-    return { w: Math.round(r.width), h: Math.round(r.height) };
-  });
-  if (box.w !== 1080 || box.h !== 1920) {
-    throw new Error(`Unexpected canvas size for ${job.html}: ${box.w}x${box.h}`);
-  }
-  const buffer = await page.screenshot({
-    type: "png",
-    clip: { x: 0, y: 0, width: 1080, height: 1920 },
-  });
-  const saved = await saveVersion(job.label, buffer, "png");
-  if (job.seconds > 0) framePaths.push({ path: saved.path, seconds: job.seconds, label: job.label });
-}
-
-await browser.close();
-
-if (framesOnly) {
-  console.log("Frames only — skipped MP4 (--frames-only).");
-  process.exit(0);
-}
-
-// Build MP4 from timed frames when ffmpeg is available.
 function findFfmpeg() {
   const which = spawnSync(process.platform === "win32" ? "where" : "which", ["ffmpeg"], {
     encoding: "utf8",
@@ -109,7 +82,7 @@ function findFfmpeg() {
     const line = which.stdout.trim().split(/\r?\n/)[0];
     if (line) return line;
   }
-  const local = path.join(
+  return path.join(
     os.homedir(),
     "AppData",
     "Local",
@@ -117,29 +90,149 @@ function findFfmpeg() {
     "ffmpeg-1013",
     "ffmpeg-win64.exe"
   );
-  return local;
 }
 
 const ffmpeg = findFfmpeg();
+let hasFfmpeg = true;
 try {
   await fs.access(ffmpeg);
 } catch {
+  hasFfmpeg = false;
+}
+
+const browser = await chromium.launch();
+const stillPage = await browser.newPage({
+  viewport: { width: 1080, height: 1920 },
+  deviceScaleFactor: 1,
+});
+
+const framePaths = [];
+const sceneClips = [];
+const tmpDir = path.join(exportsDir, `_reel_tmp`);
+await fs.rm(tmpDir, { recursive: true, force: true });
+await fs.mkdir(tmpDir, { recursive: true });
+
+for (const job of jobs[postId]) {
+  const htmlPath = path.join(root, job.html);
+  const fileUrl = pathToFileURL(htmlPath).href;
+
+  await stillPage.goto(fileUrl, { waitUntil: "networkidle" });
+  const box = await stillPage.evaluate(() => {
+    const el = document.querySelector(".canvas, body");
+    const r = el.getBoundingClientRect();
+    return { w: Math.round(r.width), h: Math.round(r.height) };
+  });
+  if (box.w !== 1080 || box.h !== 1920) {
+    throw new Error(`Unexpected canvas size for ${job.html}: ${box.w}x${box.h}`);
+  }
+  const buffer = await stillPage.screenshot({
+    type: "png",
+    clip: { x: 0, y: 0, width: 1080, height: 1920 },
+  });
+  const saved = await saveVersion(job.label, buffer, "png");
+  if (job.seconds > 0) framePaths.push({ path: saved.path, seconds: job.seconds, label: job.label });
+
+  // Record live CSS motion for timed scenes (floating emojis + text zoom + person)
+  if (job.seconds > 0 && !framesOnly && hasFfmpeg) {
+    const context = await browser.newContext({
+      viewport: { width: 1080, height: 1920 },
+      deviceScaleFactor: 1,
+      recordVideo: { dir: tmpDir, size: { width: 1080, height: 1920 } },
+    });
+    const recPage = await context.newPage();
+    await recPage.goto(fileUrl, { waitUntil: "networkidle" });
+    await recPage.waitForTimeout(Math.round(job.seconds * 1000) + 200);
+    const video = recPage.video();
+    await recPage.close();
+    await context.close();
+    const rawPath = await video.path();
+    const clipMp4 = path.join(tmpDir, `${job.label}.mp4`);
+    const enc = spawnSync(
+      ffmpeg,
+      [
+        "-y",
+        "-i",
+        rawPath,
+        "-t",
+        String(job.seconds),
+        "-vf",
+        "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p",
+        "-c:v",
+        "libx264",
+        "-pix_fmt",
+        "yuv420p",
+        "-an",
+        clipMp4,
+      ],
+      { encoding: "utf8" }
+    );
+    if (enc.status !== 0) {
+      console.warn(`Scene encode failed for ${job.label}; falling back to still.`);
+      console.warn(enc.stderr || enc.stdout);
+    } else {
+      sceneClips.push(clipMp4);
+      console.log(`Recorded scene ${job.label} (${job.seconds}s)`);
+    }
+  }
+}
+
+await stillPage.close();
+await browser.close();
+
+if (framesOnly) {
+  console.log("Frames only — skipped MP4 (--frames-only).");
+  process.exit(0);
+}
+
+if (!hasFfmpeg) {
   console.warn(`ffmpeg not found (${ffmpeg}); PNG frames exported only.`);
   process.exit(0);
 }
 
-const listFile = path.join(exportsDir, `_concat_tmp.txt`);
-const listBody = framePaths
-  .map((f) => `file '${f.path.replace(/\\/g, "/")}'\nduration ${f.seconds}`)
-  .join("\n");
-// concat demuxer needs the last file repeated without duration for stills
-const last = framePaths.at(-1);
-const concat = `${listBody}\nfile '${last.path.replace(/\\/g, "/")}'\n`;
-await fs.writeFile(listFile, concat, "utf8");
-
 const reelVersions = await versionsOf("reel", "mp4");
 const reelV = (reelVersions.at(-1)?.v ?? 0) + 1;
 const mp4Path = path.join(exportsDir, `${postId}_v${reelV}_reel.mp4`);
+const listFile = path.join(exportsDir, `_concat_tmp.txt`);
+
+if (sceneClips.length === framePaths.length && sceneClips.length > 0) {
+  const concat = sceneClips.map((p) => `file '${p.replace(/\\/g, "/")}'`).join("\n") + "\n";
+  await fs.writeFile(listFile, concat, "utf8");
+  const result = spawnSync(
+    ffmpeg,
+    [
+      "-y",
+      "-f",
+      "concat",
+      "-safe",
+      "0",
+      "-i",
+      listFile,
+      "-c",
+      "copy",
+      "-movflags",
+      "+faststart",
+      mp4Path,
+    ],
+    { encoding: "utf8" }
+  );
+  await fs.unlink(listFile).catch(() => {});
+  if (result.status !== 0) {
+    console.error(result.stderr || result.stdout);
+    console.warn("Animated concat failed; trying still-frame fallback.");
+  } else {
+    console.log(`Wrote ${path.relative(root, mp4Path)} (animated)`);
+    await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
+    process.exit(0);
+  }
+}
+
+// Fallback: still-frame concat (no live motion)
+const listBody = framePaths
+  .map((f) => `file '${f.path.replace(/\\/g, "/")}'\nduration ${f.seconds}`)
+  .join("\n");
+const last = framePaths.at(-1);
+const concat = `${listBody}\nfile '${last.path.replace(/\\/g, "/")}'\n`;
+await fs.writeFile(listFile, concat, "utf8");
 const result = spawnSync(
   ffmpeg,
   [
@@ -164,6 +257,7 @@ const result = spawnSync(
 );
 
 await fs.unlink(listFile).catch(() => {});
+await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
 
 if (result.status !== 0) {
   console.error(result.stderr || result.stdout);
@@ -171,4 +265,4 @@ if (result.status !== 0) {
   process.exit(0);
 }
 
-console.log(`Wrote ${path.relative(root, mp4Path)}`);
+console.log(`Wrote ${path.relative(root, mp4Path)} (stills)`);

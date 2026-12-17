@@ -7,7 +7,7 @@
 | Format | Static · 1080 × 1350 |
 | Theme | Signal / curiosity |
 | Status | Draft |
-| Look | Dark editorial, as specified in the playbook |
+| Look | Qiko collage theme (light); layout distinct from P01/P02 |
 
 ## Objective
 Show that a search results list and an AI conversation are different discovery experiences. Do not imply Google rankings are irrelevant.

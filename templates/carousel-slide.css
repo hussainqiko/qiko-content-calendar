@@ -183,9 +183,9 @@ html, body {
 .logo-chip {
   display: inline-flex;
   align-items: center;
-  padding: 14px 18px;
-  border-radius: 16px;
-  background: #0b1220;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
 }
 .logo { height: 36px; width: auto; display: block; }
 .footer-note {
