@@ -1,0 +1,184 @@
+/* P18 — simple IG Reel template: text bands + large empty VIDEO slot */
+
+.canvas.is-dark {
+  background: #0b1220;
+  color: #f8fafc;
+}
+.canvas.is-dark::before { display: none; }
+.canvas.is-dark .eyebrow { color: #93c5fd; }
+.canvas.is-dark .frame-no,
+.canvas.is-dark .support,
+.canvas.is-dark .footer-note { color: rgba(248, 250, 252, 0.55); }
+.canvas.is-dark .footer { border-top-color: rgba(248, 250, 252, 0.12); }
+.canvas.is-dark .headline .grad {
+  background: linear-gradient(90deg, #3ec8ff 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.canvas.is-template {
+  display: flex;
+  flex-direction: column;
+  padding: 88px 72px 96px;
+}
+
+.canvas.is-template .topbar {
+  margin-top: 0;
+  padding-right: 160px;
+  flex: 0 0 auto;
+}
+
+.canvas.is-template .headline {
+  margin-top: 36px;
+  font-size: 64px;
+  max-width: 920px;
+  flex: 0 0 auto;
+}
+
+.canvas.is-template .support {
+  margin-top: 16px;
+  font-size: 28px;
+  flex: 0 0 auto;
+}
+
+/* === PRIMARY: empty space for video insert (Canva / editor) === */
+.video-slot {
+  position: relative;
+  flex: 1 1 auto;
+  margin: 40px 0 28px;
+  min-height: 780px;
+  border-radius: 32px;
+  border: 3px dashed rgba(147, 197, 253, 0.65);
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(62, 200, 255, 0.05) 0 18px,
+      rgba(139, 92, 246, 0.05) 18px 36px
+    );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+  padding: 40px;
+  overflow: hidden;
+}
+.video-slot.has-video {
+  border-style: solid;
+  border-color: transparent;
+  padding: 4px;
+  background: linear-gradient(145deg, #3ec8ff, #5b7cfa 45%, #8b5cf6);
+  box-shadow: 0 24px 80px rgba(91, 124, 250, 0.35);
+}
+.video-slot.has-video .video-still,
+.video-slot.has-video .video-el {
+  position: absolute;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  object-fit: cover;
+  border-radius: 28px;
+  z-index: 0;
+}
+.video-slot.has-video .video-el {
+  opacity: 0.01;
+}
+.video-slot.has-video .vs-badge {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  z-index: 2;
+  margin-top: 0;
+}
+.video-slot.has-video .vs-icon,
+.video-slot.has-video .vs-title,
+.video-slot.has-video .vs-sub {
+  display: none;
+}
+.id-pill {
+  position: absolute;
+  top: 48px;
+  right: 48px;
+  z-index: 6;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(147, 197, 253, 0.4);
+  color: #e2e8f0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.canvas.is-template .draft {
+  top: 48px;
+  left: 48px;
+  right: auto;
+}
+.video-slot .vs-icon {
+  width: 88px;
+  height: 88px;
+  border-radius: 28px;
+  display: grid;
+  place-items: center;
+  background: rgba(91, 124, 250, 0.25);
+  border: 1px solid rgba(147, 197, 253, 0.35);
+}
+.video-slot .vs-icon img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.video-slot .vs-title {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.video-slot .vs-sub {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: rgba(248, 250, 252, 0.55);
+  max-width: 720px;
+}
+.video-slot .vs-badge {
+  margin-top: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(62, 200, 255, 0.18);
+  border: 1px solid rgba(62, 200, 255, 0.35);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #93c5fd;
+}
+
+.cta-strip {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, rgba(62, 200, 255, 0.2), rgba(139, 92, 246, 0.22));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 28px;
+}
+.cta-strip .cta-soft {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(248, 250, 252, 0.55);
+}
+
+.canvas.is-template .footer {
+  position: static;
+  flex: 0 0 auto;
+  margin-top: 0;
+}

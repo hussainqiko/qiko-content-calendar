@@ -29,6 +29,12 @@ const jobs = {
     { label: "compare", html: "posts/P12/source/compare.html", seconds: 7 },
     { label: "verdict", html: "posts/P12/source/verdict.html", seconds: 8 },
   ],
+  P18: [
+    { label: "template", html: "posts/P18/source/p18-template.html", seconds: 0 },
+  ],
+  P19: [
+    { label: "template", html: "posts/P19/source/p19-template.html", seconds: 0 },
+  ],
 };
 
 if (!jobs[postId]) {

@@ -71,6 +71,14 @@
           <button type="button" class="chip" data-status="Draft">Hussain - Draft</button>
         </div>
       </div>
+      <div class="filter-block">
+        <span class="filter-label">Tag</span>
+        <div class="filters" id="filter-tag" role="group" aria-label="Draft or Archive">
+          <button type="button" class="chip active" data-tag="all">All</button>
+          <button type="button" class="chip" data-tag="Draft">Draft</button>
+          <button type="button" class="chip" data-tag="Archive">Archive</button>
+        </div>
+      </div>
       <label class="search">
         <span class="sr-only">Search posts</span>
         <input id="search" type="search" placeholder="Search…" autocomplete="off" />
@@ -125,7 +133,7 @@
               <span class="ig-design-label">Design ID</span>
               <code id="ig-design-id"></code>
               <span class="ig-asset-tag" id="ig-asset-tag">Draft</span>
-              <button type="button" class="ig-copy" id="ig-copy-design" aria-label="Copy design ID">Copy</button>
+              <button type="button" class="ig-copy" id="ig-copy-design" aria-label="Copy design link">Copy link</button>
             </div>
             <h2 id="ig-title"></h2>
             <p class="ig-hook" id="ig-hook"></p>

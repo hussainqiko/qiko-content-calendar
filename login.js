@@ -30,7 +30,15 @@
     }
     const params = new URLSearchParams(location.search);
     const next = params.get("next");
-    const safe = next && /^[A-Za-z0-9._-]+\.html$/.test(next) ? next : "index.html";
+    let safe = "index.html";
+    if (next) {
+      try {
+        const decoded = decodeURIComponent(next);
+        if (/^[A-Za-z0-9._-]+\.html(?:[?#][\s\S]*)?$/.test(decoded)) safe = decoded;
+      } catch {
+        /* keep default */
+      }
+    }
     location.replace(safe);
   });
 })();

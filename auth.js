@@ -35,9 +35,21 @@
     return Boolean(readSession());
   }
 
+  function isGuest() {
+    try {
+      return new URLSearchParams(location.search).get("g") === "true";
+    } catch {
+      return false;
+    }
+  }
+
   function requireAuth() {
+    if (isGuest()) {
+      return { loggedIn: false, guest: true, email: "guest" };
+    }
     if (isAuthed()) return readSession();
-    const next = encodeURIComponent(location.pathname.split("/").pop() || "index.html");
+    const page = location.pathname.split("/").pop() || "index.html";
+    const next = encodeURIComponent(page + location.search + location.hash);
     location.replace(`login.html?next=${next}`);
     return null;
   }
@@ -62,6 +74,7 @@
     DEMO_EMAIL,
     readSession,
     isAuthed,
+    isGuest,
     requireAuth,
     login,
     logout,

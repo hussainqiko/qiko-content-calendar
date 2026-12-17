@@ -2,14 +2,19 @@
   "use strict";
 
   const auth = window.QikoAuth;
-  if (!auth || !auth.requireAuth()) return;
+  const session = auth && auth.requireAuth();
+  if (!auth || !session) return;
 
-  const session = auth.readSession();
+  const isGuest = Boolean(session.guest || (auth.isGuest && auth.isGuest()));
   const authUserEl = document.getElementById("auth-user");
   const authLogoutEl = document.getElementById("auth-logout");
-  if (authUserEl && session?.email) authUserEl.textContent = session.email;
+  if (authUserEl) authUserEl.textContent = isGuest ? "Guest link" : session.email || "";
   if (authLogoutEl) {
-    authLogoutEl.addEventListener("click", () => auth.logout());
+    if (isGuest) {
+      authLogoutEl.hidden = true;
+    } else {
+      authLogoutEl.addEventListener("click", () => auth.logout());
+    }
   }
 
   const POSTS = [
@@ -436,6 +441,67 @@ Tool tested · Real use case · Verdict
 #AIvisibility #Signal #Qiko #AIWatch`,
     },
     {
+      id: "P18",
+      date: "2027-01-23",
+      format: "Reel",
+      topic: "Your customer just asked AI. Did it name you?",
+      hook: "Your customer just asked AI. Did it name you?",
+      status: "Draft",
+      claims: "posts/P18/claims.md",
+      video: "posts/P18/exports/P18_v1_reel.mp4",
+      poster: "posts/P18/exports/P18_v3_template.png",
+      slides: [
+        { src: "posts/P18/exports/P18_v3_template.png", tag: "Draft" },
+        { src: "posts/P18/exports/P18_v1_reel.mp4", tag: "Draft" },
+        { src: "posts/P18/exports/P18_v2_template.png", tag: "Archive" },
+        { src: "posts/P18/exports/P18_v1_template.png", tag: "Archive" },
+      ],
+      caption: `Your customer just asked AI.
+Did it name you?
+
+People still search. Buyers also ask, and the shortlist can look different.
+
+This Prompt Stack reel is a reusable Signal template:
+Hook → show the exact prompt → show what came back → one clear CTA.
+
+No rankings. No hype. Just a logged ask and a logged answer.
+
+Check what assistants can use today.
+→ https://qiko.ai
+
+#AIvisibility #Signal #Qiko #Reels`,
+    },
+    {
+      id: "P19",
+      date: "2027-01-26",
+      format: "Reel",
+      topic: "AI is unlocking hard science startups.",
+      hook: "AI is unlocking hard science startups.",
+      status: "Draft",
+      claims: "posts/P19/claims.md",
+      video: "posts/P19/exports/P19_v1_reel.mp4",
+      poster: "posts/P19/exports/P19_v5_template.png",
+      slides: [
+        { src: "posts/P19/exports/P19_v5_template.png", tag: "Draft" },
+        { src: "posts/P19/exports/P19_v1_reel.mp4", tag: "Draft" },
+        { src: "posts/P19/exports/P19_v4_template.png", tag: "Archive" },
+        { src: "posts/P19/exports/P19_v3_template.png", tag: "Archive" },
+        { src: "posts/P19/exports/P19_v2_template.png", tag: "Archive" },
+        { src: "posts/P19/exports/P19_v1_template.png", tag: "Archive" },
+      ],
+      caption: `AI is unlocking hard science startups.
+
+AI in startups is moving fast, especially where hard science can take on bigger problems.
+
+Apply AI across most of science and new possibilities open up. What is not blocked by the laws of physics may turn out to be achievable.
+
+What scientific breakthrough do you think AI unlocks next?
+
+→ https://qiko.ai
+
+#AIvisibility #Signal #Qiko #Reels`,
+    },
+    {
       id: "AIW01",
       date: "2027-01-17",
       format: "Carousel",
@@ -518,6 +584,11 @@ Original demonstrations credited on each slide. These are individual experiments
     return asset || "";
   };
   const postHasTag = (post, tag) => postSlides(post).some((s) => slideTag(s) === tag);
+  const activeSlides = (post) => {
+    const slides = postSlides(post);
+    if (state.tag === "all") return slides;
+    return slides.filter((s) => slideTag(s) === state.tag);
+  };
 
   const svgImageIcon = (size = 12) =>
     `<svg viewBox="0 0 16 16" width="${size}" height="${size}" fill="none" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><circle cx="5.2" cy="6" r="1.2" fill="currentColor"/><path d="M2.5 11.5l3.2-3.2a1 1 0 011.3 0L10 11l1.4-1.4a1 1 0 011.3 0l1.3 1.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -540,6 +611,7 @@ Original demonstrations credited on each slide. These are individual experiments
     format: "all",
     month: "all",
     status: "all",
+    tag: "all",
     query: "",
     activeId: null,
     activePost: null,
@@ -607,6 +679,10 @@ Original demonstrations credited on each slide. These are individual experiments
       if (state.format !== "all" && post.format !== state.format) return false;
       if (state.month !== "all" && monthOf(post.date) !== state.month) return false;
       if (state.status !== "all" && post.status !== state.status) return false;
+      if (state.tag !== "all") {
+        const tagged = activeSlides(post);
+        if (!tagged.length && !(state.tag === "Draft" && !postSlides(post).length)) return false;
+      }
       if (!q) return true;
       const hay = [post.id, post.topic, post.hook, post.format, post.status, post.caption]
         .join(" ")
@@ -846,7 +922,11 @@ Original demonstrations credited on each slide. These are individual experiments
     track.innerHTML = posts
       .map((post) => {
         const reelClass = post.format === "Reel" ? " is-reel" : "";
-        const frames = postSlides(post).length ? postSlides(post) : [{ src: postThumb(post), tag: "Draft" }].filter((s) => slideSrc(s));
+        const allFrames = postSlides(post).length
+          ? postSlides(post)
+          : [{ src: postThumb(post), tag: "Draft" }].filter((s) => slideSrc(s));
+        const frames =
+          state.tag === "all" ? allFrames : allFrames.filter((s) => slideTag(s) === state.tag);
         const maxTiles = 20;
         const overflow = frames.length > maxTiles;
         const shown = overflow ? frames.slice(0, maxTiles - 1) : frames;
@@ -875,8 +955,8 @@ Original demonstrations credited on each slide. These are individual experiments
             <div class="tl-mosaic" data-n="${mosaicN}">${tiles}</div>
             <div class="tl-badges">
               <span class="badge">${esc(post.id)}</span>
-              ${hasDraft ? `<span class="badge draft">Draft</span>` : ""}
-              ${hasArchive ? `<span class="badge archive">Archive</span>` : ""}
+              ${hasDraft && state.tag !== "Archive" ? `<span class="badge draft">Draft</span>` : ""}
+              ${hasArchive && state.tag !== "Draft" ? `<span class="badge archive">Archive</span>` : ""}
             </div>
           </div>
           <div class="tl-body">
@@ -905,12 +985,49 @@ Original demonstrations credited on each slide. These are individual experiments
     return file ? `${post.id}-${file}` : `${post.id}-${index + 1}`;
   }
 
+  function viewerHash(postId, index = 0) {
+    const safeId = String(postId || "").trim();
+    if (!safeId) return "";
+    return index > 0 ? `#${safeId}/${index + 1}` : `#${safeId}`;
+  }
+
+  function parseViewerHash(hash = location.hash) {
+    const raw = String(hash || "").replace(/^#/, "").trim();
+    if (!raw || raw === "memory" || raw.startsWith("memory/")) return null;
+    const match = raw.match(/^([A-Za-z][A-Za-z0-9]*)(?:\/(\d+))?$/);
+    if (!match) return null;
+    const id = match[1];
+    if (!POSTS.some((post) => post.id === id)) return null;
+    const slide = match[2] ? Number(match[2]) : 1;
+    return { id, index: Number.isFinite(slide) ? Math.max(0, slide - 1) : 0 };
+  }
+
+  function syncViewerHash(postId, index = 0) {
+    const next = viewerHash(postId, index);
+    if (!next) return;
+    if (location.hash === next) return;
+    history.replaceState(null, "", `${location.pathname}${location.search}${next}`);
+  }
+
+  function clearViewerHash() {
+    if (!parseViewerHash(location.hash)) return;
+    history.replaceState(null, "", `${location.pathname}${location.search}`);
+  }
+
+  function shareViewerUrl(postId, index = 0) {
+    const url = new URL(location.href);
+    url.searchParams.set("g", "true");
+    url.hash = viewerHash(postId, index).slice(1);
+    return url.toString();
+  }
+
   function showSlide() {
     const post = state.activePost;
     if (!post) return;
-    const slides = postSlides(post);
-    const asset = postAsset(post, state.slideIndex);
-    const tag = slideTag(slides[state.slideIndex]);
+    const slides = activeSlides(post);
+    const slide = slides[state.slideIndex];
+    const asset = slideSrc(slide) || postAsset(post, state.slideIndex);
+    const tag = slideTag(slide);
     const idEl = document.getElementById("ig-design-id");
     if (idEl) idEl.textContent = designId(post, state.slideIndex, asset);
     const tagEl = document.getElementById("ig-asset-tag");
@@ -945,7 +1062,7 @@ Original demonstrations credited on each slide. These are individual experiments
         nextBtn.disabled = index === slides.length - 1;
         counterEl.textContent = `${index + 1}/${slides.length}`;
         dotsEl.innerHTML = slides
-          .map((slide, i) => `<span class="${i === index ? "on" : ""}" title="${esc(slideTag(slide))}"></span>`)
+          .map((s, i) => `<span class="${i === index ? "on" : ""}" title="${esc(slideTag(s))}"></span>`)
           .join("");
       }
       return;
@@ -967,7 +1084,7 @@ Original demonstrations credited on each slide. These are individual experiments
     nextBtn.disabled = index === total - 1;
     counterEl.textContent = `${index + 1}/${total}`;
     dotsEl.innerHTML = slides
-      .map((slide, i) => `<span class="${i === index ? "on" : ""}" title="${esc(slideTag(slide))}"></span>`)
+      .map((s, i) => `<span class="${i === index ? "on" : ""}" title="${esc(slideTag(s))}"></span>`)
       .join("");
   }
 
@@ -976,11 +1093,19 @@ Original demonstrations credited on each slide. These are individual experiments
     if (!post) return;
 
     state.activePost = post;
-    const last = Math.max(0, postSlides(post).length - 1);
+    const slides = activeSlides(post);
+    const last = Math.max(0, slides.length - 1);
     state.slideIndex = Math.min(Math.max(0, index), last);
     setActiveId(id, true);
 
-    const metaTag = postHasTag(post, "Archive") ? "Draft + Archive" : post.status;
+    const metaTag =
+      state.tag === "Archive"
+        ? "Archive"
+        : state.tag === "Draft"
+          ? "Draft"
+          : postHasTag(post, "Archive")
+            ? "Draft + Archive"
+            : post.status;
     document.getElementById("ig-meta").textContent = `Hussain - ${metaTag} · ${fmtDate(post.date)}`;
     document.getElementById("ig-format").textContent = post.format;
     document.getElementById("ig-caption-text").textContent = post.caption;
@@ -989,7 +1114,7 @@ Original demonstrations credited on each slide. These are individual experiments
     document.getElementById("ig-title").textContent = post.topic;
     document.getElementById("ig-hook").textContent = post.hook;
     document.getElementById("ig-claims").href = post.claims;
-    document.getElementById("ig-open").href = postAsset(post, 0);
+    document.getElementById("ig-open").href = slideSrc(slides[state.slideIndex]) || "";
 
     const isReel = post.format === "Reel" || Boolean(post.video);
     const postEl = viewer.querySelector(".ig-post");
@@ -1000,7 +1125,8 @@ Original demonstrations credited on each slide. These are individual experiments
       postEl.classList.toggle("is-feed", !isReel);
     }
     showSlide();
-    document.getElementById("ig-open").href = postAsset(post, state.slideIndex);
+    document.getElementById("ig-open").href = slideSrc(activeSlides(post)[state.slideIndex]) || "";
+    syncViewerHash(post.id, state.slideIndex);
 
     viewer.hidden = false;
     document.body.style.overflow = "hidden";
@@ -1012,10 +1138,16 @@ Original demonstrations credited on each slide. These are individual experiments
     viewer.hidden = true;
     document.body.style.overflow = "";
     state.activePost = null;
+    clearViewerHash();
     const copyBtn = document.getElementById("ig-copy-caption");
     if (copyBtn) {
       copyBtn.textContent = "Copy";
       copyBtn.classList.remove("is-copied");
+    }
+    const designBtn = document.getElementById("ig-copy-design");
+    if (designBtn) {
+      designBtn.textContent = "Copy";
+      designBtn.classList.remove("is-copied");
     }
   }
 
@@ -1048,9 +1180,10 @@ Original demonstrations credited on each slide. These are individual experiments
     const post = state.activePost;
     if (!post) return;
     const next = state.slideIndex + delta;
-    if (next < 0 || next >= postSlides(post).length) return;
+    if (next < 0 || next >= activeSlides(post).length) return;
     state.slideIndex = next;
     showSlide();
+    syncViewerHash(post.id, state.slideIndex);
   }
 
   function bindChipGroup(rootId, key, attr) {
@@ -1061,12 +1194,20 @@ Original demonstrations credited on each slide. These are individual experiments
       state[key] = chip.dataset[attr] || "all";
       root.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
       renderTimeline();
+      if (viewer.hidden || !state.activePost) return;
+      const stillVisible = filteredPosts().some((p) => p.id === state.activePost.id);
+      if (!stillVisible || !activeSlides(state.activePost).length) {
+        closeViewer();
+        return;
+      }
+      openViewer(state.activePost.id, Math.min(state.slideIndex, activeSlides(state.activePost).length - 1));
     });
   }
 
   bindChipGroup("filter-format", "format", "format");
   bindChipGroup("filter-month", "month", "month");
   bindChipGroup("filter-status", "status", "status");
+  bindChipGroup("filter-tag", "tag", "tag");
 
   searchInput.addEventListener("input", () => {
     state.query = searchInput.value;
@@ -1112,8 +1253,11 @@ Original demonstrations credited on each slide. These are individual experiments
 
   document.getElementById("ig-copy-design").addEventListener("click", async (event) => {
     const btn = event.currentTarget;
-    const text = document.getElementById("ig-design-id").textContent;
-    if (!text) return;
+    const post = state.activePost;
+    if (!post) return;
+    const link = shareViewerUrl(post.id, state.slideIndex);
+    const design = document.getElementById("ig-design-id")?.textContent || "";
+    const text = design ? `${design}\n${link}` : link;
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -1173,6 +1317,28 @@ Original demonstrations credited on each slide. These are individual experiments
     setNavX(state.navX, false);
   });
 
+  window.addEventListener("hashchange", () => {
+    const target = parseViewerHash(location.hash);
+    if (!target) {
+      if (!viewer.hidden) closeViewer();
+      return;
+    }
+    if (
+      state.activePost &&
+      state.activePost.id === target.id &&
+      state.slideIndex === target.index &&
+      !viewer.hidden
+    ) {
+      return;
+    }
+    openViewer(target.id, target.index);
+  });
+
   renderTimeline();
+
+  const bootTarget = parseViewerHash(location.hash);
+  if (bootTarget) {
+    openViewer(bootTarget.id, bootTarget.index);
+  }
 })();
 

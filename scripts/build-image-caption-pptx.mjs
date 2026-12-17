@@ -46,6 +46,8 @@ const C = {
   cyan: "3EC8FF",
   blue: "5B7CFA",
   violet: "8B5CF6",
+  /** Soft corner watermark — readable but not competing with caption */
+  idWash: "B8C4E8",
 };
 const FONT = "Calibri";
 
@@ -142,22 +144,6 @@ const posts = [
     portrait: true,
   },
   {
-    id: "P15",
-    date: "21 Jan 2027",
-    format: "Carousel",
-    topic: "What changed in AI this week.",
-    dir: "posts/P15/exports",
-    labels: ["option-a"],
-  },
-  {
-    id: "P14",
-    date: "19 Jan 2027",
-    format: "Static",
-    topic: "Skip the 5-year predictions. Check what AI says today.",
-    dir: "posts/P14/exports",
-    labels: ["option-a"],
-  },
-  {
     id: "P12",
     date: "15 Jan 2027",
     format: "Reel",
@@ -176,6 +162,43 @@ const posts = [
       "01-cover", "02-document", "03-cars", "04-car-diagnosis", "05-property-tour",
       "06-football", "07-tennis", "08-environment", "09-water-simulation", "10-closing",
     ],
+  },
+  {
+    id: "P14",
+    date: "19 Jan 2027",
+    format: "Static",
+    topic: "Skip the 5-year predictions. Check what AI says today.",
+    dir: "posts/P14/exports",
+    labels: ["option-a"],
+  },
+  {
+    id: "P15",
+    date: "21 Jan 2027",
+    format: "Carousel",
+    topic: "What changed in AI this week.",
+    dir: "posts/P15/exports",
+    labels: ["option-a"],
+  },
+  {
+    id: "P18",
+    date: "23 Jan 2027",
+    format: "Reel",
+    topic: "Your customer just asked AI. Did it name you?",
+    dir: "posts/P18/exports",
+    labels: ["template"],
+    portrait: true,
+    video: "posts/P18/exports/P18_v1_reel-deck.mp4",
+  },
+  {
+    id: "P19",
+    date: "26 Jan 2027",
+    format: "Reel",
+    topic: "AI is unlocking hard science startups.",
+    dir: "posts/P19/exports",
+    labels: ["template"],
+    portrait: true,
+    // Compact mute clip for PPTX/MCP size; full 44s reel stays in calendar-ui.
+    video: "posts/P19/exports/P19_v1_reel-deck.mp4",
   },
 ];
 
@@ -249,10 +272,11 @@ for (const post of posts) {
     imgs.push({ label, img });
   }
   if (!imgs.length) continue;
-  decks.push({ post, caption, imgs });
+  const videoPath = post.video ? path.join(root, post.video) : null;
+  decks.push({ post, caption, imgs, videoPath });
 }
 
-const imagePages = decks.reduce((n, d) => n + d.imgs.length, 0);
+const imagePages = decks.reduce((n, d) => n + d.imgs.length + (d.videoPath ? 1 : 0), 0);
 const total = imagePages + 1;
 
 {
@@ -273,18 +297,19 @@ const total = imagePages + 1;
 }
 
 let pageNum = 2;
-for (const { post, caption, imgs } of decks) {
+for (const { post, caption, imgs, videoPath } of decks) {
   const portrait = Boolean(post.portrait);
   const box = largeImageBox(portrait);
   const sideX = box.x + box.w + 0.28;
   const sideW = 12.95 - sideX;
+  const mediaCount = imgs.length + (videoPath ? 1 : 0);
 
   imgs.forEach((item, i) => {
     const s = pptx.addSlide();
     addChrome(s, pageNum, total);
     const designId = designIdFromPath(item.img);
 
-    s.addText(`${post.id}  ·  ${post.date}  ·  ${post.format}  ·  ${i + 1}/${imgs.length}`, {
+    s.addText(`${post.id}  ·  ${post.date}  ·  ${post.format}  ·  ${i + 1}/${mediaCount}`, {
       x: 0.35, y: 0.16, w: 12.5, h: 0.26,
       fontFace: FONT, fontSize: 12, bold: true, color: C.blue, margin: 0,
     });
@@ -295,31 +320,98 @@ for (const { post, caption, imgs } of decks) {
 
     addFittedImage(s, item.img, box.x, box.y, box.w, box.h);
 
+    // Corner Design ID — large light wash (post id) for fast flip-through
+    s.addText(post.id, {
+      x: 8.6,
+      y: 0.08,
+      w: 4.5,
+      h: 1.35,
+      fontFace: FONT,
+      fontSize: 96,
+      bold: true,
+      color: C.idWash,
+      align: "right",
+      valign: "middle",
+      margin: 0,
+    });
+
     s.addText("DESIGN ID", {
-      x: sideX, y: 0.95, w: sideW, h: 0.22,
+      x: sideX, y: 1.35, w: sideW, h: 0.22,
       fontFace: FONT, fontSize: 10, bold: true, color: C.violet, charSpacing: 1.1, margin: 0,
     });
     s.addText(designId, {
-      x: sideX, y: 1.16, w: sideW, h: 0.34,
+      x: sideX, y: 1.56, w: sideW, h: 0.34,
       fontFace: FONT, fontSize: 14, bold: true, color: C.ink, margin: 0,
     });
     s.addText(`Label · ${item.label}`, {
-      x: sideX, y: 1.52, w: sideW, h: 0.26,
+      x: sideX, y: 1.92, w: sideW, h: 0.26,
       fontFace: FONT, fontSize: 12, color: C.muted, margin: 0,
     });
     s.addText("CAPTION", {
-      x: sideX, y: 2.0, w: sideW, h: 0.24,
+      x: sideX, y: 2.35, w: sideW, h: 0.24,
       fontFace: FONT, fontSize: 10, bold: true, color: C.violet, charSpacing: 1.1, margin: 0,
     });
     s.addText(caption || "(no caption.txt)", {
-      x: sideX, y: 2.28, w: sideW, h: 4.55,
+      x: sideX, y: 2.62, w: sideW, h: 4.2,
       fontFace: FONT, fontSize: 13, color: C.ink, valign: "top", margin: 0, fit: "shrink",
     });
 
     pageNum += 1;
   });
 
-  console.log(`${post.id}: ${imgs.length} large image slides`);
+  if (videoPath) {
+    const s = pptx.addSlide();
+    addChrome(s, pageNum, total);
+    const idx = imgs.length + 1;
+    s.addText(`${post.id}  ·  ${post.date}  ·  ${post.format}  ·  ${idx}/${mediaCount}`, {
+      x: 0.35, y: 0.16, w: 12.5, h: 0.26,
+      fontFace: FONT, fontSize: 12, bold: true, color: C.blue, margin: 0,
+    });
+    s.addText(post.topic, {
+      x: 0.35, y: 0.42, w: box.w + 0.1, h: 0.42,
+      fontFace: FONT, fontSize: 18, bold: true, color: C.ink, margin: 0,
+    });
+    s.addShape(pptx.ShapeType.roundRect, {
+      x: box.x - 0.03, y: box.y - 0.03, w: box.w + 0.06, h: box.h + 0.06, rectRadius: 0.06,
+      fill: { color: C.white }, line: { color: C.border, pt: 0.8 },
+    });
+    s.addMedia({
+      type: "video",
+      path: videoPath,
+      x: box.x,
+      y: box.y,
+      w: box.w,
+      h: box.h,
+    });
+    s.addText(post.id, {
+      x: 8.6, y: 0.08, w: 4.5, h: 1.35,
+      fontFace: FONT, fontSize: 96, bold: true, color: C.idWash,
+      align: "right", valign: "middle", margin: 0,
+    });
+    s.addText("DESIGN ID", {
+      x: sideX, y: 1.35, w: sideW, h: 0.22,
+      fontFace: FONT, fontSize: 10, bold: true, color: C.violet, charSpacing: 1.1, margin: 0,
+    });
+    s.addText(`${post.id}-reel · v1 · 44s`, {
+      x: sideX, y: 1.56, w: sideW, h: 0.34,
+      fontFace: FONT, fontSize: 14, bold: true, color: C.ink, margin: 0,
+    });
+    s.addText("Label · reel", {
+      x: sideX, y: 1.92, w: sideW, h: 0.26,
+      fontFace: FONT, fontSize: 12, color: C.muted, margin: 0,
+    });
+    s.addText("CAPTION", {
+      x: sideX, y: 2.35, w: sideW, h: 0.24,
+      fontFace: FONT, fontSize: 10, bold: true, color: C.violet, charSpacing: 1.1, margin: 0,
+    });
+    s.addText(caption || "(no caption.txt)", {
+      x: sideX, y: 2.62, w: sideW, h: 4.2,
+      fontFace: FONT, fontSize: 13, color: C.ink, valign: "top", margin: 0, fit: "shrink",
+    });
+    pageNum += 1;
+  }
+
+  console.log(`${post.id}: ${imgs.length} image slide(s)${videoPath ? " + 1 video" : ""}`);
 }
 
 await fs.mkdir(path.join(root, "calendar"), { recursive: true });

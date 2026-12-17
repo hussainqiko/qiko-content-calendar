@@ -19,6 +19,8 @@
     "export:p12": "node scripts/export-reel.mjs P12",
     "export:p14": "node scripts/export-png.mjs P14",
     "export:p15": "node scripts/export-png.mjs P15",
+    "export:p18": "node scripts/export-reel.mjs P18 --frames-only",
+    "export:p19": "node scripts/export-reel.mjs P19 --frames-only",
     "render:aiw01": "node scripts/render-ai-watch.mjs AIW01",
     "export:aiw01": "node scripts/export-png.mjs AIW01",
     "build:calendar": "node scripts/build-calendar-pptx.mjs",
