@@ -46,6 +46,18 @@ const jobs = {
     const id = String(n).padStart(2, "0");
     return { label: `slide-${id}`, html: `posts/P02/source/slide-${id}.html` };
   }),
+  AIW01: [
+    { label: "01-cover", html: "posts/AIW01/source/01-cover.html" },
+    { label: "02-document", html: "posts/AIW01/source/02-document.html" },
+    { label: "03-cars", html: "posts/AIW01/source/03-cars.html" },
+    { label: "04-car-diagnosis", html: "posts/AIW01/source/04-car-diagnosis.html" },
+    { label: "05-property-tour", html: "posts/AIW01/source/05-property-tour.html" },
+    { label: "06-football", html: "posts/AIW01/source/06-football.html" },
+    { label: "07-tennis", html: "posts/AIW01/source/07-tennis.html" },
+    { label: "08-environment", html: "posts/AIW01/source/08-environment.html" },
+    { label: "09-water-simulation", html: "posts/AIW01/source/09-water-simulation.html" },
+    { label: "10-closing", html: "posts/AIW01/source/10-closing.html" },
+  ],
 };
 
 if (!jobs[postId]) {

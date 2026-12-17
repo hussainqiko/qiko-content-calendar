@@ -1,0 +1,126 @@
+{
+  "series": "Qiko AI Watch",
+  "edition": "001",
+  "date": "2027-01-17",
+  "theme": "dark",
+  "cover": {
+    "kicker": "AI WATCH / 01",
+    "headline": "GPT-6.3 Astra is here.",
+    "subheadline": "Look what people are already building.",
+    "support": "8 experiments worth seeing",
+    "cta": "Swipe to explore"
+  },
+  "slides": [
+    {
+      "id": "02",
+      "type": "video",
+      "category": "Visual Intelligence",
+      "headline": "Reconstructing a crumpled document from video.",
+      "description": "A creator challenged AI to reconstruct a printed page using only its visible fragments.",
+      "video": "assets/videos/document.mp4",
+      "creator": "@UniverseIce",
+      "sourceNote": "UniverseIce — creator demonstration",
+      "fit": "contain",
+      "startSeconds": 0,
+      "durationSeconds": 12
+    },
+    {
+      "id": "03",
+      "type": "video",
+      "category": "Real-world Intelligence",
+      "headline": "Identifying passing cars from a taxi window.",
+      "description": "The model was asked to identify vehicles and estimate their resale value.",
+      "video": "assets/videos/cars.mp4",
+      "creator": "@gavinpurcell",
+      "sourceNote": "gavinpurcell — creator demonstration",
+      "fit": "contain",
+      "startSeconds": 0,
+      "durationSeconds": 12
+    },
+    {
+      "id": "04",
+      "type": "video",
+      "category": "Audio Intelligence",
+      "headline": "Diagnosing a car using nothing but sound.",
+      "description": "A creator tested whether AI could identify a mechanical fault from an audio recording.",
+      "video": "assets/videos/car-diagnosis.mp4",
+      "creator": "@atareh",
+      "sourceNote": "atareh — creator demonstration",
+      "fit": "contain",
+      "startSeconds": 0,
+      "durationSeconds": 12
+    },
+    {
+      "id": "05",
+      "type": "video",
+      "category": "Property Technology",
+      "headline": "Turning a property listing into a 3D walkthrough.",
+      "description": "Floor plans and property photographs become an immersive digital experience.",
+      "video": "assets/videos/property-tour.mp4",
+      "creator": "@venturetwins",
+      "sourceNote": "venturetwins — creator demonstration",
+      "fit": "contain",
+      "startSeconds": 0,
+      "durationSeconds": 12
+    },
+    {
+      "id": "06",
+      "type": "video",
+      "category": "Sports Intelligence",
+      "headline": "Analysing a football match frame by frame.",
+      "description": "AI interprets player movements and visualises potential passing opportunities.",
+      "video": "assets/videos/football.mp4",
+      "creator": "@TheMoustafa",
+      "sourceNote": "TheMoustafa — creator demonstration",
+      "fit": "contain",
+      "startSeconds": 0,
+      "durationSeconds": 12
+    },
+    {
+      "id": "07",
+      "type": "video",
+      "category": "Multimodal Reasoning",
+      "headline": "Reconstructing a tennis rally in three dimensions.",
+      "description": "An official demonstration combines motion and sound to estimate the ball's trajectory.",
+      "video": "assets/videos/tennis.mp4",
+      "creator": "@OpenAI",
+      "sourceNote": "OpenAI — creator demonstration",
+      "fit": "contain",
+      "startSeconds": 0,
+      "durationSeconds": 12
+    },
+    {
+      "id": "08",
+      "type": "video",
+      "category": "Creative Intelligence",
+      "headline": "Building immersive environments with AI.",
+      "description": "A creator demonstrates a detailed 3D environment with realistic lighting.",
+      "video": "assets/videos/environment.mp4",
+      "creator": "@Dimillian",
+      "sourceNote": "Dimillian — creator demonstration",
+      "fit": "contain",
+      "startSeconds": 0,
+      "durationSeconds": 12
+    },
+    {
+      "id": "09",
+      "type": "video",
+      "category": "Simulation",
+      "headline": "Simulating how objects interact with water.",
+      "description": "An experiment explores AI-generated simulations of real-world physics.",
+      "video": "assets/videos/water-simulation.mp4",
+      "creator": "@Rehan",
+      "sourceNote": "Rehan — creator demonstration",
+      "fit": "contain",
+      "startSeconds": 0,
+      "durationSeconds": 12
+    }
+  ],
+  "closing": {
+    "kicker": "AI WATCH / 01",
+    "headline": "AI is seeing, hearing and understanding more.",
+    "question": "Is your business ready?",
+    "cta": "Discover how AI understands your business with Qiko Signal.",
+    "website": "qiko.ai"
+  }
+}

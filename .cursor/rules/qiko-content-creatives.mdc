@@ -14,6 +14,7 @@ alwaysApply: true
 | P02 | **Carousel** | Exactly **6 slides** (`slide-01` … `slide-06`); swipe cues; multi-export |
 | P03 | **Static** | Single frame; Search vs Ask AI comparison |
 | P11 / P12 | **Reel** | Play **MP4** in viewer, not PNG storyboard slides |
+| AIW01+ | **Multimedia carousel** | Qiko AI Watch · 1080×1350 · cover + video slots + close; JSON-driven (`posts/AIWxx/content/`); original creator MP4s only — no AI-recreated demos |
 | Others | Per `calendar.csv` / `calendar-ui.js` | Keep format + asset type aligned |
 
 When redesigning a post, check `format` in `calendar-ui.js` / brief first.

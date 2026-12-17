@@ -1,0 +1,11 @@
+slide,category,headline,creator,video_asset,permission_status,notes
+01,Cover,GPT-6.3 Astra is here.,Qiko,n/a,n/a,Static cover
+02,Visual Intelligence,Reconstructing a crumpled document from video.,@UniverseIce,assets/videos/document.mp4,pending,Ice Universe — obtain reuse rights before publish
+03,Real-world Intelligence,Identifying passing cars from a taxi window.,@gavinpurcell,assets/videos/cars.mp4,pending,Gavin Purcell — obtain reuse rights before publish
+04,Audio Intelligence,Diagnosing a car using nothing but sound.,@atareh,assets/videos/car-diagnosis.mp4,pending,Atareh — preserve audio
+05,Property Technology,Turning a property listing into a 3D walkthrough.,@venturetwins,assets/videos/property-tour.mp4,pending,Venture Twins
+06,Sports Intelligence,Analysing a football match frame by frame.,@TheMoustafa,assets/videos/football.mp4,pending,TheMoustafa
+07,Multimodal Reasoning,Reconstructing a tennis rally in three dimensions.,@OpenAI,assets/videos/tennis.mp4,pending,Official OpenAI demonstration — confirm licence
+08,Creative Intelligence,Building immersive environments with AI.,@Dimillian,assets/videos/environment.mp4,pending,Dimillian
+09,Simulation,Simulating how objects interact with water.,@Rehan,assets/videos/water-simulation.mp4,pending,Rehan
+10,Closing,Is your business ready?,Qiko,n/a,n/a,Static close + Signal CTA

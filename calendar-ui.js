@@ -312,6 +312,48 @@ What claim should Qiko test next?
 
 #AIvisibility #Signal #Qiko #FactOrHype`,
     },
+    {
+      id: "AIW01",
+      date: "2027-01-17",
+      format: "Carousel",
+      topic: "Qiko AI Watch / 01 · GPT-6.3 Astra",
+      hook: "GPT-6.3 Astra is here. Look what people are already building.",
+      status: "Draft",
+      claims: "posts/AIW01/claims.md",
+      slides: [
+        "posts/AIW01/exports/AIW01_v1_01-cover.png",
+        "posts/AIW01/exports/AIW01_v3_02-document.png",
+        "posts/AIW01/exports/AIW01_v3_03-cars.png",
+        "posts/AIW01/exports/AIW01_v3_04-car-diagnosis.png",
+        "posts/AIW01/exports/AIW01_v3_05-property-tour.png",
+        "posts/AIW01/exports/AIW01_v3_06-football.png",
+        "posts/AIW01/exports/AIW01_v3_07-tennis.png",
+        "posts/AIW01/exports/AIW01_v3_08-environment.png",
+        "posts/AIW01/exports/AIW01_v3_09-water-simulation.png",
+        "posts/AIW01/exports/AIW01_v1_10-closing.png",
+      ],
+      caption: `AI is no longer just about understanding text.
+
+With GPT-6.3 Astra, creators are exploring what happens when AI can interpret motion, sound, images and real-world environments together.
+
+From reconstructing documents and identifying passing cars to building immersive 3D environments, these early experiments offer a glimpse into what's becoming possible.
+
+But the bigger question for businesses is this:
+
+As AI becomes better at understanding the world, how well does it understand your business?
+
+Can it find you? Understand what you offer? Trust your information? Recommend you?
+
+That's where AI readiness comes in.
+
+Swipe through eight experiments worth seeing.
+
+Discover Qiko Signal at qiko.ai.
+
+Original demonstrations credited on each slide. These are individual experiments, not independently validated performance benchmarks.
+
+#Qiko #AIVisibility #AIReadiness #ArtificialIntelligence #GPT63 #BusinessIntelligence #AgentEconomy`,
+    },
   ];
 
   const track = document.getElementById("timeline-track");
