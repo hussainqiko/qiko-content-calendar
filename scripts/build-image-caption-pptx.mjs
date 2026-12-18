@@ -49,9 +49,9 @@ const C = {
   /** Soft corner watermark — readable but not competing with caption */
   idWash: "B8C4E8",
 };
-const FONT = "Calibri";
+const FONT = "Arial";
 
-/** @type {{id:string,date:string,format:string,topic:string,dir:string,labels:string[],portrait?:boolean}[]} */
+/** @type {{id:string,date:string,format:string,topic:string,dir:string,labels:string[],portrait?:boolean,video?:string,videoDriveUrl?:string}[]} */
 const posts = [
   {
     id: "P01",
@@ -153,17 +153,6 @@ const posts = [
     portrait: true,
   },
   {
-    id: "AIW01",
-    date: "17 Jan 2027",
-    format: "Carousel",
-    topic: "Qiko AI Watch / 01 · GPT-6.3 Astra",
-    dir: "posts/AIW01/exports",
-    labels: [
-      "01-cover", "02-document", "03-cars", "04-car-diagnosis", "05-property-tour",
-      "06-football", "07-tennis", "08-environment", "09-water-simulation", "10-closing",
-    ],
-  },
-  {
     id: "P14",
     date: "19 Jan 2027",
     format: "Static",
@@ -187,7 +176,7 @@ const posts = [
     dir: "posts/P18/exports",
     labels: ["template"],
     portrait: true,
-    video: "posts/P18/exports/P18_v1_reel-deck.mp4",
+    // No embedded video slide — Drive link on cover (Slides strips PPTX video).
     videoDriveUrl: "https://drive.google.com/file/d/1dR_fD6ZFg5hgqnjXJ8HoIBPCAUtiI6ZN/view?usp=drivesdk",
   },
   {
@@ -198,9 +187,30 @@ const posts = [
     dir: "posts/P19/exports",
     labels: ["template"],
     portrait: true,
-    // Compact mute clip for PPTX/MCP size; full 44s reel stays in calendar-ui.
-    video: "posts/P19/exports/P19_v1_reel-deck.mp4",
+    // No embedded video slide — Drive link on cover (Slides strips PPTX video).
     videoDriveUrl: "https://drive.google.com/file/d/1OUfWP37rzp2aTP7Y_PuIXvjnAFnFyZUv/view?usp=drivesdk",
+  },
+  {
+    id: "P20",
+    date: "28 Jan 2027",
+    format: "Reel",
+    topic: "AI Builds Real Jobs.",
+    dir: "posts/P20/exports",
+    labels: ["poster"],
+    portrait: true,
+    // No embedded video slide — Drive link on cover (Slides strips PPTX video).
+    videoDriveUrl: "https://drive.google.com/file/d/1dCcWnPl6MS2nmF0BHh4LsXWWq7lbeKYW/view?usp=drivesdk",
+  },
+  {
+    id: "AIW01",
+    date: "17 Jan 2027",
+    format: "Carousel",
+    topic: "Qiko AI Watch / 01 · GPT-6.3 Astra",
+    dir: "posts/AIW01/exports",
+    labels: [
+      "01-cover", "02-document", "03-cars", "04-car-diagnosis", "05-property-tour",
+      "06-football", "07-tennis", "08-environment", "09-water-simulation", "10-closing",
+    ],
   },
 ];
 
@@ -412,7 +422,7 @@ for (const { post, caption, imgs, videoPath } of decks) {
       x: sideX, y: 1.35, w: sideW, h: 0.22,
       fontFace: FONT, fontSize: 10, bold: true, color: C.violet, charSpacing: 1.1, margin: 0,
     });
-    s.addText(`${post.id}-reel · Drive`, {
+    s.addText(`${post.id}-reel`, {
       x: sideX, y: 1.56, w: sideW, h: 0.34,
       fontFace: FONT, fontSize: 14, bold: true, color: C.ink, margin: 0,
     });

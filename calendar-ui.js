@@ -502,6 +502,33 @@ What scientific breakthrough do you think AI unlocks next?
 #AIvisibility #Signal #Qiko #Reels`,
     },
     {
+      id: "P20",
+      date: "2027-01-28",
+      format: "Reel",
+      topic: "AI Builds Real Jobs.",
+      hook: "AI Builds Real Jobs.",
+      status: "Draft",
+      claims: "posts/P20/claims.md",
+      video: "posts/P20/exports/P20_v1_reel.mp4",
+      poster: "posts/P20/exports/P20_v1_poster.png",
+      slides: [
+        { src: "posts/P20/exports/P20_v1_poster.png", tag: "Draft" },
+        { src: "posts/P20/exports/P20_v1_reel.mp4", tag: "Draft" },
+      ],
+      caption: `AI builds real jobs.
+
+Not just software. Real trades and tools for everyone.
+
+AI is unlike previous waves. It is creating demand in construction, electrician work, and plumbing, and it is giving people a new tool rather than only replacing one.
+
+Will AI create more jobs than it changes?
+
+Drop your take.
+→ https://qiko.ai
+
+#AIvisibility #Signal #Qiko #Reels #FutureOfWork`,
+    },
+    {
       id: "AIW01",
       date: "2027-01-17",
       format: "Carousel",
